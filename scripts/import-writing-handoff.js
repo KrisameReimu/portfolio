@@ -181,17 +181,16 @@ function validateHandoff(handoff) {
     .digest("hex");
   if (digest !== body.sha256)
     fail("Content hash mismatch; handoff has changed since review");
-  const publicData = JSON.stringify({
-    entry,
-    markdown: body.markdown
-  }).toLowerCase();
-  // Match the producer's conservative whole-domain guard (Docs, Sheets, Slides).
-  if (
-    /drive\.google\.com|docs\.google\.com|accounts\.google\.com/.test(
-      publicData
-    )
-  ) {
-    fail("Potential private Google Drive link in public content");
+  // Mirror the private producer's conservative guard. The consumer cannot
+  // know arbitrary private IDs; those are checked by the producer.
+  const privateHosts =
+    /drive\.google\.com|docs\.google\.com|accounts\.google\.com|googleusercontent\.com|file:\/\//i;
+  const privateLocators =
+    /hook(?:[.-][a-z0-9-]+)*\.make\.com|(?:^|[^a-z0-9])[a-z]:[\\/]|\/(?:users|home|mnt)\//i;
+  for (const text of [JSON.stringify(entry), body.markdown]) {
+    if (privateHosts.test(text) || privateLocators.test(text)) {
+      fail("Potential private link or local path in public content");
+    }
   }
   return {entry, markdown: body.markdown};
 }
@@ -218,6 +217,50 @@ function preflight(handoff, index, root = ROOT) {
   return {entry, markdown, articlePath};
 }
 
+// Serialize cooperating import processes and replace index.json atomically.
+// Not a transaction across both files: a process crash may leave an orphan
+// article or lock. Inspect git diff and reconcile manually; never auto-delete.
+function applyLocal(handoff, indexPath, root = ROOT) {
+  const lock = indexPath + ".writing-import.lock";
+  const descriptor = fs.openSync(lock, "wx");
+  try {
+    const before = fs.readFileSync(indexPath, "utf8");
+    const index = parseJson(before);
+    const {entry, markdown, articlePath} = preflight(handoff, index, root);
+    const stage = fs.mkdtempSync(
+      path.join(path.dirname(indexPath), ".writing-import-")
+    );
+    const replacement = path.join(stage, "index.json");
+    let articleCreated = false;
+    let committed = false;
+    try {
+      fs.writeFileSync(
+        replacement,
+        JSON.stringify([...index, entry], null, 2) + "\n",
+        {
+          encoding: "utf8",
+          flag: "wx",
+          mode: fs.statSync(indexPath).mode & 0o777
+        }
+      );
+      fs.writeFileSync(articlePath, markdown, {encoding: "utf8", flag: "wx"});
+      articleCreated = true;
+      if (fs.readFileSync(indexPath, "utf8") !== before)
+        fail("Index changed during import; inspect before retrying");
+      fs.renameSync(replacement, indexPath);
+      committed = true;
+    } catch (error) {
+      if (articleCreated && !committed) fs.unlinkSync(articlePath);
+      throw error;
+    } finally {
+      fs.rmSync(stage, {recursive: true, force: true});
+    }
+  } finally {
+    fs.closeSync(descriptor);
+    fs.unlinkSync(lock);
+  }
+}
+
 function run(argv = process.argv.slice(2)) {
   const inputIndex = argv.indexOf("--input");
   if (inputIndex < 0 || !argv[inputIndex + 1])
@@ -236,7 +279,7 @@ function run(argv = process.argv.slice(2)) {
     fs.readFileSync(path.resolve(argv[inputIndex + 1]), "utf8")
   );
   const index = parseJson(fs.readFileSync(INDEX_PATH, "utf8"));
-  const {entry, markdown, articlePath} = preflight(handoff, index);
+  const {entry, articlePath} = preflight(handoff, index);
   console.log(
     `${apply ? "APPLY" : "DRY RUN"}: ${entry.title.zh} → /writing/${entry.slug}`
   );
@@ -252,19 +295,7 @@ function run(argv = process.argv.slice(2)) {
     );
     return;
   }
-  // Both files are local only. If any subsequent check fails, inspect the git diff
-  // before retrying. This tool does not commit or trigger deployment.
-  fs.writeFileSync(articlePath, markdown, {encoding: "utf8", flag: "wx"});
-  try {
-    fs.writeFileSync(
-      INDEX_PATH,
-      JSON.stringify([...index, entry], null, 2) + "\n",
-      "utf8"
-    );
-  } catch (error) {
-    fs.unlinkSync(articlePath);
-    throw error;
-  }
+  applyLocal(handoff, INDEX_PATH);
   console.log(
     "Local changes applied. Run npm run content:validate && npm run verify; review git diff and open a PR manually."
   );
@@ -278,4 +309,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = {validateHandoff, preflight, run};
+module.exports = {validateHandoff, preflight, applyLocal, run};
