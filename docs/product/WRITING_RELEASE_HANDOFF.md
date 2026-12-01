@@ -1,6 +1,6 @@
 # Import a reviewed writing release from AI-Multimedia
 
-**Status:** v1 local importer in PR; **not** a Google Drive sync, CMS, or automatic deployment. Full production publication remains gated on author approval and a separate portfolio content PR.
+**Status:** v1 local importer merged; **not** a Google Drive sync, CMS, or automatic deployment. Full production publication remains gated on author approval and a separate portfolio content PR.
 
 The companion production repository is [AI-Multimedia](https://github.com/KrisameReimu/AI-Multimedia), which defines the [full source-safe release protocol](https://github.com/KrisameReimu/AI-Multimedia/blob/main/workflows/editorial/portfolio-handoff.md) and prepares `echo-writing-portfolio-handoff/v1` JSON from an author-reviewed website Markdown snapshot and a private approval manifest.
 
@@ -35,11 +35,11 @@ The companion production repository is [AI-Multimedia](https://github.com/Krisam
 
 ## Idempotency and safety
 
-- v1 explicitly **rejects** an existing `entry.id`, an existing public `slug`, an existing article Markdown file, mismatched SHA-256, unknown handoff format, unsupported metadata fields, invalid dates, unsafe cover links, and private Google Drive links in the public payload.
+- v1 explicitly **rejects** an existing `entry.id`, an existing public `slug`, an existing article Markdown file, mismatched SHA-256, unknown handoff format, unsupported metadata fields, invalid dates, unsafe cover links, and conservative private locator patterns (Google Drive/Docs/account and googleusercontent domains, Make webhook hosts, file URLs and common absolute local paths) in the public payload. The private producer additionally checks known source/asset IDs; neither tool proves that every possible private URL or identifier is absent.
 - `--apply` is required for any local changes, and the importer **does not** commit, push, deploy, create PRs, or edit Google Drive. Re-runs of an already imported release are rejected.
 - It supports **new articles only**. Existing published work must use a separately approved editorial update workflow; do not overwrite existing published copy automatically.
-- The local two-file write is not a transactional deployment; after interruption, inspect git diff and reconcile before retrying.
-- Important: `author_approved`, `rights_confirmed` and `publication_date_verified` are author decisions verified by the **private** generator; the public handoff intentionally does not contain internal approval or source IDs.
+- Apply takes an exclusive cooperating-import lock, stages the replacement index in the same directory and renames it atomically after creating the new article. A failed rename rolls back the newly created article. This is not a two-file transaction or protection against unrelated manual edits. After a process crash, inspect git diff, the orphan article, staging directory or `.writing-import.lock` before manually reconciling; never remove a live lock or blindly retry.
+- Important: `author_approved`, `rights_confirmed` and `publication_date_verified` are author decisions recorded by the **private** generator; the public handoff intentionally does not contain internal approval or source IDs.
 
 ## Checks
 

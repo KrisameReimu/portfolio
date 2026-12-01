@@ -7,7 +7,8 @@ const path = require("node:path");
 const {spawnSync} = require("node:child_process");
 const {
   validateHandoff,
-  preflight
+  preflight,
+  applyLocal
 } = require("../scripts/import-writing-handoff");
 
 const markdown =
@@ -52,7 +53,12 @@ test("rejects accidental private links in body and metadata", () => {
     "https://docs.google.com/forms/d/secret",
     "https://DOCS.GOOGLE.COM/spreadsheets/d/secret",
     "https://drive.google.com/file/d/secret",
-    "https://accounts.google.com/"
+    "https://accounts.google.com/",
+    "https://LH3.GOOGLEUSERCONTENT.COM/synthetic",
+    "https://hook.us2.make.com/synthetic",
+    "file:///tmp/synthetic",
+    "D:\\Private\\synthetic",
+    "/Users/synthetic/private"
   ]) {
     const doc = fixture();
     doc.body.markdown += url;
@@ -60,12 +66,12 @@ test("rejects accidental private links in body and metadata", () => {
       .createHash("sha256")
       .update(doc.body.markdown)
       .digest("hex");
-    assert.throws(() => validateHandoff(doc), /private google drive link/i);
+    assert.throws(() => validateHandoff(doc), /private link or local path/i);
     const metadata = fixture();
     metadata.entry.excerpt.zh += url;
     assert.throws(
       () => validateHandoff(metadata),
-      /private google drive link/i
+      /private link or local path/i
     );
   }
 });
@@ -128,6 +134,43 @@ test("refuses invalid dates and unsupported categories", () => {
     () => validateHandoff(badCategory),
     /unsupported writing category/i
   );
+});
+
+test("atomic index replacement rolls back on rename failure", t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-atomic-"));
+  try {
+    const content = path.join(tmp, "apps/web/public/content");
+    const articles = path.join(content, "articles");
+    fs.mkdirSync(articles, {recursive: true});
+    const index = path.join(content, "index.json");
+    const article = path.join(articles, entry.id + ".zh.md");
+    fs.writeFileSync(index, "[]\n");
+    const rename = t.mock.method(fs, "renameSync", () => {
+      throw new Error("synthetic rename failure");
+    });
+    try {
+      assert.throws(
+        () => applyLocal(fixture(), index, tmp),
+        /synthetic rename failure/
+      );
+    } finally {
+      rename.mock.restore();
+    }
+    assert.equal(fs.readFileSync(index, "utf8"), "[]\n");
+    assert.equal(fs.existsSync(article), false);
+    assert.deepEqual(fs.readdirSync(content).sort(), ["articles", "index.json"]);
+    fs.writeFileSync(index + ".writing-import.lock", "occupied");
+    assert.throws(() => applyLocal(fixture(), index, tmp), /EEXIST/);
+    assert.equal(fs.readFileSync(index, "utf8"), "[]\n");
+    assert.equal(fs.existsSync(article), false);
+    fs.unlinkSync(index + ".writing-import.lock");
+    applyLocal(fixture(), index, tmp);
+    assert.deepEqual(JSON.parse(fs.readFileSync(index, "utf8")), [entry]);
+    assert.equal(fs.readFileSync(article, "utf8"), markdown);
+    assert.deepEqual(fs.readdirSync(content).sort(), ["articles", "index.json"]);
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
 });
 
 test("CLI dry run, explicit apply, and duplicate refusal in isolated checkout", () => {
