@@ -69,8 +69,25 @@ test("rejects accidental private links in body and metadata", () => {
     assert.throws(() => validateHandoff(doc), /private link or local path/i);
     const metadata = fixture();
     metadata.entry.excerpt.zh += url;
+    assert.throws(() => validateHandoff(metadata), /private link or local path/i);
+  }
+});
+
+test("accepts public URL paths and rejects CJK-adjacent local paths", () => {
+  const doc = fixture();
+  doc.entry.cover = "https://img.chenchen-echo.com/users/avatar.png";
+  doc.body.markdown +=
+    " https://example.org/tags/c:/v1 https://example.org/home/demo";
+  doc.body.sha256 = crypto
+    .createHash("sha256")
+    .update(doc.body.markdown)
+    .digest("hex");
+  assert.equal(validateHandoff(doc).markdown, doc.body.markdown);
+  for (const local of ["D:\\Private\\synthetic", "/Users/synthetic/private"]) {
+    const candidate = fixture();
+    candidate.entry.excerpt.zh += local;
     assert.throws(
-      () => validateHandoff(metadata),
+      () => validateHandoff(candidate),
       /private link or local path/i
     );
   }

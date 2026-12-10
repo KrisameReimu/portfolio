@@ -186,8 +186,13 @@ function validateHandoff(handoff) {
   const privateHosts =
     /drive\.google\.com|docs\.google\.com|accounts\.google\.com|googleusercontent\.com|file:\/\//i;
   const privateLocators =
-    /hook(?:[.-][a-z0-9-]+)*\.make\.com|(?:^|[^a-z0-9])[a-z]:[\\/]|\/(?:users|home|mnt)\//i;
-  for (const text of [JSON.stringify(entry), body.markdown]) {
+    /hook(?:[.-][a-z0-9-]+)*\.make\.com|(?:^|[^a-zA-Z0-9_/])(?:[a-z]:[\\/]|\/(?:users|home|mnt)\/)/i;
+  function* textValues(value) {
+    if (typeof value === "string") yield value;
+    else if (value && typeof value === "object")
+      for (const child of Object.values(value)) yield* textValues(child);
+  }
+  for (const text of [body.markdown, ...textValues(entry)]) {
     if (privateHosts.test(text) || privateLocators.test(text)) {
       fail("Potential private link or local path in public content");
     }
@@ -256,8 +261,11 @@ function applyLocal(handoff, indexPath, root = ROOT) {
       fs.rmSync(stage, {recursive: true, force: true});
     }
   } finally {
-    fs.closeSync(descriptor);
-    fs.unlinkSync(lock);
+    try {
+      fs.closeSync(descriptor);
+    } finally {
+      fs.unlinkSync(lock);
+    }
   }
 }
 
