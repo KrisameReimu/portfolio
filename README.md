@@ -16,6 +16,7 @@ See [Writing publishing contract](docs/product/WRITING_CONTENT_WORKFLOW.md) and 
 
 - Repo intent and structural direction: [`PROJECT.md`](./PROJECT.md)
 - AI collaboration rules: [`AGENTS.md`](./AGENTS.md)
+- Homepage design: [C2 editorial implementation handoff](./docs/design/home-editorial-direction.md)
 - Active operational docs: [`docs/`](./docs)
 - Archived historical reports: [`docs/archive/`](./docs/archive)
 
