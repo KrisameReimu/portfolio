@@ -23,6 +23,10 @@ This is a page about Echo, not a collection cover or a menu of unrelated discipl
 
 Concept boards are references, not approved production art. Keep originals, private discussion and design iterations in the private archive. Only explicitly approved, rights-cleared assets may enter the public snapshot. Do not embed third-party reference images.
 
+## Desktop and mobile reference
+
+The [C2 reference packet](reference/README.md) pairs a desktop and phone concept and records what to borrow or reject. It is design documentation only, not an implemented preview. The first public bridge case to prototype is the [PolyU GenAI SQL Learning Platform](/projects/polyu-genai-sql-learning-platform): explain Submit → Feedback → Revise in ordinary language. Retain the existing Multimedia dossier as a secondary source; do not claim authorship of its linked demo media without verification.
+
 ## Public references: borrow one decision from each
 
 - [Sofia Shcherbak’s portfolio](https://www.phsofia.com/) and [Emotion Agency’s design account in Communication Arts](https://www.commarts.com/webpicks/sofia-shcherbak-photographer): borrow an intentional crop and sequencing so a photo set reads as a short story. Do not copy the identity, images, navigation choreography, or any intro gate.
