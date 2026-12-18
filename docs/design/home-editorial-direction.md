@@ -10,7 +10,7 @@ This is a page about Echo, not a collection cover or a menu of unrelated discipl
 
 1. **Meet Echo.** Name first, then a short human line and an actual approved photograph or cover. First-draft intro (editable): 「我用文字想問題，用程式和影像把它做出來。」 Keep an English companion in the existing English shell; mark Chinese text language. “看作品” continues into the page and “關於我” uses About. Keep engineering directly findable in navigation.
 2. **How the practices meet.** Use two or three short, sourced cues, not a résumé timeline. Public candidates: building learning systems at PolyU; translating project material into videos, posters and competition work; writing long-form pieces such as 《玻璃外的花》. Link to existing public evidence. Do not invent origins, dates, personal motives or chronology.
-3. **Let one case connect the work.** Start with the existing [Multimedia Projects & Awards](/projects/multimedia-projects-and-awards) dossier, where project and service-learning work is turned into narrative media. Feature one documented technical or educational example and how the multimedia made it understandable. Verify the specific link, contribution and allowed evidence; don’t conflate separate accomplishments or call an unvalidated pipeline finished.
+3. **Let one case connect the work.** Start with the existing [Multimedia Projects & Awards](https://www.chenchen-echo.com/projects/multimedia-projects-and-awards) dossier, where project and service-learning work is turned into narrative media. Feature one documented technical or educational example and how the multimedia made it understandable. Verify the specific link, contribution and allowed evidence; don’t conflate separate accomplishments or call an unvalidated pipeline finished.
 4. **Give readers distinct paths.** Writing leads with a real approved cover, excerpt and canonical article link. Photography follows only if an approved series is ready. Engineering closes this sequence with a real case or Projects link and remains directly available above. Preserve the same mobile DOM order. No stock illustration as engineering proof or empty demo tab; put an interactive demo in the navigation only when it is real and ready.
 
 ## C2 across the whole homepage
@@ -25,7 +25,7 @@ Concept boards are references, not approved production art. Keep originals, priv
 
 ## Desktop and mobile reference
 
-The [C2 reference packet](reference/README.md) pairs a desktop and phone concept and records what to borrow or reject. It is design documentation only, not an implemented preview. The first public bridge case to prototype is the [PolyU GenAI SQL Learning Platform](/projects/polyu-genai-sql-learning-platform): explain Submit → Feedback → Revise in ordinary language. Retain the existing Multimedia dossier as a secondary source; do not claim authorship of its linked demo media without verification.
+The [C2 reference packet](reference/README.md) pairs a desktop and phone concept and records what to borrow or reject. It is design documentation only, not an implemented preview. The first public bridge case to prototype is the [PolyU GenAI SQL Learning Platform](https://www.chenchen-echo.com/projects/polyu-genai-sql-learning-platform): explain Submit → Feedback → Revise in ordinary language. Retain the existing Multimedia dossier as a secondary source; do not claim authorship of its linked demo media without verification.
 
 ## Public references: borrow one decision from each
 
