@@ -69,7 +69,10 @@ test("rejects accidental private links in body and metadata", () => {
     assert.throws(() => validateHandoff(doc), /private link or local path/i);
     const metadata = fixture();
     metadata.entry.excerpt.zh += url;
-    assert.throws(() => validateHandoff(metadata), /private link or local path/i);
+    assert.throws(
+      () => validateHandoff(metadata),
+      /private link or local path/i
+    );
   }
 });
 
@@ -175,7 +178,10 @@ test("atomic index replacement rolls back on rename failure", t => {
     }
     assert.equal(fs.readFileSync(index, "utf8"), "[]\n");
     assert.equal(fs.existsSync(article), false);
-    assert.deepEqual(fs.readdirSync(content).sort(), ["articles", "index.json"]);
+    assert.deepEqual(fs.readdirSync(content).sort(), [
+      "articles",
+      "index.json"
+    ]);
     fs.writeFileSync(index + ".writing-import.lock", "occupied");
     assert.throws(() => applyLocal(fixture(), index, tmp), /EEXIST/);
     assert.equal(fs.readFileSync(index, "utf8"), "[]\n");
@@ -184,7 +190,10 @@ test("atomic index replacement rolls back on rename failure", t => {
     applyLocal(fixture(), index, tmp);
     assert.deepEqual(JSON.parse(fs.readFileSync(index, "utf8")), [entry]);
     assert.equal(fs.readFileSync(article, "utf8"), markdown);
-    assert.deepEqual(fs.readdirSync(content).sort(), ["articles", "index.json"]);
+    assert.deepEqual(fs.readdirSync(content).sort(), [
+      "articles",
+      "index.json"
+    ]);
   } finally {
     fs.rmSync(tmp, {recursive: true, force: true});
   }
