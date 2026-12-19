@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
+import {getAllPhotos, getAllVideos} from "../lib/content/media";
 import {getAllWritingPosts} from "../lib/content/writing";
 import {createMetadata} from "../lib/metadata";
 import {siteMeta} from "../lib/site";
@@ -11,6 +12,21 @@ import styles from "./home-editorial.module.scss";
 const intro =
   "I write essays, take photographs, and make small interactive things in Hong Kong.";
 const leadEssaySlug = "flowers-beyond-the-glass";
+const photoPath = "/multimedia/photos";
+const flowerArt = [
+  {
+    name: "Essay cover",
+    source: "/content/writing/flowers-beyond-the-glass/cover.webp"
+  },
+  {
+    name: "Far away",
+    source: "/content/writing/flowers-beyond-the-glass/far.webp"
+  },
+  {
+    name: "Nearby",
+    source: "/content/writing/flowers-beyond-the-glass/near.webp"
+  }
+];
 const portraitPath =
   "/content/visuals/assets/page-heroes/home-echo-chen-portrait.webp";
 
@@ -21,7 +37,17 @@ export const metadata = createMetadata({
 });
 
 export default async function HomePage() {
-  const posts = await getAllWritingPosts();
+  const [posts, photos, videos] = await Promise.all([
+    getAllWritingPosts(),
+    getAllPhotos(),
+    getAllVideos()
+  ]);
+  const contactSheet = photos
+    .filter(photo => photo.cover && photo.title)
+    .slice(0, 3);
+  const featuredVideo = videos.find(
+    video => video.id === "bridge-the-digital-divide"
+  );
   const leadEssay = posts.find(post => post.slug === leadEssaySlug);
   const selected = posts
     .filter(post => post.slug !== leadEssaySlug && post.featured)
@@ -137,26 +163,82 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className={styles.otherWork} aria-labelledby="other-work">
-          <div>
-            <p className={styles.label}>Beyond writing</p>
-            <h2 id="other-work">Other ways I make things</h2>
+        <section
+          className={styles.contactSheet}
+          aria-labelledby="contact-sheet"
+        >
+          <header className={styles.sectionHeader}>
+            <div>
+              <p className={styles.label}>Contact sheet</p>
+              <h2 id="contact-sheet">
+                {contactSheet.length
+                  ? "Photography"
+                  : "Illustrations from the notebook"}
+              </h2>
+            </div>
+            <Link className={styles.secondaryLink} href={photoPath}>
+              Photo archive
+            </Link>
+          </header>
+          <div className={styles.frames}>
+            {contactSheet.length
+              ? contactSheet.map(photo => (
+                  <figure className={styles.frame} key={photo.id}>
+                    <Link
+                      href={
+                        photoPath + "#photo-" + encodeURIComponent(photo.id)
+                      }
+                    >
+                      <img
+                        src={photo.cover}
+                        alt={photo.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Link>
+                    <figcaption>{photo.title}</figcaption>
+                  </figure>
+                ))
+              : flowerArt.map(art => (
+                  <figure className={styles.frame} key={art.source}>
+                    <img
+                      src={art.source}
+                      className={
+                        art.name === "Essay cover" ? styles.coverArt : undefined
+                      }
+                      alt={
+                        art.name + " illustration for Flowers Beyond the Glass"
+                      }
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{art.name}</figcaption>
+                  </figure>
+                ))}
           </div>
-          <ul>
-            <li>
-              <Link href="/multimedia/photos">Photography</Link>
-            </li>
-            <li>
-              <Link href="/multimedia/videos">Films and videos</Link>
-            </li>
-            <li>
-              <Link href="/projects">Projects</Link>
-            </li>
-            <li>
-              <Link href="/about">About me</Link>
-            </li>
-          </ul>
+          {!contactSheet.length ? (
+            <p className={styles.frameNote}>
+              Artwork from{" "}
+              <Link href={"/writing/" + leadEssaySlug}>《玻璃外的花》</Link>,
+              not photographs.
+            </p>
+          ) : null}
         </section>
+
+        {featuredVideo ? (
+          <section
+            className={styles.screening}
+            aria-labelledby="screening-title"
+          >
+            <p className={styles.label}>Selected film</p>
+            <div>
+              <h2 id="screening-title">{featuredVideo.title}</h2>
+              <Link className={styles.secondaryLink} href="/multimedia/videos">
+                More films and videos
+              </Link>
+            </div>
+          </section>
+        ) : null}
       </div>
     </main>
   );

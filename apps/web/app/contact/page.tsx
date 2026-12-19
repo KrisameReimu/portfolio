@@ -1,5 +1,4 @@
-import PageShell from "../../components/PageShell";
-import styles from "../site.module.scss";
+import styles from "./editorial.module.scss";
 import {createMetadata} from "../../lib/metadata";
 import {contactCopy, siteMeta} from "../../lib/site";
 
@@ -12,38 +11,45 @@ export const metadata = createMetadata({
 
 export default function ContactPage() {
   return (
-    <PageShell eyebrow="Contact" title={contactCopy.title} summary={contactCopy.summary}>
-      <section className={styles.contactGrid}>
-        <article className={styles.contactCard}>
-          <h2 className={styles.contactCardTitle}>Primary contact</h2>
-          <p className={styles.contactLead}>
-            Email is the best path for clear, durable communication.
-          </p>
-          <div className={styles.contactActions}>
-            <a
-              href={`mailto:${siteMeta.externalLinks.email}`}
-              className={`${styles.button} ${styles.buttonPrimary}`}
-            >
-              {siteMeta.externalLinks.email}
-            </a>
-            <a href={siteMeta.externalLinks.linkedin} className={styles.button}>
-              LinkedIn
-            </a>
-            <a href={siteMeta.externalLinks.github} className={styles.button}>
-              GitHub
-            </a>
-          </div>
-        </article>
+    <main className={styles.letter}>
+      <header className={styles.masthead}>
+        <p className={styles.kicker}>Contact</p>
+        <h1>{contactCopy.title}</h1>
+        <p className={styles.deck}>{contactCopy.summary}</p>
+      </header>
+      <div className={styles.paper}>
+        <section className={styles.contactGrid}>
+          <article className={styles.contactCard}>
+            <h2 className={styles.contactCardTitle}>Primary contact</h2>
+            <p className={styles.contactLead}>
+              Email is the best path for clear, durable communication.
+            </p>
+            <div className={styles.contactActions}>
+              <a
+                href={`mailto:${siteMeta.externalLinks.email}`}
+                className={styles.email}
+              >
+                {siteMeta.externalLinks.email}
+              </a>
+              <a href={siteMeta.externalLinks.linkedin} className={styles.button}>
+                LinkedIn
+              </a>
+              <a href={siteMeta.externalLinks.github} className={styles.button}>
+                GitHub
+              </a>
+            </div>
+          </article>
 
-        <article className={styles.contactCard}>
-          <h2 className={styles.contactCardTitle}>{contactCopy.wechatTitle}</h2>
-          <p className={styles.contactLead}>{contactCopy.wechatSummary}</p>
-          <div className={styles.recognitionThumb}>
-            <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" />
-          </div>
-          <p className={styles.contactLead}>{contactCopy.note}</p>
-        </article>
-      </section>
-    </PageShell>
+          <article className={styles.contactCard}>
+            <h2 className={styles.contactCardTitle}>{contactCopy.wechatTitle}</h2>
+            <p className={styles.contactLead}>{contactCopy.wechatSummary}</p>
+            <div className={styles.recognitionThumb}>
+              <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
+            </div>
+            <p className={styles.contactLead}>{contactCopy.note}</p>
+          </article>
+        </section>
+      </div>
+    </main>
   );
 }

@@ -1,67 +1,59 @@
 import Link from "next/link";
-import PageShell from "../../components/PageShell";
 import JsonLd from "../../components/JsonLd";
-import styles from "../site.module.scss";
 import {createMetadata} from "../../lib/metadata";
+import {getAllPhotos} from "../../lib/content/media";
+import styles from "./media-editorial.module.scss";
 
 export const metadata = createMetadata({
   title: "Multimedia",
-  description:
-    "A medium-first archive for photos, videos, and future visual work.",
+  description: "Photographs and moving images by Echo Chen.",
   path: "/multimedia"
 });
 
-export default function MultimediaPage() {
-  return (
-    <PageShell
-      eyebrow="Multimedia"
-      title="Visual work, gathered by medium."
-      summary="Photos and videos stay distinct here. The point is quiet discovery, not one undifferentiated feed."
-    >
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "Multimedia",
-          description: "Visual archive by medium",
-          url: "https://www.chenchen-echo.com/multimedia"
-        }}
-      />
+export default async function MultimediaPage() {
+  const photo = (await getAllPhotos()).find(item => item.cover.startsWith("/"));
 
-      <section className={styles.mediaGrid}>
-        <article className={styles.mediaCard}>
-          <h2 className={styles.mediaCardTitle}>Photos</h2>
-          <p className={styles.sectionLead}>
-            Real-world still images arranged as a quieter archive.
-          </p>
-          <Link href="/multimedia/photos" className={styles.textLink}>
-            Open photos
+  return (
+    <main className={styles.paper}>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Multimedia",
+        description: "Photographs and moving images by Echo Chen.",
+        url: "https://www.chenchen-echo.com/multimedia"
+      }} />
+      <header className={styles.mast}>
+        <p className={styles.kicker}>The visual archive</p>
+        <h1>Multimedia</h1>
+        <p>Two ways to look: a still frame or a sequence.</p>
+      </header>
+      <div className={styles.spread}>
+        <section className={styles.stills}>
+          <Link href="/multimedia/photos" className={styles.entry}>
+            <img
+              src={photo?.cover ?? "/content/visuals/assets/page-heroes/photos-moments-places-stories-archive.jpg"}
+              alt=""
+            />
+            <p className={styles.kicker}>01 / Still images</p>
+            <h2>Photos</h2>
           </Link>
-        </article>
-        <article className={styles.mediaCard}>
-          <h2 className={styles.mediaCardTitle}>Videos</h2>
-          <p className={styles.sectionLead}>
-            Motion work, clips, and documentary edits in a year-first archive.
-          </p>
-          <Link href="/multimedia/videos" className={styles.textLink}>
-            Open videos
+          <p>Photographs from the street and farther afield.</p>
+          {!photo && <p className={styles.kicker}>Illustrated archive cover</p>}
+        </section>
+        <section className={styles.motion}>
+          <Link href="/multimedia/videos" className={styles.entry}>
+            <img
+              src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <p className={styles.kicker}>02 / Moving images</p>
+            <h2>Videos</h2>
           </Link>
-        </article>
-        <article className={styles.mediaCard}>
-          <h2 className={styles.mediaCardTitle}>AI Visuals</h2>
-          <p className={styles.sectionLead}>
-            Reserved for future image and poster experiments, not yet part of
-            the core public archive.
-          </p>
-        </article>
-        <article className={styles.mediaCard}>
-          <h2 className={styles.mediaCardTitle}>Process</h2>
-          <p className={styles.sectionLead}>
-            Reserved for behind-the-scenes notes, tools, and before/after
-            comparisons when the archive is ready.
-          </p>
-        </article>
-      </section>
-    </PageShell>
+          <p>Documentary cuts and short visual stories.</p><p className={styles.kicker}>Illustrated archive cover</p>
+        </section>
+      </div>
+    </main>
   );
 }

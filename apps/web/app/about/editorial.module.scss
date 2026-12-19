@@ -1,0 +1,116 @@
+.author {
+  --edition-ink: #162e26;
+  --edition-paper: #f7eddd;
+  --edition-rule: #c5ae8d;
+  --edition-accent: #84521b;
+  --edition-serif: Georgia, "Times New Roman", serif;
+  background: var(--edition-paper);
+  color: var(--edition-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--edition-accent);
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  h2,
+  h3 {
+    font-family: var(--edition-serif);
+    font-weight: 500;
+    margin: 0;
+  }
+}
+.masthead,
+.paper {
+  max-width: 68rem;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  margin-inline: auto;
+}
+.masthead {
+  padding-block: clamp(2.75rem, 7vw, 6.5rem) clamp(1.75rem, 4vw, 3.5rem);
+  h1 {
+    font: 500 clamp(2.45rem, 6.4vw, 5.5rem) / 1.02 var(--edition-serif);
+    max-width: 19ch;
+    margin: 0;
+    letter-spacing: -0.035em;
+  }
+}
+.kicker {
+  color: var(--edition-accent);
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck {
+  font: 1.2rem/1.55 var(--edition-serif);
+  max-width: 51ch;
+  margin: 1.25rem 0 0;
+}
+.paper {
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+.author .paper {
+  max-width: 63rem;
+}
+.aboutGrid,
+.recognitionGrid,
+.archiveGrid {
+  display: grid;
+}
+.aboutCard {
+  border-top: 1px solid var(--edition-rule);
+  padding-block: 1.15rem;
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 35rem);
+  gap: 0.55rem 1.25rem;
+}
+.aboutCardTitle {
+  font-size: 1.3rem;
+}
+.aboutLead,
+.cardTitle,
+.recognitionTitle {
+  margin: 0;
+  line-height: 1.65;
+}
+.section {
+  margin-top: clamp(2.1rem, 6vw, 4rem);
+}
+.sectionHeader {
+  margin-bottom: 0.9rem;
+}
+.sectionTitle {
+  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
+}
+.sectionLead {
+  margin: 0.45rem 0 0;
+  max-width: 52ch;
+}
+.recognitionCard,
+.archiveCard {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--edition-rule);
+}
+.authorLinks {
+  display: flex;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+.button,
+.buttonPrimary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 620px) {
+  .aboutCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
