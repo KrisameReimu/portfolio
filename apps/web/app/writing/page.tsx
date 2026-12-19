@@ -61,7 +61,7 @@ export default async function WritingIndexPage() {
             <p className={styles.kicker}>01 / Opening essay</p>
             <h2><Link href={`/writing/${lead.slug}`}>{lead.title}</Link></h2>
             <p>{lead.summary}</p>
-            <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay <span aria-hidden="true">↗</span></Link>
+            <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay</Link>
           </div>
         </section>
       ) : null}
