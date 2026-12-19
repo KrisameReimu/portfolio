@@ -13,8 +13,7 @@ import {formatDate} from "../../lib/utils";
 
 export const metadata = createMetadata({
   title: "Writing",
-  description:
-    "Essays, reflections, and long-form notes from Echo Chen. This archive is designed to remain readable, citable, and durable.",
+  description: "Essays, reflections, and long-form notes from Echo Chen.",
   path: "/writing"
 });
 
@@ -28,52 +27,54 @@ export default async function WritingIndexPage() {
   return (
     <PageShell
       eyebrow="Writing Archive"
-      title="Long-form writing that stays readable over time."
-      summary="This archive keeps essays, reflections, and technical or cultural notes in one calm editorial surface."
+      title="Writing"
+      summary="Essays on books, city life, and the ways we see the world."
     >
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "CollectionPage",
-                name: "Writing",
-                description: "Writing archive from Echo Chen",
-                url: "https://www.chenchen-echo.com/writing"
-              },
-              createItemListJsonLd(
-                "Writing archive",
-                posts.map(post => ({
-                  name: post.title,
-                  path: `/writing/${post.slug}`,
-                  description: post.summary
-                }))
-              )
-            ]
-          }}
-        />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              name: "Writing",
+              description: "Writing archive from Echo Chen",
+              url: "https://www.chenchen-echo.com/writing"
+            },
+            createItemListJsonLd(
+              "Writing archive",
+              posts.map(post => ({
+                name: post.title,
+                path: `/writing/${post.slug}`,
+                description: post.summary
+              }))
+            )
+          ]
+        }}
+      />
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
             <h2 className={styles.sectionTitle}>Featured</h2>
-            <p className={styles.sectionLead}>
-              A small set of essays that best represent the archive right now.
-            </p>
           </div>
         </div>
         <div className={styles.list}>
           {featured.map(post => (
             <article key={post.slug} className={styles.articleListItem}>
               <h3>
-                <Link href={`/writing/${post.slug}`} className={styles.articleLink}>
+                <Link
+                  href={`/writing/${post.slug}`}
+                  className={styles.articleLink}
+                >
                   {post.title}
                 </Link>
               </h3>
               <p className={styles.sectionLead}>{post.summary}</p>
               <div className={styles.cardMeta}>
                 <span>{formatDate(post.date)}</span>
-                <span>{post.readingTime ? `${post.readingTime} min` : "Essay"}</span>
+                <span>
+                  {post.readingTime ? `${post.readingTime} min` : "Essay"}
+                </span>
               </div>
             </article>
           ))}
@@ -84,10 +85,6 @@ export default async function WritingIndexPage() {
         <div className={styles.sectionHeader}>
           <div>
             <h2 className={styles.sectionTitle}>Latest writing</h2>
-            <p className={styles.sectionLead}>
-              Every article stays on a stable URL and remains available as part
-              of the long-term archive.
-            </p>
           </div>
           <a href="/feed.xml" className={styles.textLink}>
             RSS feed
@@ -97,7 +94,10 @@ export default async function WritingIndexPage() {
           {posts.map(post => (
             <article key={post.slug} className={styles.articleListItem}>
               <h3>
-                <Link href={`/writing/${post.slug}`} className={styles.articleLink}>
+                <Link
+                  href={`/writing/${post.slug}`}
+                  className={styles.articleLink}
+                >
                   {post.title}
                 </Link>
               </h3>
@@ -115,9 +115,6 @@ export default async function WritingIndexPage() {
         <div className={styles.sectionHeader}>
           <div>
             <h2 className={styles.sectionTitle}>Archive by year</h2>
-            <p className={styles.sectionLead}>
-              Year grouping stays visible for people and search systems alike.
-            </p>
           </div>
         </div>
         <div className={styles.archiveGrid}>

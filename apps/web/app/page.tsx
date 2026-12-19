@@ -1,248 +1,161 @@
+import Image from "next/image";
 import Link from "next/link";
-import PageShell from "../components/PageShell";
 import JsonLd from "../components/JsonLd";
-import styles from "./site.module.scss";
-import {getFeaturedWritingPosts} from "../lib/content/writing";
-import {getAllProjects} from "../lib/content/projects";
+import {getAllWritingPosts} from "../lib/content/writing";
 import {createMetadata} from "../lib/metadata";
-import {homeCopy, siteMeta} from "../lib/site";
+import {siteMeta} from "../lib/site";
 import {createItemListJsonLd} from "../lib/structured-data";
 import {formatDate} from "../lib/utils";
+import styles from "./home-editorial.module.scss";
+
+const intro =
+  "I write essays, take photographs, and make small interactive things in Hong Kong.";
+const leadEssaySlug = "flowers-beyond-the-glass";
+const portraitPath =
+  "/content/visuals/assets/page-heroes/home-echo-chen-portrait.webp";
 
 export const metadata = createMetadata({
-  title: "Writing, projects, and visual archive",
-  description: homeCopy.intro,
+  title: "Writer, photographer, and maker in Hong Kong",
+  description: intro,
   path: "/"
 });
 
 export default async function HomePage() {
-  const [featuredWriting, projects] = await Promise.all([
-    getFeaturedWritingPosts(3),
-    getAllProjects()
-  ]);
+  const posts = await getAllWritingPosts();
+  const leadEssay = posts.find(post => post.slug === leadEssaySlug);
+  const selected = posts
+    .filter(post => post.slug !== leadEssaySlug && post.featured)
+    .slice(0, 2);
 
   return (
-    <main className={styles.page}>
-      <div className={styles.shell}>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "WebSite",
-                name: siteMeta.siteName,
-                url: siteMeta.siteUrl,
-                description: siteMeta.defaultDescription
-              },
-              {
-                "@type": "Person",
-                name: siteMeta.ownerName,
-                alternateName: siteMeta.ownerNameZh,
-                url: `${siteMeta.siteUrl}/about`,
-                sameAs: [
-                  siteMeta.externalLinks.github,
-                  siteMeta.externalLinks.linkedin,
-                  siteMeta.externalLinks.youtube
-                ],
-                jobTitle: "AI developer, multimedia storyteller, writer"
-              },
-              {
-                "@type": "WebPage",
-                name: "Home",
-                description: homeCopy.intro,
-                url: siteMeta.siteUrl
-              },
-              createItemListJsonLd(
-                "Featured writing",
-                featuredWriting.map(post => ({
-                  name: post.title,
-                  path: `/writing/${post.slug}`,
-                  description: post.summary
-                }))
-              ),
-              createItemListJsonLd(
-                "Selected projects",
-                projects.slice(0, 3).map(project => ({
-                  name: project.title,
-                  path: `/projects/${project.slug}`,
-                  description: project.summary
-                }))
-              )
-            ]
-          }}
-        />
+    <main className={styles.home}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: siteMeta.siteName,
+              url: siteMeta.siteUrl,
+              description: siteMeta.defaultDescription
+            },
+            {
+              "@type": "Person",
+              name: siteMeta.ownerName,
+              alternateName: siteMeta.ownerNameZh,
+              url: siteMeta.siteUrl + "/about",
+              sameAs: [
+                siteMeta.externalLinks.github,
+                siteMeta.externalLinks.linkedin,
+                siteMeta.externalLinks.youtube
+              ],
+              jobTitle: "Writer, photographer, and interactive maker"
+            },
+            {
+              "@type": "WebPage",
+              name: "Home",
+              description: intro,
+              url: siteMeta.siteUrl
+            },
+            createItemListJsonLd(
+              "Selected essays",
+              [...(leadEssay ? [leadEssay] : []), ...selected].map(post => ({
+                name: post.title,
+                path: "/writing/" + post.slug,
+                description: post.summary
+              }))
+            )
+          ]
+        }}
+      />
 
-        <section className={styles.hero}>
-          <div className={styles.heroSplit}>
-            <div>
-              <p className={styles.heroEyebrow}>{homeCopy.tagline}</p>
-              <h1 className={styles.heroTitle}>{homeCopy.title}</h1>
-              <p className={styles.heroSummary}>{homeCopy.intro}</p>
-              <div className={styles.heroMeta}>
-                <span className={styles.metaPill}>Writing archive</span>
-                <span className={styles.metaPill}>Engineering dossiers</span>
-                <span className={styles.metaPill}>Visual archive</span>
-              </div>
-              <div className={styles.contactActions}>
-                <Link
-                  href="/writing"
-                  className={`${styles.button} ${styles.buttonPrimary}`}
-                >
-                  Read Writing
-                </Link>
-                <Link href="/projects" className={styles.button}>
-                  View Projects
-                </Link>
-                <a href={siteMeta.externalLinks.resume} className={styles.button}>
-                  Open CV
-                </a>
-              </div>
-            </div>
-            <aside className={styles.signalRail} aria-label="Home signals">
-              {homeCopy.rail.map(item => (
-                <article key={item.title} className={styles.signalCard}>
-                  <p className={styles.signalTitle}>{item.title}</p>
-                  <p className={styles.signalBody}>{item.body}</p>
-                </article>
-              ))}
-            </aside>
+      <section className={styles.masthead} aria-labelledby="home-title">
+        <div className={styles.mastheadInner}>
+          <div className={styles.identity}>
+            <p className={styles.kicker}>An independent notebook · Hong Kong</p>
+            <h1 id="home-title">Echo Chen</h1>
+            <p className={styles.intro}>{intro}</p>
           </div>
-        </section>
+          <figure className={styles.portrait}>
+            <div className={styles.print}>
+              <Image
+                src={portraitPath}
+                width={451}
+                height={657}
+                alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
+                fetchPriority="high"
+                loading="eager"
+                unoptimized
+              />
+            </div>
+            <figcaption>Illustrated portrait</figcaption>
+          </figure>
+          {leadEssay ? (
+            <div className={styles.entry}>
+              <span className={styles.registrationMark} aria-hidden="true" />
+              <Link
+                className={styles.action}
+                href={"/writing/" + leadEssay.slug}
+              >
+                <span lang="zh-Hans">《{leadEssay.title}》</span>
+                <span className={styles.actionLabel}>Read essay</span>
+              </Link>
+            </div>
+          ) : (
+            <div className={styles.entry}>
+              <Link className={styles.action} href="/writing">
+                Read the writing archive
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
 
-        <section className={styles.section}>
-          <div className={styles.introGrid}>
+      <div className={styles.paper}>
+        <section className={styles.reading} aria-labelledby="selected-title">
+          <header className={styles.sectionHeader}>
             <div>
-              <h2 className={styles.sectionTitle}>Positioning</h2>
-              <p className={styles.introLead}>
-                The site is not a profile summary first. It is a durable public
-                archive first.
-              </p>
-              <p className={styles.introBody}>{homeCopy.positioning}</p>
+              <p className={styles.label}>The notebook</p>
+              <h2 id="selected-title">Selected writing</h2>
             </div>
-            <div className={styles.signalRail}>
-              <article className={styles.signalCard}>
-                <p className={styles.signalTitle}>Best entry point</p>
-                <p className={styles.signalBody}>
-                  Start with Writing if you want voice, Projects if you want
-                  proof, and About if you want entity context.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Selected Writing</h2>
-              <p className={styles.sectionLead}>
-                Long-form essays and notes that carry the strongest author
-                voice.
-              </p>
-            </div>
-            <Link href="/writing" className={styles.textLink}>
-              Open archive
+            <Link className={styles.secondaryLink} href="/writing">
+              All writing
             </Link>
-          </div>
-          <div className={styles.list}>
-            {featuredWriting.map(post => (
-              <article key={post.slug} className={styles.articleListItem}>
-                <h3>
-                  <Link href={`/writing/${post.slug}`} className={styles.articleLink}>
-                    {post.title}
-                  </Link>
+          </header>
+          <div className={styles.essayList}>
+            {selected.map(post => (
+              <article className={styles.essay} key={post.slug}>
+                <time className={styles.date} dateTime={post.date}>
+                  {formatDate(post.date)}
+                </time>
+                <h3 lang="zh-Hans">
+                  <Link href={"/writing/" + post.slug}>{post.title}</Link>
                 </h3>
-                <p className={styles.sectionLead}>{post.summary}</p>
-                <div className={styles.cardMeta}>
-                  <span>{formatDate(post.date)}</span>
-                  <span>{post.readingTime ? `${post.readingTime} min` : "Essay"}</span>
-                </div>
+                <p lang="zh-Hans">{post.summary}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Selected Projects</h2>
-              <p className={styles.sectionLead}>
-                Projects organized as dossiers: scope, constraints,
-                implementation, and outcomes.
-              </p>
-            </div>
-            <Link href="/projects" className={styles.textLink}>
-              Open dossiers
-            </Link>
+        <section className={styles.otherWork} aria-labelledby="other-work">
+          <div>
+            <p className={styles.label}>Beyond writing</p>
+            <h2 id="other-work">Other ways I make things</h2>
           </div>
-          <div className={styles.projectGrid}>
-            {projects.slice(0, 3).map(project => (
-              <article key={project.slug} className={styles.projectCard}>
-                <p className={styles.eyebrow}>{project.timeline}</p>
-                <h3 className={styles.projectCardTitle}>{project.title}</h3>
-                <p className={styles.sectionLead}>{project.summary}</p>
-                <div className={styles.projectMeta}>
-                  <span>{project.role}</span>
-                  <span>{project.organization}</span>
-                </div>
-                <p>
-                  <Link href={`/projects/${project.slug}`} className={styles.projectLink}>
-                    View dossier
-                  </Link>
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Multimedia</h2>
-              <p className={styles.sectionLead}>
-                A quiet entry point into photos, video, and future visual
-                archive areas.
-              </p>
-            </div>
-          </div>
-          <div className={styles.mediaGrid}>
-            <article className={styles.mediaCard}>
-              <h3 className={styles.mediaCardTitle}>Photos</h3>
-              <p className={styles.sectionLead}>
-                Gallery-first, low-chrome image archive.
-              </p>
-              <Link href="/multimedia/photos" className={styles.textLink}>
-                Open photos
-              </Link>
-            </article>
-            <article className={styles.mediaCard}>
-              <h3 className={styles.mediaCardTitle}>Videos</h3>
-              <p className={styles.sectionLead}>
-                Cinematic cards and a year-first archive of visual stories.
-              </p>
-              <Link href="/multimedia/videos" className={styles.textLink}>
-                Open videos
-              </Link>
-            </article>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Recognition</h2>
-              <p className={styles.sectionLead}>
-                Compact credibility signals, not a full award wall.
-              </p>
-            </div>
-          </div>
-          <div className={styles.recognitionGrid}>
-            {homeCopy.recognition.map(item => (
-              <article key={item} className={styles.recognitionCard}>
-                <h3 className={styles.recognitionTitle}>{item}</h3>
-              </article>
-            ))}
-          </div>
+          <ul>
+            <li>
+              <Link href="/multimedia/photos">Photography</Link>
+            </li>
+            <li>
+              <Link href="/multimedia/videos">Films and videos</Link>
+            </li>
+            <li>
+              <Link href="/projects">Projects</Link>
+            </li>
+            <li>
+              <Link href="/about">About me</Link>
+            </li>
+          </ul>
         </section>
       </div>
     </main>

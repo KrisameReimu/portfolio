@@ -54,8 +54,9 @@ export default async function WritingDetailPage({
   if (!post) notFound();
 
   const currentIndex = posts.findIndex(entry => entry.slug === post.slug);
-  const previous = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
-  const next = currentIndex > 0 ? posts[currentIndex - 1] : null;
+  const adjacent = [posts[currentIndex + 1], posts[currentIndex - 1]].filter(
+    Boolean
+  );
 
   return (
     <PageShell eyebrow="Writing" title={post.title} summary={post.summary}>
@@ -93,6 +94,7 @@ export default async function WritingDetailPage({
           <span>{post.title}</span>
         </nav>
         <div className={styles.articleMeta}>
+          <span>{siteMeta.ownerName}</span>
           <span>{formatDate(post.date)}</span>
           {post.readingTime ? <span>{post.readingTime} min read</span> : null}
           {post.tags.slice(0, 2).map(tag => (
@@ -112,35 +114,31 @@ export default async function WritingDetailPage({
         ) : null}
       </article>
 
-      <section className={styles.section}>
+      <nav className={styles.section} aria-labelledby="continue-reading">
         <div className={styles.sectionHeader}>
-          <div>
-            <h2 className={styles.sectionTitle}>Continue reading</h2>
-          </div>
+          <h2 id="continue-reading" className={styles.sectionTitle}>
+            Continue reading
+          </h2>
+          <Link href="/writing" className={styles.textLink}>
+            Back to Writing
+          </Link>
         </div>
-        <div className={styles.archiveGrid}>
-          {next ? (
-            <article className={styles.archiveCard}>
-              <p className={styles.eyebrow}>Next</p>
-              <h3 className={styles.cardTitle}>{next.title}</h3>
-              <p className={styles.sectionLead}>{next.summary}</p>
-              <Link href={`/writing/${next.slug}`} className={styles.textLink}>
-                Open article
-              </Link>
+        <div className={styles.list}>
+          {adjacent.map(entry => (
+            <article key={entry.slug} className={styles.articleListItem}>
+              <h3>
+                <Link
+                  href={"/writing/" + entry.slug}
+                  className={styles.articleLink}
+                >
+                  {entry.title}
+                </Link>
+              </h3>
+              <p className={styles.sectionLead}>{entry.summary}</p>
             </article>
-          ) : null}
-          {previous ? (
-            <article className={styles.archiveCard}>
-              <p className={styles.eyebrow}>Previous</p>
-              <h3 className={styles.cardTitle}>{previous.title}</h3>
-              <p className={styles.sectionLead}>{previous.summary}</p>
-              <Link href={`/writing/${previous.slug}`} className={styles.textLink}>
-                Open article
-              </Link>
-            </article>
-          ) : null}
+          ))}
         </div>
-      </section>
+      </nav>
     </PageShell>
   );
 }
