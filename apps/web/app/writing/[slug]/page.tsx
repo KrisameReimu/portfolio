@@ -1,8 +1,7 @@
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import JsonLd from "../../../components/JsonLd";
-import PageShell from "../../../components/PageShell";
-import styles from "../../site.module.scss";
+import styles from "../writing.module.scss";
 import {
   getAllWritingPosts,
   getWritingPostBySlug
@@ -54,11 +53,14 @@ export default async function WritingDetailPage({
   if (!post) notFound();
 
   const currentIndex = posts.findIndex(entry => entry.slug === post.slug);
-  const previous = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
-  const next = currentIndex > 0 ? posts[currentIndex - 1] : null;
+  const adjacent = [
+    {entry: posts[currentIndex + 1], label: "Next essay"},
+    {entry: posts[currentIndex - 1], label: "Previous essay"}
+  ];
+  const html = stripRepeatedTitle(post.html || "", post.title);
 
   return (
-    <PageShell eyebrow="Writing" title={post.title} summary={post.summary}>
+    <main className={styles.paper}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -84,63 +86,47 @@ export default async function WritingDetailPage({
         }}
       />
 
-      <article className={styles.articlePage}>
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span className={styles.breadcrumbSeparator}>/</span>
-          <Link href="/writing">Writing</Link>
-          <span className={styles.breadcrumbSeparator}>/</span>
-          <span>{post.title}</span>
-        </nav>
-        <div className={styles.articleMeta}>
-          <span>{formatDate(post.date)}</span>
-          {post.readingTime ? <span>{post.readingTime} min read</span> : null}
-          {post.tags.slice(0, 2).map(tag => (
-            <span key={tag} className={styles.tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div
-          className={styles.articleBody}
-          dangerouslySetInnerHTML={{__html: post.html || ""}}
-        />
-        {post.distribution?.wechatUrl ? (
-          <div className={styles.articleMeta}>
-            <a href={post.distribution.wechatUrl}>Also on WeChat</a>
+      <article className={styles.article}>
+        <header className={styles.articleHeader}>
+          <Link className={styles.read} href="/writing">← Back to Writing</Link>
+          <h1>{post.title}</h1>
+          <div className={styles.byline}>
+            <span>{siteMeta.ownerName}</span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.readingTime ? <span>{post.readingTime} min read</span> : null}
           </div>
+          {post.summary ? <p className={styles.dek}>{post.summary}</p> : null}
+          {post.tags.length ? <p className={styles.tags}>{post.tags.slice(0, 2).join(" · ")}</p> : null}
+        </header>
+        <div className={styles.prose} dangerouslySetInnerHTML={{__html: html}} />
+        {post.distribution?.wechatUrl ? (
+          <p className={styles.source}><a href={post.distribution.wechatUrl}>Also on WeChat</a></p>
         ) : null}
       </article>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <div>
-            <h2 className={styles.sectionTitle}>Continue reading</h2>
-          </div>
-        </div>
-        <div className={styles.archiveGrid}>
-          {next ? (
-            <article className={styles.archiveCard}>
-              <p className={styles.eyebrow}>Next</p>
-              <h3 className={styles.cardTitle}>{next.title}</h3>
-              <p className={styles.sectionLead}>{next.summary}</p>
-              <Link href={`/writing/${next.slug}`} className={styles.textLink}>
-                Open article
-              </Link>
-            </article>
-          ) : null}
-          {previous ? (
-            <article className={styles.archiveCard}>
-              <p className={styles.eyebrow}>Previous</p>
-              <h3 className={styles.cardTitle}>{previous.title}</h3>
-              <p className={styles.sectionLead}>{previous.summary}</p>
-              <Link href={`/writing/${previous.slug}`} className={styles.textLink}>
-                Open article
-              </Link>
-            </article>
-          ) : null}
-        </div>
-      </section>
-    </PageShell>
+      <nav className={styles.continue} aria-labelledby="continue-reading">
+        <h2 id="continue-reading">Continue reading</h2>
+        <ul className={styles.entries}>
+          {adjacent.map(({entry, label}) => entry ? (
+            <li key={entry.slug}>
+              <span className={styles.kicker}>{label}</span>
+              <div><Link href={`/writing/${entry.slug}`}>{entry.title}</Link><p>{entry.summary}</p></div>
+            </li>
+          ) : null)}
+        </ul>
+        <Link className={styles.read} href="/writing">← All essays</Link>
+      </nav>
+    </main>
   );
+}
+
+// The approved Markdown remains intact. Suppress only an identical leading H1
+// in the rendered reading view, not distinct headings or later source text.
+function stripRepeatedTitle(html: string, title: string): string {
+  return html.replace(/^\s*<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/i, (heading, inside: string) => {
+    const normalized = inside.replace(/<[^>]*>/g, "")
+      .replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/\s+/g, " ").trim().normalize("NFC");
+    return normalized === title.replace(/\s+/g, " ").trim().normalize("NFC") ? "" : heading;
+  });
 }

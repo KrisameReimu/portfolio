@@ -1,0 +1,104 @@
+.letter {
+  --edition-ink: #162e26;
+  --edition-paper: #f7eddd;
+  --edition-rule: #c5ae8d;
+  --edition-accent: #84521b;
+  --edition-serif: Georgia, "Times New Roman", serif;
+  background: var(--edition-paper);
+  color: var(--edition-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--edition-accent);
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  h2,
+  h3 {
+    font-family: var(--edition-serif);
+    font-weight: 500;
+    margin: 0;
+  }
+}
+.masthead,
+.paper {
+  max-width: 68rem;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  margin-inline: auto;
+}
+.masthead {
+  padding-block: clamp(2.75rem, 7vw, 6.5rem) clamp(1.75rem, 4vw, 3.5rem);
+  h1 {
+    font: 500 clamp(2.45rem, 6.4vw, 5.5rem) / 1.02 var(--edition-serif);
+    max-width: 19ch;
+    margin: 0;
+    letter-spacing: -0.035em;
+  }
+}
+.kicker {
+  color: var(--edition-accent);
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck {
+  font: 1.2rem/1.55 var(--edition-serif);
+  max-width: 51ch;
+  margin: 1.25rem 0 0;
+}
+.paper {
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+.letter .masthead,
+.letter .paper {
+  max-width: 53rem;
+}
+.contactGrid {
+  border-top: 1px solid var(--edition-rule);
+}
+.contactCard {
+  padding-block: 1.55rem;
+  + .contactCard {
+    border-top: 1px solid var(--edition-rule);
+  }
+}
+.contactCardTitle {
+  font-size: 1.55rem;
+}
+.contactLead {
+  margin: 0.5rem 0 0;
+  max-width: 50ch;
+  line-height: 1.55;
+}
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+  margin-top: 0.6rem;
+}
+.email {
+  width: 100%;
+  font: clamp(1.32rem, 4vw, 2.1rem) / 1.3 var(--edition-serif);
+  padding-block: 0.65rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.recognitionThumb {
+  margin-block: 1rem;
+  img {
+    display: block;
+    width: min(100%, 12rem);
+    height: auto;
+    object-fit: contain;
+  }
+}

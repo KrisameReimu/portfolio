@@ -1,0 +1,139 @@
+.gallery {
+  width: min(1060px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: clamp(25px, 6vw, 64px) 0 12px;
+  color: #182f26;
+  scroll-margin-top: 140px;
+}
+
+.heading {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 19px;
+}
+
+.heading h1 {
+  margin: 14px 0 8px;
+  font: 600 clamp(2.75rem, 8vw, 6rem) / 1.05 var(--font-display), serif;
+  letter-spacing: -0.05em;
+}
+
+.heading p,
+.unpublished p,
+.print figcaption p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #725224;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.gallery a:focus-visible {
+  outline: 2px solid #725224;
+  outline-offset: 4px;
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 24px);
+  padding: 26px 0;
+}
+
+.index a {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.index img,
+.unpublished img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.index span {
+  display: block;
+  padding-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.printSequence {
+  display: grid;
+  gap: clamp(30px, 6vw, 72px);
+  padding-top: 20px;
+}
+
+.print {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px clamp(18px, 4vw, 44px);
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 140px;
+}
+
+.print img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+}
+
+.print h2,
+.unpublished h2 {
+  margin: 4px 0 9px;
+  font: 600 clamp(1.55rem, 3.4vw, 2.55rem) / 1.2 var(--font-display), serif;
+}
+
+.print figcaption p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.unpublished {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 18px clamp(20px, 4vw, 48px);
+  margin: 24px 0 0;
+}
+
+.unpublished .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #725224;
+  text-transform: uppercase;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  padding: 15px 0 0;
+  margin-top: 28px;
+  border-top: 1px solid var(--border-strong);
+}
+
+@media (max-width: 660px) {
+  .unpublished,
+  .print {
+    grid-template-columns: 1fr;
+  }
+}

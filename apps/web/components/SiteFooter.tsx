@@ -1,22 +1,30 @@
-import styles from "../app/site.module.scss";
+import Link from "next/link";
+import styles from "./editorial-chrome.module.scss";
 import {siteMeta} from "../lib/site";
 
 export default function SiteFooter() {
   return (
-    <footer className={styles.siteFooter}>
-      <div className={styles.shell}>
-        <div className={styles.footerInner}>
-          <p>
-            {siteMeta.siteName} builds AI systems, writing, and visual work into
-            one long-term archive.
-          </p>
-          <div className={styles.footerLinks}>
-            <a href={siteMeta.externalLinks.github}>GitHub</a>
-            <a href={siteMeta.externalLinks.linkedin}>LinkedIn</a>
-            <a href={siteMeta.externalLinks.youtube}>YouTube</a>
-            <a href={`mailto:${siteMeta.externalLinks.email}`}>Email</a>
-          </div>
+    <footer className={styles.colophon}>
+      <div className={styles.footerFrame}>
+        <div>
+          <Link href="/" className={styles.wordmark}>Echo Chen</Link>
+          <p>Essays, photographs, and small interactive things from Hong Kong.</p>
         </div>
+        <nav aria-label="Explore the archive">
+          <Link href="/writing">Writing</Link>
+          <Link href="/multimedia/photos">Photos</Link>
+          <Link href="/multimedia/videos">Films &amp; videos</Link>
+          <Link href="/projects">Projects</Link>
+        </nav>
+        <nav aria-label="About and elsewhere">
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <a href={siteMeta.externalLinks.instagram}>Instagram</a>
+          <a href={siteMeta.externalLinks.github}>GitHub</a>
+          <a href={siteMeta.externalLinks.linkedin}>LinkedIn</a>
+          <a href={siteMeta.externalLinks.youtube}>YouTube</a>
+          <a href={`mailto:${siteMeta.externalLinks.email}`}>Email</a>
+        </nav>
       </div>
     </footer>
   );

@@ -1,0 +1,175 @@
+.index,
+.dossier {
+  --edition-ink: #162e26;
+  --edition-paper: #f7eddd;
+  --edition-rule: #c5ae8d;
+  --edition-accent: #84521b;
+  --edition-serif: Georgia, "Times New Roman", serif;
+  background: var(--edition-paper);
+  color: var(--edition-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--edition-accent);
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  h2,
+  h3 {
+    font-family: var(--edition-serif);
+    font-weight: 500;
+    margin: 0;
+  }
+}
+.masthead,
+.paper {
+  max-width: 68rem;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  margin-inline: auto;
+}
+.masthead {
+  padding-block: clamp(2.75rem, 7vw, 6.5rem) clamp(1.75rem, 4vw, 3.5rem);
+  h1 {
+    font: 500 clamp(2.45rem, 6.4vw, 5.5rem) / 1.02 var(--edition-serif);
+    max-width: 19ch;
+    margin: 0;
+    letter-spacing: -0.035em;
+  }
+}
+.kicker {
+  color: var(--edition-accent);
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck {
+  font: 1.2rem/1.55 var(--edition-serif);
+  max-width: 51ch;
+  margin: 1.25rem 0 0;
+}
+.paper {
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+.projectGrid {
+  border-top: 2px solid var(--edition-ink);
+}
+.projectCard {
+  border-bottom: 1px solid var(--edition-rule);
+  padding-block: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr);
+  gap: 0.55rem 1.8rem;
+  > :not(:first-child) {
+    grid-column: 2;
+  }
+  > p {
+    margin: 0;
+  }
+}
+.eyebrow {
+  font-size: 0.82rem;
+  color: var(--edition-accent);
+}
+.projectCardTitle {
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+  line-height: 1.12;
+}
+.sectionLead {
+  margin: 0;
+  max-width: 66ch;
+  line-height: 1.65;
+}
+.projectMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.87rem;
+}
+.projectLink,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.projectHero {
+  border-block: 1px solid var(--edition-rule);
+  padding-block: 1rem;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}
+.breadcrumbSeparator {
+  color: var(--edition-accent);
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.panel {
+  min-width: 0;
+}
+.asidePanel {
+  border-left: 1px solid var(--edition-rule);
+  padding-inline-start: 1.25rem;
+  .panel + .panel {
+    margin-top: 1.25rem;
+  }
+}
+.sectionTitle {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.articleListItem {
+  margin-top: 1rem;
+}
+.articleListItem h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.18rem;
+}
+.dossier .section {
+  border-top: 1px solid var(--edition-rule);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.stackList,
+.simpleList {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.2rem;
+  line-height: 1.6;
+}
+.stackList li + li,
+.simpleList li + li {
+  margin-top: 0.4rem;
+}
+@media (max-width: 620px) {
+  .projectCard,
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projectCard > :not(:first-child) {
+    grid-column: 1;
+  }
+  .asidePanel {
+    border-left: 0;
+    border-top: 1px solid var(--edition-rule);
+    padding: 1rem 0 0;
+  }
+}
+.list {
+  display: flow-root;
+}
+.sectionHeader {
+  margin-bottom: 0.6rem;
+}
