@@ -113,7 +113,7 @@ export default async function HomePage() {
           {featuredPosts.map(post => (
             <article className={styles.essay} key={post.slug}>
               {post.slug === leadEssaySlug && <Image src="/content/writing/flowers-beyond-the-glass/cover.webp"
-                width={720} height={480} alt="" unoptimized />}
+                width={1922} height={818} alt="" unoptimized />}
               <div>
                 <p className={styles.eyebrow}>Essay</p>
                 <h3 lang="zh-Hans">《{post.slug === companionSlug ? "莫失莫忘" : post.title}》</h3>
