@@ -146,7 +146,8 @@
   width: 100%;
   aspect-ratio: 1.6;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f2f0eb;
 }
 .eyebrow {
   color: #4b5259;
@@ -245,23 +246,23 @@
   align-items: center;
   gap: 12px;
 }
-.film img {
+.filmFrame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.55;
   width: 100%;
   max-height: 115px;
-  height: auto;
-  object-fit: cover;
-  aspect-ratio: 2.55;
+  background-color: #303941;
+  background-size: cover;
+  background-position: center;
 }
 .play {
-  position: absolute;
-  inset: 50% auto auto 11px;
-  translate: 0 -50%;
   color: white;
   background: #20242a;
   border: 1px solid currentColor;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   font-size: 0.75rem;
@@ -367,7 +368,7 @@
   .essay:has(img) img {
     grid-row: 2;
   }
-  .film img {
+  .filmFrame {
     max-height: 145px;
   }
   .recognition ul {

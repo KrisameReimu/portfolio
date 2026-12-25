@@ -149,8 +149,13 @@ export default async function HomePage() {
             <header><h2 id="film-title">Selected multimedia</h2><Link href="/multimedia">Multimedia archive →</Link></header>
             <h3>{featuredVideo.title}</h3>
             <Link className={styles.film} href={featuredVideo.embedUrl ?? "/multimedia/videos"} aria-label={"Watch " + featuredVideo.title}>
-              <Image src={featuredVideo.thumbnail} alt="" width={480} height={360} unoptimized />
-              <span aria-hidden="true" className={styles.play}>▶</span>
+              <span
+                className={styles.filmFrame}
+                aria-hidden="true"
+                style={featuredVideo.thumbnail ? {backgroundImage: `url("${featuredVideo.thumbnail}")`} : undefined}
+              >
+                <span className={styles.play}>▶</span>
+              </span>
               <span>Watch →</span>
             </Link>
           </div>
