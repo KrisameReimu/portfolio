@@ -1,8 +1,8 @@
 .masthead,
 .colophon {
-  --binding: #17342b;
-  --paper: #fcf8f2;
-  --gold: #efc17a;
+  --binding: #faf9f6;
+  --paper: #20242a;
+  --gold: #395f7c;
   background: var(--binding);
   color: var(--paper);
 }
@@ -10,7 +10,7 @@
 .masthead {
   position: relative;
   z-index: 20;
-  border-bottom: 2px solid #895b29;
+  border-bottom: 1px solid #cbd0d3;
 }
 
 .frame,
@@ -29,7 +29,7 @@
 
 .wordmark {
   display: inline-block;
-  font: 600 clamp(1.15rem, 2.1vw, 1.55rem) / 1.1 var(--font-display), serif;
+  font: 600 clamp(1.15rem, 2.1vw, 1.55rem) / 1.1 var(--font-body), sans-serif;
   letter-spacing: -0.028em;
   white-space: nowrap;
 }
@@ -95,14 +95,14 @@
   min-width: 160px;
   padding: 6px 14px;
   background: var(--binding);
-  border: 1px solid #927049;
-  box-shadow: 0 8px 24px rgba(20, 36, 29, 0.2);
+  border: 1px solid #cbd0d3;
+  box-shadow: 0 8px 24px rgba(32, 36, 42, 0.12);
 }
 
 .colophon {
-  margin-top: clamp(52px, 9vw, 104px);
+  margin-top: 0;
   padding-block: clamp(28px, 6vw, 60px);
-  border-top: 2px solid #895b29;
+  border-top: 1px solid #cbd0d3;
 }
 
 .footerFrame {
@@ -112,7 +112,7 @@
 }
 
 .footerFrame p {
-  color: #e9dcc7;
+  color: #4b5259;
   max-width: 28ch;
   line-height: 1.65;
   margin-bottom: 0;
