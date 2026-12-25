@@ -6,7 +6,7 @@ export const siteMeta = {
   defaultTitle: "Echo Chen 陈琛 | AI × Multimedia Storyteller",
   defaultDescription:
     "Echo Chen (陈琛) — AI developer, multimedia storyteller, and writer building a long-term archive of projects, essays, and visual work.",
-  defaultOgImage: "/android-chrome-384x384.png",
+  defaultOgImage: "/social-card.jpg",
   navItems: [
     {href: "/", label: "Home"},
     {href: "/writing", label: "Writing"},
@@ -20,6 +20,7 @@ export const siteMeta = {
     linkedin: "https://www.linkedin.com/in/chenchenai/",
     youtube: "https://www.youtube.com/@KrisameReimu",
     instagram: "https://www.instagram.com/krisame_reimu/",
+    threads: "https://www.threads.com/@krisame_reimu",
     email: "chen944420634@gmail.com",
     resume: "https://img.chenchen-echo.com/chenchen-personal-cv.pdf"
   }
@@ -55,19 +56,19 @@ export const homeCopy = {
 
 export const aboutCopy = {
   summary:
-    "I work across AI systems, multimedia storytelling, and long-form writing. What connects them is not a generic personal brand, but a habit of turning complex work into structures people can actually use, read, and remember.",
+    "I live in Hong Kong and work across AI-supported learning, multimedia storytelling, and long-form writing. These interests meet in the ways technology shapes how we learn, communicate, and make sense of the world.",
   profileSignals: [
     {
-      title: "AI systems and product delivery",
-      body: "I build and stabilize educational AI systems, product flows, and integration layers that can be shown, explained, and maintained."
+      title: "AI-supported learning",
+      body: "I build educational AI systems and connect their interfaces, service integrations, and learning workflows."
     },
     {
-      title: "Writing as long-term evidence",
-      body: "Writing is not filler here. It is where reflection, argument, and author voice stay visible over time."
+      title: "Writing",
+      body: "My essays explore books, everyday life, technology, and the ways we understand other people."
     },
     {
-      title: "Multimedia as communication proof",
-      body: "Videos, posters, and competition work are direct evidence that I can turn dense material into narrative output."
+      title: "Visual storytelling",
+      body: "Through videos, posters, and visual projects, I explore how images and stories can make complex ideas easier to understand."
     }
   ],
   recognition: [

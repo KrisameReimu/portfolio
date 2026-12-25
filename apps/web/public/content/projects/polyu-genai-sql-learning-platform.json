@@ -6,8 +6,8 @@
     "en": "PolyU GenAI SQL Learning Platform"
   },
   "eyebrow": {
-    "zh": "Interview Anchor Project",
-    "en": "Interview Anchor Project"
+    "zh": "AI-supported learning platform",
+    "en": "AI-supported learning platform"
   },
   "organization": {
     "zh": "GenAI SQL and ShortQuest System, Hong Kong Polytechnic University",
@@ -23,8 +23,8 @@
     "en": "Full-stack AI Builder"
   },
   "cardType": {
-    "zh": "Interview Anchor Project",
-    "en": "Interview Anchor Project"
+    "zh": "AI-supported learning platform",
+    "en": "AI-supported learning platform"
   },
   "proofTag": {
     "zh": "Platform + Analytics",
@@ -50,8 +50,8 @@
     }
   },
   "heroSummary": {
-    "zh": "这是我最适合在面试主讲的项目：一个 AI-supported SQL learning platform，不只是 grading，而是把 assessment、feedback、revision 和 analytics 做成闭环。",
-    "en": "This is the strongest project for me to present in an interview: an AI-supported SQL learning platform that goes beyond grading by connecting assessment, feedback, revision, and analytics into a learning loop."
+    "zh": "这是一个 AI-supported SQL learning platform，不只是 grading，而是把 assessment、feedback、revision 和 analytics 做成闭环。",
+    "en": "An AI-supported SQL learning platform that goes beyond grading by connecting assessment, feedback, revision, and analytics into a learning loop."
   },
   "cardHighlights": [
     {

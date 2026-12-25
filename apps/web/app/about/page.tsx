@@ -18,7 +18,7 @@ export default async function AboutPage() {
     <main className={styles.author}>
       <header className={styles.masthead}>
         <p className={styles.kicker}>About</p>
-        <h1>One identity, built from systems, writing, and visual work.</h1>
+        <h1>Technology, writing, and visual stories.</h1>
         <p className={styles.deck}>{aboutCopy.summary}</p>
       </header>
       <div className={styles.paper}>
@@ -34,7 +34,8 @@ export default async function AboutPage() {
               siteMeta.externalLinks.github,
               siteMeta.externalLinks.linkedin,
               siteMeta.externalLinks.youtube,
-              siteMeta.externalLinks.instagram
+              siteMeta.externalLinks.instagram,
+              siteMeta.externalLinks.threads
             ]
           }}
         />
@@ -53,8 +54,7 @@ export default async function AboutPage() {
             <div>
               <h2 className={styles.sectionTitle}>Selected recognition</h2>
               <p className={styles.sectionLead}>
-                Enough visibility for credibility, without turning the site into
-                an award wall.
+                Writing, education, and multimedia milestones.
               </p>
             </div>
           </div>
@@ -78,21 +78,21 @@ export default async function AboutPage() {
               <h3 className={styles.aboutCardTitle}>Doing now</h3>
               <p className={styles.aboutLead}>
                 {nowState?.doing ||
-                  "Modernizing the site into a static-first, long-term personal archive."}
+                  "Building tools for learning and developing new essays and visual stories."}
               </p>
             </article>
             <article className={styles.aboutCard}>
-              <h3 className={styles.aboutCardTitle}>Constraint</h3>
+              <h3 className={styles.aboutCardTitle}>Working across disciplines</h3>
               <p className={styles.aboutLead}>
                 {nowState?.blockers ||
-                  "Content curation and system migration are happening together, so pace matters."}
+                  "Bringing technical and creative work into the same practice."}
               </p>
             </article>
             <article className={styles.aboutCard}>
               <h3 className={styles.aboutCardTitle}>Next</h3>
               <p className={styles.aboutLead}>
                 {nowState?.nextActions ||
-                  "Ship stable writing and project pages before expanding the visual archive."}
+                  "Document learning workflows, keep writing, and develop the visual archive."}
               </p>
             </article>
           </div>
@@ -103,8 +103,7 @@ export default async function AboutPage() {
             <div>
               <h2 className={styles.sectionTitle}>Author links</h2>
               <p className={styles.sectionLead}>
-                External profiles that help humans and search systems verify the
-                broader identity behind this archive.
+                Find my work and writing elsewhere.
               </p>
             </div>
           </div>
@@ -118,6 +117,8 @@ export default async function AboutPage() {
             <a href={siteMeta.externalLinks.youtube} className={styles.button}>
               YouTube
             </a>
+            <a href={siteMeta.externalLinks.instagram} className={styles.button}>Instagram</a>
+            <a href={siteMeta.externalLinks.threads} className={styles.button}>Threads</a>
             <a
               href={`mailto:${siteMeta.externalLinks.email}`}
               className={`${styles.button} ${styles.buttonPrimary}`}

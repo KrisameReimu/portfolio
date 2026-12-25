@@ -14,12 +14,13 @@ export default function SiteFooter() {
           <Link href="/writing">Writing</Link>
           <Link href="/multimedia/photos">Photos</Link>
           <Link href="/multimedia/videos">Films &amp; videos</Link>
-          <Link href="/projects">Projects</Link>
+          <Link href="/projects">Work</Link>
         </nav>
         <nav aria-label="About and elsewhere">
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <a href={siteMeta.externalLinks.instagram}>Instagram</a>
+          <a href={siteMeta.externalLinks.threads}>Threads</a>
           <a href={siteMeta.externalLinks.github}>GitHub</a>
           <a href={siteMeta.externalLinks.linkedin}>LinkedIn</a>
           <a href={siteMeta.externalLinks.youtube}>YouTube</a>

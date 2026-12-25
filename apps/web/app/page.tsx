@@ -6,32 +6,29 @@ import {getAllWritingPosts} from "../lib/content/writing";
 import {createMetadata} from "../lib/metadata";
 import {siteMeta} from "../lib/site";
 import {createItemListJsonLd} from "../lib/structured-data";
-import {formatDate} from "../lib/utils";
 import styles from "./home-editorial.module.scss";
 
 const intro =
-  "I write essays, take photographs, and make small interactive things in Hong Kong.";
+  "I build tools for learning, and use writing and visual stories to make sense of the world.";
 const leadEssaySlug = "flowers-beyond-the-glass";
-const photoPath = "/multimedia/photos";
-const flowerArt = [
-  {
-    name: "Essay cover",
-    source: "/content/writing/flowers-beyond-the-glass/cover.webp"
-  },
-  {
-    name: "Far away",
-    source: "/content/writing/flowers-beyond-the-glass/far.webp"
-  },
-  {
-    name: "Nearby",
-    source: "/content/writing/flowers-beyond-the-glass/near.webp"
-  }
+const companionSlug = "never-let-me-go-in-a-copyable-future";
+
+const flow = [
+  {name: "Submit", path: "M12 16V3m-5 5 5-5 5 5M4 13v7h16v-7"},
+  {name: "Feedback", path: "M4 4h16v12H9l-5 4V4Z"},
+  {name: "Revise", path: "m4 16 12-12 4 4L8 20H4v-4Zm9-9 4 4"},
+];
+
+const milestones = [
+  {year: "2024", title: "Sasagawa Cup", note: "Second Prize (individual)", href: "https://www.lib.polyu.edu.hk/publications/2025/01/japan_writing_contest/"},
+  {year: "2025", title: "WAIE", note: "First-author paper", href: "https://doi.org/10.1109/WAIE67422.2025.11381214"},
+  {year: "2026", title: "QS Reimagine Education", note: "Team shortlist", href: "https://qsrea.evessiocloud.com/Reimagine2026/en/page/innovations-directory-2026"},
 ];
 const portraitPath =
   "/content/visuals/assets/page-heroes/home-echo-chen-portrait.webp";
 
 export const metadata = createMetadata({
-  title: "Writer, photographer, and maker in Hong Kong",
+  title: "Learning tools, writing, and visual stories in Hong Kong",
   description: intro,
   path: "/"
 });
@@ -42,16 +39,11 @@ export default async function HomePage() {
     getAllPhotos(),
     getAllVideos()
   ]);
-  const contactSheet = photos
-    .filter(photo => photo.cover && photo.title)
-    .slice(0, 3);
-  const featuredVideo = videos.find(
-    video => video.id === "bridge-the-digital-divide"
-  );
+  const featuredVideo = videos.find(video => video.id === "bridge-the-digital-divide");
   const leadEssay = posts.find(post => post.slug === leadEssaySlug);
-  const selected = posts
-    .filter(post => post.slug !== leadEssaySlug && post.featured)
-    .slice(0, 2);
+  const featuredPosts = [leadEssaySlug, companionSlug].flatMap(slug =>
+    posts.filter(post => post.slug === slug)
+  );
 
   return (
     <main className={styles.home}>
@@ -73,9 +65,11 @@ export default async function HomePage() {
               sameAs: [
                 siteMeta.externalLinks.github,
                 siteMeta.externalLinks.linkedin,
-                siteMeta.externalLinks.youtube
+                siteMeta.externalLinks.youtube,
+                siteMeta.externalLinks.instagram,
+                siteMeta.externalLinks.threads
               ],
-              jobTitle: "Writer, photographer, and interactive maker"
+              jobTitle: "Creative technologist and writer"
             },
             {
               "@type": "WebPage",
@@ -85,7 +79,7 @@ export default async function HomePage() {
             },
             createItemListJsonLd(
               "Selected essays",
-              [...(leadEssay ? [leadEssay] : []), ...selected].map(post => ({
+              featuredPosts.map(post => ({
                 name: post.title,
                 path: "/writing/" + post.slug,
                 description: post.summary
@@ -96,150 +90,104 @@ export default async function HomePage() {
       />
 
       <section className={styles.masthead} aria-labelledby="home-title">
-        <div className={styles.mastheadInner}>
+        <div className={styles.hero}>
           <div className={styles.identity}>
-            <p className={styles.kicker}>An independent notebook · Hong Kong</p>
             <h1 id="home-title">Echo Chen</h1>
             <p className={styles.intro}>{intro}</p>
+            <Link className={styles.action} href={leadEssay ? "/writing/" + leadEssay.slug : "/writing"}>
+              {leadEssay ? "Read my latest essay" : "Explore writing"} <span aria-hidden="true">→</span>
+              {leadEssay && <span className={styles.visuallyHidden}>: 《{leadEssay.title}》</span>}
+            </Link>
+            <p className={styles.location}>Hong Kong</p>
           </div>
           <figure className={styles.portrait}>
-            <div className={styles.print}>
-              <Image
-                src={portraitPath}
-                width={451}
-                height={657}
-                alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
-                fetchPriority="high"
-                loading="eager"
-                unoptimized
-              />
-            </div>
-            <figcaption>Illustrated portrait</figcaption>
+            <Image src={portraitPath} width={451} height={657}
+              alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
+              fetchPriority="high" loading="eager" unoptimized />
+            <figcaption>Technology /<br />Learning /<br />Literature /<br />Visual storytelling</figcaption>
           </figure>
-          {leadEssay ? (
-            <div className={styles.entry}>
-              <span className={styles.registrationMark} aria-hidden="true" />
-              <Link
-                className={styles.action}
-                href={"/writing/" + leadEssay.slug}
-              >
-                <span lang="zh-Hans">《{leadEssay.title}》</span>
-                <span className={styles.actionLabel}>Read essay</span>
-              </Link>
-            </div>
-          ) : (
-            <div className={styles.entry}>
-              <Link className={styles.action} href="/writing">
-                Read the writing archive
-              </Link>
-            </div>
-          )}
         </div>
       </section>
 
-      <div className={styles.paper}>
-        <section className={styles.reading} aria-labelledby="selected-title">
-          <header className={styles.sectionHeader}>
-            <div>
-              <p className={styles.label}>The notebook</p>
-              <h2 id="selected-title">Selected writing</h2>
-            </div>
-            <Link className={styles.secondaryLink} href="/writing">
-              All writing
+      <section className={styles.writing} aria-labelledby="writing-title">
+        <div className={styles.band}>
+          <header><h2 id="writing-title">Featured writing</h2><Link href="/writing">All writing →</Link></header>
+          {featuredPosts.map(post => (
+            <article className={styles.essay} key={post.slug}>
+              {post.slug === leadEssaySlug && <Image src="/content/writing/flowers-beyond-the-glass/cover.webp"
+                width={1922} height={818} alt="" unoptimized />}
+              <div>
+                <p className={styles.eyebrow}>Essay</p>
+                <h3 lang="zh-Hans">《{post.slug === companionSlug ? "莫失莫忘" : post.title}》</h3>
+                {post.slug === companionSlug && <p className={styles.excerpt} lang="zh-Hans">{post.summary}</p>}
+                <Link href={"/writing/" + post.slug}>Read essay <span aria-hidden="true">→</span><span className={styles.visuallyHidden}>: {post.title}</span></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.work} aria-labelledby="work-title">
+        <div className={styles.band}>
+          <header><h2 id="work-title">Where these interests meet</h2></header>
+          <div>
+            <h3><span className={styles.index}>01 /</span> PolyU AI-supported database learning</h3>
+            <ol className={styles.flow} aria-label="Learning workflow">
+              {flow.map(({name, path}) => (
+                <li key={name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>{name}</li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.workCopy}>
+            <p>A learning system at PolyU that uses AI to support database practice and iterative improvement.</p>
+            <Link href="/projects/polyu-genai-sql-learning-platform">Explore the case →</Link>
+          </div>
+        </div>
+      </section>
+
+      {featuredVideo && (
+        <section className={styles.screening} aria-labelledby="film-title">
+          <div className={styles.band}>
+            <header><h2 id="film-title">Selected multimedia</h2><Link href="/multimedia">Multimedia archive →</Link></header>
+            <h3>{featuredVideo.title}</h3>
+            <Link className={styles.film} href={featuredVideo.embedUrl ?? "/multimedia/videos"} aria-label={"Watch " + featuredVideo.title}>
+              <span
+                className={styles.filmFrame}
+                aria-hidden="true"
+                style={featuredVideo.thumbnail ? {backgroundImage: `url("${featuredVideo.thumbnail}")`} : undefined}
+              >
+                <span className={styles.play}>▶</span>
+              </span>
+              <span>Watch →</span>
             </Link>
-          </header>
-          <div className={styles.essayList}>
-            {selected.map(post => (
-              <article className={styles.essay} key={post.slug}>
-                <time className={styles.date} dateTime={post.date}>
-                  {formatDate(post.date)}
-                </time>
-                <h3 lang="zh-Hans">
-                  <Link href={"/writing/" + post.slug}>{post.title}</Link>
-                </h3>
-                <p lang="zh-Hans">{post.summary}</p>
-              </article>
+          </div>
+        </section>
+      )}
+
+      <section className={styles.recognition} aria-labelledby="recognition-title">
+        <div className={styles.band}>
+          <header><h2 id="recognition-title">Selected milestones</h2><Link href="/projects">Work &amp; recognition →</Link></header>
+          <ul>
+            {milestones.map(({year, title, note, href}) => (
+              <li key={year}><time dateTime={year}>{year}</time><div><a href={href}>{title}</a><p>{note}</p></div></li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </div>
+      </section>
 
-        <section
-          className={styles.contactSheet}
-          aria-labelledby="contact-sheet"
-        >
-          <header className={styles.sectionHeader}>
-            <div>
-              <p className={styles.label}>Contact sheet</p>
-              <h2 id="contact-sheet">
-                {contactSheet.length
-                  ? "Photography"
-                  : "Illustrations from the notebook"}
-              </h2>
-            </div>
-            <Link className={styles.secondaryLink} href={photoPath}>
-              Photo archive
-            </Link>
-          </header>
-          <div className={styles.frames}>
-            {contactSheet.length
-              ? contactSheet.map(photo => (
-                  <figure className={styles.frame} key={photo.id}>
-                    <Link
-                      href={
-                        photoPath + "#photo-" + encodeURIComponent(photo.id)
-                      }
-                    >
-                      <img
-                        src={photo.cover}
-                        alt={photo.title}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </Link>
-                    <figcaption>{photo.title}</figcaption>
-                  </figure>
-                ))
-              : flowerArt.map(art => (
-                  <figure className={styles.frame} key={art.source}>
-                    <img
-                      src={art.source}
-                      className={
-                        art.name === "Essay cover" ? styles.coverArt : undefined
-                      }
-                      alt={
-                        art.name + " illustration for Flowers Beyond the Glass"
-                      }
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>{art.name}</figcaption>
-                  </figure>
-                ))}
-          </div>
-          {!contactSheet.length ? (
-            <p className={styles.frameNote}>
-              Artwork from{" "}
-              <Link href={"/writing/" + leadEssaySlug}>《玻璃外的花》</Link>,
-              not photographs.
-            </p>
-          ) : null}
-        </section>
-
-        {featuredVideo ? (
-          <section
-            className={styles.screening}
-            aria-labelledby="screening-title"
-          >
-            <p className={styles.label}>Selected film</p>
-            <div>
-              <h2 id="screening-title">{featuredVideo.title}</h2>
-              <Link className={styles.secondaryLink} href="/multimedia/videos">
-                More films and videos
+      <section className={styles.archive} aria-labelledby="photos-title">
+        <div className={styles.band}>
+          <header><h2 id="photos-title">Photos</h2><Link href="/multimedia/photos">Photo archive →</Link></header>
+          {photos.length > 0 && <div className={styles.frames}>
+            {photos.filter(photo => photo.cover && photo.title).slice(0, 3).map(photo =>
+              <Link key={photo.id} href={"/multimedia/photos#photo-" + encodeURIComponent(photo.id)}>
+                <Image width={480} height={320} src={photo.cover} alt={photo.title} unoptimized />
               </Link>
-            </div>
-          </section>
-        ) : null}
-      </div>
+            )}
+          </div>}
+          <nav aria-label="More about Echo"><Link href="/about">About Echo →</Link><Link href="/contact">Contact →</Link></nav>
+        </div>
+      </section>
     </main>
   );
 }

@@ -59,8 +59,8 @@ export default async function WritingIndexPage() {
           {lead.cover ? <img className={styles.cover} src={lead.cover} alt="" /> : null}
           <div>
             <p className={styles.kicker}>01 / Opening essay</p>
-            <h2><Link href={`/writing/${lead.slug}`}>{lead.title}</Link></h2>
-            <p>{lead.summary}</p>
+            <h2><Link href={`/writing/${lead.slug}`} lang={lead.language}>{lead.title}</Link></h2>
+            <p lang={lead.language}>{lead.summary}</p>
             <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay</Link>
           </div>
         </section>
@@ -73,7 +73,7 @@ export default async function WritingIndexPage() {
             {selected.map(post => (
               <li key={post.slug}>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <div><h3><Link href={`/writing/${post.slug}`}>{post.title}</Link></h3><p>{post.summary}</p></div>
+                <div><h3><Link href={`/writing/${post.slug}`} lang={post.language}>{post.title}</Link></h3><p lang={post.language}>{post.summary}</p></div>
               </li>
             ))}
           </ul>
@@ -91,7 +91,7 @@ export default async function WritingIndexPage() {
               {posts.filter(post => post.date.startsWith(year)).map(post => (
                 <li key={post.slug}>
                   <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <Link href={`/writing/${post.slug}`}>{post.title}</Link>
+                  <Link href={`/writing/${post.slug}`} lang={post.language}>{post.title}</Link>
                 </li>
               ))}
             </ul>

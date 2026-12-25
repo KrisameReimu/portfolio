@@ -47,7 +47,7 @@ export default async function ProjectDetailPage({
   return (
     <main className={styles.dossier}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Project dossier</p>
+        <p className={styles.kicker}>Case study</p>
         <h1>{project.title}</h1>
         <p className={styles.deck}>{project.summary}</p>
       </header>
@@ -80,7 +80,7 @@ export default async function ProjectDetailPage({
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span className={styles.breadcrumbSeparator}>/</span>
-            <Link href="/projects">Projects</Link>
+            <Link href="/projects">Work</Link>
             <span className={styles.breadcrumbSeparator}>/</span>
             <span aria-current="page">{project.title}</span>
           </nav>
@@ -106,7 +106,7 @@ export default async function ProjectDetailPage({
 
           <aside className={styles.asidePanel}>
             <div className={styles.panel}>
-              <h2 className={styles.sectionTitle}>Stack / signals</h2>
+              <h2 className={styles.sectionTitle}>Technology and contributions</h2>
               <ul className={styles.stackList}>
                 {project.stack.map(item => (
                   <li key={item}>{item}</li>
@@ -164,7 +164,7 @@ export default async function ProjectDetailPage({
 
         <section className={styles.section}>
           <Link href="/projects" className={styles.textLink}>
-            Back to Projects
+            Back to Work
           </Link>
         </section>
       </div>

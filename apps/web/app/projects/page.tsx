@@ -6,9 +6,9 @@ import {createMetadata} from "../../lib/metadata";
 import {createItemListJsonLd} from "../../lib/structured-data";
 
 export const metadata = createMetadata({
-  title: "Projects",
+  title: "Work",
   description:
-    "Engineering dossiers that show problem definition, implementation scope, trade-offs, and outcomes.",
+    "Selected engineering and multimedia work, with context, implementation, and outcomes.",
   path: "/projects"
 });
 
@@ -18,9 +18,9 @@ export default async function ProjectsIndexPage() {
   return (
     <main className={styles.index}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Project Dossiers</p>
-        <h1>Projects organized for clarity, not just display.</h1>
-        <p className={styles.deck}>Each project page is structured as a dossier: what the problem was, what I built, how it worked, and what signal remains.</p>
+        <p className={styles.kicker}>Work</p>
+        <h1>Selected work</h1>
+        <p className={styles.deck}>Projects in educational technology and multimedia, from the questions they address to the work and results behind them.</p>
       </header>
       <div className={styles.paper}>
         <JsonLd
@@ -30,11 +30,11 @@ export default async function ProjectsIndexPage() {
               {
                 "@type": "CollectionPage",
                 name: "Projects",
-                description: "Engineering project dossiers from Echo Chen",
+                description: "Selected engineering projects by Echo Chen",
                 url: "https://www.chenchen-echo.com/projects"
               },
               createItemListJsonLd(
-                "Project dossiers",
+                "Selected work",
                 projects.map(project => ({
                   name: project.title,
                   path: `/projects/${project.slug}`,
@@ -57,8 +57,8 @@ export default async function ProjectsIndexPage() {
                   <span>{project.status}</span>
                 </div>
                 <p>
-                  <Link href={`/projects/${project.slug}`} className={styles.projectLink} aria-label={`Open dossier: ${project.title}`}>
-                    Open dossier
+                  <Link href={`/projects/${project.slug}`} className={styles.projectLink} aria-label={`View project: ${project.title}`}>
+                    View project
                   </Link>
                 </p>
               </article>

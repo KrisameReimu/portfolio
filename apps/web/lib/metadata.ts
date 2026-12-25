@@ -6,6 +6,8 @@ type MetaInput = {
   description?: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
+  locale?: "zh_CN" | "zh_TW";
   type?: "article" | "profile" | "website";
 };
 
@@ -22,11 +24,16 @@ export const createMetadata = ({
   description,
   path = "/",
   image = siteMeta.defaultOgImage,
+  imageAlt,
+  locale,
   type = "website"
 }: MetaInput = {}): Metadata => {
   const resolvedTitle = buildTitle(title);
   const resolvedDescription = description || siteMeta.defaultDescription;
   const url = buildUrl(path);
+  const imageUrl = new URL(image, siteMeta.siteUrl).href;
+  const fallbackImage = image === siteMeta.defaultOgImage;
+  const alt = imageAlt ?? (fallbackImage ? "Echo Chen — learning, literature, and visual storytelling; illustrated portrait" : resolvedTitle);
 
   return {
     metadataBase: new URL(siteMeta.siteUrl),
@@ -45,9 +52,12 @@ export const createMetadata = ({
       url,
       siteName: siteMeta.siteName,
       type,
+      ...(locale ? {locale} : {}),
       images: [
         {
-          url: `${siteMeta.siteUrl}${image}`
+          url: imageUrl,
+          alt,
+          ...(fallbackImage ? {width: 1200, height: 630} : {})
         }
       ]
     },
@@ -55,7 +65,7 @@ export const createMetadata = ({
       card: "summary_large_image",
       title: resolvedTitle,
       description: resolvedDescription,
-      images: [`${siteMeta.siteUrl}${image}`]
+      images: [{url: imageUrl, alt}]
     }
   };
 };

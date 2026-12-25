@@ -13,7 +13,7 @@ const primary = [
 const more = [
   {href: "/multimedia", label: "Multimedia"},
   {href: "/multimedia/videos", label: "Films & videos"},
-  {href: "/projects", label: "Projects"},
+  {href: "/projects", label: "Work"},
   {href: "/about", label: "About"},
   {href: "/contact", label: "Contact"},
 ] as const;
