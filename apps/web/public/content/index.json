@@ -163,5 +163,107 @@
     "tags": ["獲獎", "寫作", "日本", "AI", "文化", "理工大學"],
     "readingTime": 5,
     "featured": true
+  },
+  {
+    "id": "snow-is-coming-keep-walking",
+    "slug": "snow-is-coming-keep-walking",
+    "publishedDate": "2026-06-28",
+    "title": {
+      "zh": "大雪将至，人仍要走下去",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "读完《大雪将至》的夜晚，我关掉台灯，屋子里只剩下电脑屏幕的一点白光。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["大雪将至", "生命", "AI"],
+    "readingTime": 10,
+    "featured": false
+  },
+  {
+    "id": "new-sea",
+    "slug": "new-sea",
+    "publishedDate": "2026-05-25",
+    "title": {
+      "zh": "新海｜天后诞那天，我看见人如何存在",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "沿海城市大多敬畏海。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["香港", "天后诞", "劳动", "信仰"],
+    "readingTime": 9,
+    "featured": false
+  },
+  {
+    "id": "will-ai-be-the-end-of-art",
+    "slug": "will-ai-be-the-end-of-art",
+    "publishedDate": "2020-06-09",
+    "title": {
+      "zh": "艺术的尽头会是AI吗？",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "很长一段时间，我想机器和科技只是让我的工作更高效、高产，生活更加便利的完美工具，随着科技的发展，我们将会从低端重复的劳动中解放出来，将会有更多的时间从事更具“创造性”，更有“意义”的工作。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["AI", "艺术", "创造力"],
+    "readingTime": 7,
+    "featured": false
+  },
+  {
+    "id": "is-happiness-a-pause-in-desire",
+    "slug": "is-happiness-a-pause-in-desire",
+    "publishedDate": "2026-08-23",
+    "title": {
+      "zh": "幸福只是欲望停下来的片刻吗？",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "我曾把幸福寄存在未来。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["幸福", "欲望", "叔本华"],
+    "readingTime": 8,
+    "featured": false
+  },
+  {
+    "id": "enjoy-football-leo",
+    "slug": "enjoy-football-leo",
+    "publishedDate": "2026-07-19",
+    "title": {
+      "zh": "好好享受足球的快乐吧，里奥",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "从2014年开始了解足球。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["足球", "梅西", "记忆"],
+    "readingTime": 6,
+    "featured": false
+  },
+  {
+    "id": "shackles-of-history",
+    "slug": "shackles-of-history",
+    "publishedDate": "2024-09-21",
+    "title": {
+      "zh": "历史的枷锁",
+      "en": ""
+    },
+    "excerpt": {
+      "zh": "清晨的微风尚未吹散夜的微凉，一个无辜的生命却在此刻悄然离去。",
+      "en": ""
+    },
+    "category": "reflection",
+    "tags": ["历史", "仇恨", "反思"],
+    "readingTime": 3,
+    "featured": false
   }
 ]
