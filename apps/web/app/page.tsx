@@ -65,7 +65,9 @@ export default async function HomePage() {
               sameAs: [
                 siteMeta.externalLinks.github,
                 siteMeta.externalLinks.linkedin,
-                siteMeta.externalLinks.youtube
+                siteMeta.externalLinks.youtube,
+                siteMeta.externalLinks.instagram,
+                siteMeta.externalLinks.threads
               ],
               jobTitle: "Creative technologist and writer"
             },

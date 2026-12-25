@@ -35,7 +35,10 @@ export async function generateMetadata({
     title: post.title,
     description: post.summary,
     path: `/writing/${post.slug}`,
-    type: "article"
+    type: "article",
+    image: post.cover,
+    imageAlt: post.cover ? post.title : undefined,
+    locale: post.language === "zh-Hant" ? "zh_TW" : "zh_CN"
   });
 }
 
@@ -68,6 +71,8 @@ export default async function WritingDetailPage({
             {
               "@type": "BlogPosting",
               headline: post.title,
+              inLanguage: post.language,
+              image: new URL(post.cover ?? siteMeta.defaultOgImage, siteMeta.siteUrl).href,
               description: post.summary,
               datePublished: post.date,
               author: {
@@ -89,16 +94,16 @@ export default async function WritingDetailPage({
       <article className={styles.article}>
         <header className={styles.articleHeader}>
           <Link className={styles.read} href="/writing">← Back to Writing</Link>
-          <h1>{post.title}</h1>
+          <h1 lang={post.language}>{post.title}</h1>
           <div className={styles.byline}>
             <span>{siteMeta.ownerName}</span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.readingTime ? <span>{post.readingTime} min read</span> : null}
           </div>
-          {post.summary ? <p className={styles.dek}>{post.summary}</p> : null}
-          {post.tags.length ? <p className={styles.tags}>{post.tags.slice(0, 2).join(" · ")}</p> : null}
+          {post.summary ? <p className={styles.dek} lang={post.language}>{post.summary}</p> : null}
+          {post.tags.length ? <p className={styles.tags} lang={post.language}>{post.tags.slice(0, 2).join(" · ")}</p> : null}
         </header>
-        <div className={styles.prose} dangerouslySetInnerHTML={{__html: html}} />
+        <div className={styles.prose} lang={post.language} dangerouslySetInnerHTML={{__html: html}} />
         {post.distribution?.wechatUrl ? (
           <p className={styles.source}><a href={post.distribution.wechatUrl}>Also on WeChat</a></p>
         ) : null}
@@ -109,7 +114,7 @@ export default async function WritingDetailPage({
           {adjacent.map(({entry, label}) => entry ? (
             <li key={entry.slug}>
               <span className={styles.kicker}>{label}</span>
-              <div><Link href={`/writing/${entry.slug}`}>{entry.title}</Link><p>{entry.summary}</p></div>
+              <div><Link href={`/writing/${entry.slug}`} lang={entry.language}>{entry.title}</Link><p lang={entry.language}>{entry.summary}</p></div>
             </li>
           ) : null)}
         </ul>

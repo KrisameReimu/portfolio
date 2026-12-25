@@ -156,8 +156,8 @@
         "en": "Student-facing Flow Chart"
       },
       "caption": {
-        "zh": "这是我在面试里最推荐直接讲的一张图：清楚展示 student journey 是如何被串成一条连续路径的。",
-        "en": "This is the chart I would use first in an interview because it shows how the student journey becomes one continuous path."
+        "zh": "这张图展示 student journey 如何被串成一条连续路径。",
+        "en": "This chart shows how the student journey becomes one continuous path."
       },
       "lanes": [
         {

@@ -9,6 +9,7 @@ export type WritingPost = {
   id: string;
   slug: string;
   title: string;
+  language: "zh-Hans" | "zh-Hant";
   date: string;
   summary: string;
   cover?: string;
@@ -59,6 +60,10 @@ const toPost = (item: WritingIndexItem): WritingPost => {
     id: item.id,
     slug,
     title: pickText(item.title),
+    // The published Markdown snapshots of these two essays use traditional characters.
+    language: ["buddha", "sasagawa-cup-writing-contest-award"].includes(item.id)
+      ? "zh-Hant"
+      : "zh-Hans",
     date: item.publishedDate,
     summary: pickText(item.excerpt),
     cover: item.cover,
