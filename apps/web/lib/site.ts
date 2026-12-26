@@ -88,9 +88,53 @@ export const contactCopy = {
   note: "This page stays low-friction on purpose. Email is the primary contact path."
 };
 
+export type RecognitionMilestone = {
+  year: string;
+  title: string;
+  detail: string;
+  attribution: string;
+  href?: string;
+};
+
+export const recognitionMilestones: readonly RecognitionMilestone[] = [
+  {
+    year: "2026",
+    title: "QS Reimagine Education",
+    detail: "Innovations Directory shortlist for AI-supported learning work.",
+    attribution: "Team",
+    href: "https://qsrea.evessiocloud.com/Reimagine2026/en/page/innovations-directory-2026"
+  },
+  {
+    year: "2025",
+    title: "WAIE 2025",
+    detail: "First-author research paper published in IEEE proceedings.",
+    attribution: "First author (team)",
+    href: "https://doi.org/10.1109/WAIE67422.2025.11381214"
+  },
+  {
+    year: "2024",
+    title: "Sasagawa Cup Japan Writing Contest",
+    detail: "Second Prize for original essay writing.",
+    attribution: "Individual",
+    href: "https://www.lib.polyu.edu.hk/publications/2025/01/japan_writing_contest/"
+  },
+  {
+    year: "2023 & 2025",
+    title: "HK Videos Competition",
+    detail: "Golden and Special Award recognition for multimedia storytelling.",
+    attribution: "Project / Team"
+  },
+  {
+    year: "Summer 2024",
+    title: "Oxford AI and Machine Learning Program",
+    detail: "Academic summer programme completion.",
+    attribution: "Individual"
+  }
+] as const;
+
 export const routeCompatibility = {
   photos: "/multimedia/photos",
   videos: "/multimedia/videos",
-  awards: "/about#recognition",
+  awards: "/projects#recognition",
   now: "/about#now"
 } as const;

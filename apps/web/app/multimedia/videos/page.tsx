@@ -18,12 +18,12 @@ export default async function MultimediaVideosPage() {
     <main className={styles.paper}>
       <header className={styles.mast}>
         <div className={styles.videoMastGrid}>
-          <div>
+          <div data-reveal="hero">
             <Link className={styles.backLink} href="/multimedia">← Multimedia</Link>
             <h1>Videos</h1>
             <p className={styles.mastDeck}>Documentary, showcase and visual storytelling work.</p>
           </div>
-          <figure className={styles.heroArt}>
+          <figure className={styles.heroArt} data-reveal="hero-art">
             <img
               src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"
               alt="Illustrated filmmaking and editing desk artwork for the Videos section"
@@ -38,7 +38,7 @@ export default async function MultimediaVideosPage() {
       <div className={styles.archive}>
         {!videos.length && <p className={styles.empty}>No video work is published yet.</p>}
         {years.map(year => (
-          <section key={year} className={styles.reel}>
+          <section key={year} className={styles.reel} data-reveal="section">
             <h2 className={styles.reelYear}>{year || "Undated"}</h2>
             {videos.filter(video => video.year === year).map(video => (
               <article key={video.id} className={styles.film}>

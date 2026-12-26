@@ -22,14 +22,24 @@ export default async function MultimediaPage() {
         description: "Photographs and moving images by Echo Chen.",
         url: "https://www.chenchen-echo.com/multimedia"
       }} />
-      <header className={styles.mast}>
-        <div className={styles.mastInner}>
+      <header className={styles.exhibitionHeader}>
+        <div className={styles.exhibitionTop} data-reveal="hero">
           <p className={styles.kicker}>The visual archive</p>
           <h1>Multimedia</h1>
           <p className={styles.mastDeck}>Two ways to look: a still frame or a sequence.</p>
         </div>
+        <figure className={styles.exhibitionBanner} data-reveal="hero-art">
+          <img
+            src="/content/visuals/multimedia/multimedia-hero.webp"
+            alt="Illustrated multimedia visual archive connecting photography, video, and creative process"
+            width={1672}
+            height={941}
+            decoding="async"
+          />
+          <figcaption>Exhibition entrance · Illustrated visual archive</figcaption>
+        </figure>
       </header>
-      <div className={styles.spread}>
+      <div className={styles.spread} data-reveal="section">
         <section className={styles.stills}>
           <Link href="/multimedia/photos" className={styles.entry}>
             <img

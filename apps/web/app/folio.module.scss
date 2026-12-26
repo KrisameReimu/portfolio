@@ -9,9 +9,26 @@
 }
 .folioHeader {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 320px);
-  gap: clamp(16px, 4vw, 36px);
+  grid-template-columns: minmax(0, 1fr) minmax(
+      240px,
+      var(--section-header-art-width, 360px)
+    );
+  gap: var(--section-header-gap, clamp(16px, 4vw, 36px));
   align-items: center;
+}
+.lead {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted, #4b5259);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border, #cbd0d3);
 }
 .heroArt {
   margin: 0;

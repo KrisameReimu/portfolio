@@ -1,32 +1,51 @@
-import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import styles from "./editorial.module.scss";
+import WorkDossier, {type WorkDossierItem} from "./WorkDossier";
 import {getAllProjects} from "../../lib/content/projects";
 import {createMetadata} from "../../lib/metadata";
+import {recognitionMilestones} from "../../lib/site";
 import {createItemListJsonLd} from "../../lib/structured-data";
 
 export const metadata = createMetadata({
-  title: "Work",
+  title: "Work & Recognition",
   description:
-    "Selected engineering and multimedia work, with context, implementation, and outcomes.",
+    "Selected engineering, multimedia work, and verified recognition from Echo Chen.",
   path: "/projects"
 });
 
 export default async function ProjectsIndexPage() {
   const projects = await getAllProjects();
 
+  const dossierItems: WorkDossierItem[] = projects.map(project => ({
+    slug: project.slug,
+    title: project.title,
+    role: project.role,
+    timeline: project.timeline,
+    status: project.status,
+    summary: project.summary,
+    overview: project.overview,
+    highlights: project.highlights,
+    flowSteps: project.flowGroups[0]?.steps ?? [],
+    cover: project.assets.cover,
+    coverAlt: project.assets.coverAlt,
+    coverCaption: project.assets.coverCaption
+  }));
+
   return (
     <main className={styles.index}>
-      <header className={styles.masthead}>
-        <div className={styles.mastheadGrid}>
-          <div>
-            <p className={styles.kicker}>Work</p>
+      <header className={styles.ledgerMast}>
+        <div className={styles.ledgerMastInner}>
+          <div data-reveal="hero">
+            <p className={styles.kicker}>
+              Work &amp; Recognition · {String(projects.length).padStart(2, "0")} Case Studies ·{" "}
+              {String(recognitionMilestones.length).padStart(2, "0")} Milestones
+            </p>
             <h1>Selected work</h1>
             <p className={styles.deck}>
-              Projects in educational technology and multimedia, from the questions they address to the work and results behind them.
+              Projects in educational technology and multimedia — inspect each dossier in place or open the full case study.
             </p>
           </div>
-          <figure className={styles.heroArt}>
+          <figure className={styles.blueprintPlate} data-reveal="hero-art">
             <img
               src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg"
               alt="Illustrated systems overview for the Work section"
@@ -34,7 +53,7 @@ export default async function ProjectsIndexPage() {
               height={941}
               decoding="async"
             />
-            <figcaption>Illustrated systems overview</figcaption>
+            <figcaption>Systems overview · Illustrated plate</figcaption>
           </figure>
         </div>
       </header>
@@ -45,8 +64,8 @@ export default async function ProjectsIndexPage() {
             "@graph": [
               {
                 "@type": "CollectionPage",
-                name: "Projects",
-                description: "Selected engineering projects by Echo Chen",
+                name: "Work & Recognition",
+                description: "Selected engineering projects and verified recognition by Echo Chen",
                 url: "https://www.chenchen-echo.com/projects"
               },
               createItemListJsonLd(
@@ -61,25 +80,48 @@ export default async function ProjectsIndexPage() {
           }}
         />
 
-        <section className={styles.section}>
-          <div className={styles.projectGrid}>
-            {projects.map((project, index) => (
-              <article key={project.slug} className={styles.projectCard}>
-                <p className={styles.eyebrow}><span aria-hidden="true">{String(index + 1).padStart(2, "0")} / </span>{project.timeline}</p>
-                <h2 className={styles.projectCardTitle}>{project.title}</h2>
-                <p className={styles.sectionLead}>{project.summary}</p>
-                <div className={styles.projectMeta}>
-                  <span>{project.role}</span>
-                  <span>{project.status}</span>
-                </div>
-                <p>
-                  <Link href={`/projects/${project.slug}`} className={styles.projectLink} aria-label={`View project: ${project.title}`}>
-                    View project
-                  </Link>
-                </p>
-              </article>
-            ))}
+        <section className={styles.section} data-reveal="section" aria-label="Selected projects">
+          <WorkDossier projects={dossierItems} />
+        </section>
+
+        <section
+          className={styles.recognitionSection}
+          id="recognition"
+          data-reveal="section"
+          aria-labelledby="recognition-heading"
+        >
+          <div className={styles.recognitionHeader}>
+            <div>
+              <p className={styles.kicker}>Verified milestones</p>
+              <h2 id="recognition-heading" className={styles.recognitionHeading}>
+                Recognition &amp; awards
+              </h2>
+              <p className={styles.sectionLead}>
+                Selected writing, research, education, and multimedia recognition with individual and team attribution.
+              </p>
+            </div>
           </div>
+
+          <ul className={styles.recognitionList}>
+            {recognitionMilestones.map(item => (
+              <li key={`${item.year}-${item.title}`} className={styles.recognitionRow}>
+                <time className={styles.recognitionYear}>{item.year}</time>
+                <div className={styles.recognitionMain}>
+                  <div className={styles.recognitionTitleRow}>
+                    <h3>
+                      {item.href ? (
+                        <a href={item.href}>{item.title}</a>
+                      ) : (
+                        item.title
+                      )}
+                    </h3>
+                    <span className={styles.attributionBadge}>{item.attribution}</span>
+                  </div>
+                  <p className={styles.sectionLead}>{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>

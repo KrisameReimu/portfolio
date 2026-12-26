@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import styles from "./writing.module.scss";
+import WritingExplorer, {type WritingListItem} from "./WritingExplorer";
 import {
   getAllWritingPosts,
   getFeaturedWritingPosts
@@ -24,18 +25,35 @@ export default async function WritingIndexPage() {
   const selected = featured.filter(post => post.slug !== lead?.slug).slice(0, 2);
   const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
 
+  const explorerPosts: WritingListItem[] = posts.map(post => ({
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    formattedDate: formatDate(post.date),
+    year: post.date.slice(0, 4),
+    summary: post.summary,
+    language: post.language,
+    readingTime: post.readingTime,
+    tags: post.tags,
+    cover: post.cover
+  }));
+
   return (
     <main className={styles.paper}>
-      <header className={styles.masthead}>
-        <div className={styles.mastheadInner}>
-          <div>
+      <header className={styles.literaryMast}>
+        <div className={styles.literaryMastInner}>
+          <div className={styles.literaryTitleCol} data-reveal="hero">
             <p className={styles.kicker}>Echo Chen / The essay archive</p>
             <h1>Writing</h1>
             <p className={styles.mastheadDeck}>
               Essays on books, city life, and the ways we see the world.
             </p>
+            <p className={styles.colophonStats}>
+              {posts.length} essays · {years[years.length - 1]}–{years[0]} ·{" "}
+              <a href="/feed.xml">RSS</a>
+            </p>
           </div>
-          <figure className={styles.heroArt}>
+          <figure className={styles.colophonPlate} data-reveal="hero-art">
             <img
               src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
               alt="Illustrated desk artwork for the Writing section"
@@ -43,7 +61,7 @@ export default async function WritingIndexPage() {
               height={941}
               decoding="async"
             />
-            <figcaption>Illustrated section artwork</figcaption>
+            <figcaption>Desk plate · Illustrated section artwork</figcaption>
           </figure>
         </div>
       </header>
@@ -71,49 +89,33 @@ export default async function WritingIndexPage() {
       />
 
       {lead ? (
-        <section className={styles.lead}>
+        <section className={styles.lead} data-reveal="section">
           {lead.cover ? <img className={styles.cover} src={lead.cover} alt="" /> : null}
           <div>
             <p className={styles.kicker}>01 / Opening essay</p>
             <h2><Link href={`/writing/${lead.slug}`} lang={lead.language}>{lead.title}</Link></h2>
             <p lang={lead.language}>{lead.summary}</p>
-            <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay</Link>
+            <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay →</Link>
           </div>
         </section>
       ) : null}
       {selected.length ? (
-        <section className={styles.chapter}>
+        <section className={styles.chapter} data-reveal="section">
           <p className={styles.kicker}>02 / Selected essays</p>
           <h2>Selected reading</h2>
-          <ul className={styles.entries}>
+          <div className={styles.selectedGrid}>
             {selected.map(post => (
-              <li key={post.slug}>
+              <article key={post.slug} className={styles.selectedCard}>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <div><h3><Link href={`/writing/${post.slug}`} lang={post.language}>{post.title}</Link></h3><p lang={post.language}>{post.summary}</p></div>
-              </li>
+                <h3><Link href={`/writing/${post.slug}`} lang={post.language}>{post.title}</Link></h3>
+                <p lang={post.language}>{post.summary}</p>
+              </article>
             ))}
-          </ul>
+          </div>
         </section>
       ) : null}
-      <section className={styles.chapter}>
-        <div className={styles.chapterHeader}>
-          <div><p className={styles.kicker}>Archive / All essays</p><h2>By year</h2></div>
-          <a className={styles.read} href="/feed.xml">RSS feed</a>
-        </div>
-        {years.map(year => (
-          <section key={year} className={styles.year} aria-labelledby={`year-${year}`}>
-            <h3 id={`year-${year}`}>{year}</h3>
-            <ul className={styles.entries}>
-              {posts.filter(post => post.date.startsWith(year)).map(post => (
-                <li key={post.slug}>
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <Link href={`/writing/${post.slug}`} lang={post.language}>{post.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </section>
+
+      <WritingExplorer posts={explorerPosts} years={years} />
       </div>
     </main>
   );
