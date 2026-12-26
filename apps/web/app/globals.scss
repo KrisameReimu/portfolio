@@ -1,22 +1,35 @@
 :root {
   --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
     "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif-cjk: "Noto Serif CJK SC", "Songti SC", "Noto Serif SC", "SimSun",
+    Georgia, serif;
   --font-body: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial,
     sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", "SF Mono", Menlo, Monaco,
     Consolas, monospace;
-  --bg: #f7f1e8;
-  --bg-soft: #fcf8f2;
-  --surface: rgba(255, 251, 246, 0.78);
-  --surface-raised: #fffdf9;
-  --text: #211912;
-  --text-muted: #5f5045;
-  --text-faint: #88786c;
-  --border: rgba(56, 39, 27, 0.14);
-  --border-strong: rgba(56, 39, 27, 0.28);
-  --accent: #6f4c33;
-  --accent-soft: #e5d5c5;
-  --accent-ink: #17342b;
+
+  /* C2.4 / C2.5 shared sitewide palette */
+  --bg: #faf9f6;
+  --bg-soft: #faf9f6;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-work: #f0f2f4;
+  --surface-film: #20242a;
+  --text: #20252c;
+  --text-muted: #4b5259;
+  --text-faint: #5f666e;
+  --text-on-dark: #faf9f6;
+  --text-muted-on-dark: #cbd0d3;
+  --border: #cbd0d3;
+  --border-strong: #b4bec6;
+  --accent: #395f7c;
+  --accent-soft: #e2e8ec;
+  --accent-ink: #395f7c;
+  --accent-on-dark: #9ac7e8;
+
+  /* Shared layout rhythm */
+  --page-max: 1160px;
+  --page-gutter: clamp(18px, 4.5vw, 62px);
 }
 
 * {
@@ -29,7 +42,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg-soft);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body), sans-serif;
 }
@@ -51,7 +64,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid #84521b;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 

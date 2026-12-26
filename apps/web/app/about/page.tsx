@@ -17,9 +17,23 @@ export default async function AboutPage() {
   return (
     <main className={styles.author}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>About</p>
-        <h1>Technology, writing, and visual stories.</h1>
-        <p className={styles.deck}>{aboutCopy.summary}</p>
+        <div className={styles.mastheadGrid}>
+          <div>
+            <p className={styles.kicker}>About</p>
+            <h1>Technology, writing, and visual stories.</h1>
+            <p className={styles.deck}>{aboutCopy.summary}</p>
+          </div>
+          <figure className={styles.heroArt}>
+            <img
+              src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
+              alt="Illustrated profile collage showing coding, photography, and storytelling"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated profile collage</figcaption>
+          </figure>
+        </div>
       </header>
       <div className={styles.paper}>
         <JsonLd

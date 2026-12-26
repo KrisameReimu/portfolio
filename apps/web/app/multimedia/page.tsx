@@ -23,9 +23,11 @@ export default async function MultimediaPage() {
         url: "https://www.chenchen-echo.com/multimedia"
       }} />
       <header className={styles.mast}>
-        <p className={styles.kicker}>The visual archive</p>
-        <h1>Multimedia</h1>
-        <p>Two ways to look: a still frame or a sequence.</p>
+        <div className={styles.mastInner}>
+          <p className={styles.kicker}>The visual archive</p>
+          <h1>Multimedia</h1>
+          <p className={styles.mastDeck}>Two ways to look: a still frame or a sequence.</p>
+        </div>
       </header>
       <div className={styles.spread}>
         <section className={styles.stills}>
@@ -33,25 +35,31 @@ export default async function MultimediaPage() {
             <img
               src={photo?.cover ?? "/content/visuals/assets/page-heroes/photos-moments-places-stories-archive.jpg"}
               alt=""
+              width={1672}
+              height={941}
+              decoding="async"
             />
             <p className={styles.kicker}>01 / Still images</p>
             <h2>Photos</h2>
           </Link>
-          <p>Photographs from the street and farther afield.</p>
-          {!photo && <p className={styles.kicker}>Illustrated archive cover</p>}
+          <p className={styles.entryCopy}>Photographs from the street and farther afield.</p>
+          {!photo && <p className={styles.artLabel}>Illustrated archive cover</p>}
         </section>
         <section className={styles.motion}>
           <Link href="/multimedia/videos" className={styles.entry}>
             <img
               src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"
               alt=""
+              width={1672}
+              height={941}
               loading="lazy"
               decoding="async"
             />
             <p className={styles.kicker}>02 / Moving images</p>
             <h2>Videos</h2>
           </Link>
-          <p>Documentary cuts and short visual stories.</p><p className={styles.kicker}>Illustrated archive cover</p>
+          <p className={styles.entryCopy}>Documentary cuts and short visual stories.</p>
+          <p className={styles.artLabel}>Illustrated archive cover</p>
         </section>
       </div>
     </main>

@@ -13,9 +13,23 @@ export default function ContactPage() {
   return (
     <main className={styles.letter}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Contact</p>
-        <h1>{contactCopy.title}</h1>
-        <p className={styles.deck}>{contactCopy.summary}</p>
+        <div className={styles.mastheadGrid}>
+          <div>
+            <p className={styles.kicker}>Contact</p>
+            <h1>{contactCopy.title}</h1>
+            <p className={styles.deck}>{contactCopy.summary}</p>
+          </div>
+          <figure className={styles.heroArt}>
+            <img
+              src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
+              alt="Illustrated greeting artwork for the Contact page"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated greeting card</figcaption>
+          </figure>
+        </div>
       </header>
       <div className={styles.paper}>
         <section className={styles.contactGrid}>

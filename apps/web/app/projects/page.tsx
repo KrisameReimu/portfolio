@@ -18,9 +18,25 @@ export default async function ProjectsIndexPage() {
   return (
     <main className={styles.index}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Work</p>
-        <h1>Selected work</h1>
-        <p className={styles.deck}>Projects in educational technology and multimedia, from the questions they address to the work and results behind them.</p>
+        <div className={styles.mastheadGrid}>
+          <div>
+            <p className={styles.kicker}>Work</p>
+            <h1>Selected work</h1>
+            <p className={styles.deck}>
+              Projects in educational technology and multimedia, from the questions they address to the work and results behind them.
+            </p>
+          </div>
+          <figure className={styles.heroArt}>
+            <img
+              src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg"
+              alt="Illustrated systems overview for the Work section"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated systems overview</figcaption>
+          </figure>
+        </div>
       </header>
       <div className={styles.paper}>
         <JsonLd

@@ -27,9 +27,25 @@ export default async function WritingIndexPage() {
   return (
     <main className={styles.paper}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Echo Chen / The essay archive</p>
-        <h1>Writing</h1>
-        <p>Essays on books, city life, and the ways we see the world.</p>
+        <div className={styles.mastheadInner}>
+          <div>
+            <p className={styles.kicker}>Echo Chen / The essay archive</p>
+            <h1>Writing</h1>
+            <p className={styles.mastheadDeck}>
+              Essays on books, city life, and the ways we see the world.
+            </p>
+          </div>
+          <figure className={styles.heroArt}>
+            <img
+              src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
+              alt="Illustrated desk artwork for the Writing section"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated section artwork</figcaption>
+          </figure>
+        </div>
       </header>
       <div className={styles.volume}>
       <JsonLd
