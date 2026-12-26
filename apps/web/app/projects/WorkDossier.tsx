@@ -1,0 +1,172 @@
+"use client";
+
+import Link from "next/link";
+import {useState} from "react";
+import styles from "./editorial.module.scss";
+
+export type WorkDossierItem = {
+  slug: string;
+  title: string;
+  role: string;
+  timeline: string;
+  status: string;
+  summary: string;
+  overview: Array<{label: string; value: string}>;
+  highlights: string[];
+  flowSteps: string[];
+  cover?: string;
+  coverAlt?: string;
+  coverCaption?: string;
+};
+
+type TabKey = "overview" | "workflow" | "highlights";
+
+function DossierCard({
+  project,
+  index
+}: {
+  project: WorkDossierItem;
+  index: number;
+}) {
+  const [tab, setTab] = useState<TabKey>("overview");
+  const [activeStep, setActiveStep] = useState<number>(0);
+
+  return (
+    <article className={styles.projectCard}>
+      <div className={styles.projectMediaCol}>
+        <Link
+          href={`/projects/${project.slug}`}
+          className={styles.projectThumbLink}
+          aria-label={`Open case study: ${project.title}`}
+        >
+          {project.cover ? (
+            <div className={styles.projectThumbFrame}>
+              <img
+                src={project.cover}
+                alt={project.coverAlt || project.title}
+                loading="lazy"
+                decoding="async"
+                className={
+                  project.cover.startsWith("/")
+                    ? styles.thumbContain
+                    : styles.thumbCover
+                }
+              />
+            </div>
+          ) : (
+            <div className={styles.workflowDiagram} aria-hidden="true">
+              <span className={styles.workflowLabel}>Student workflow</span>
+              <ol className={styles.workflowSteps}>
+                {project.flowSteps.slice(0, 6).map((step, stepIdx) => (
+                  <li
+                    key={step}
+                    className={
+                      stepIdx === activeStep ? styles.workflowStepActive : undefined
+                    }
+                  >
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <span className={styles.thumbCaption}>
+            {project.coverCaption || "Student workflow diagram"}
+          </span>
+        </Link>
+      </div>
+
+      <div className={styles.projectBody}>
+        <div className={styles.projectTopMeta}>
+          <p className={styles.eyebrow}>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")} / </span>
+            {project.timeline}
+          </p>
+          <span className={styles.projectStatusTag}>{project.status}</span>
+        </div>
+
+        <h2 className={styles.projectCardTitle}>
+          <Link href={`/projects/${project.slug}`} className={styles.projectTitleLink}>
+            {project.title}
+          </Link>
+        </h2>
+        <p className={styles.projectRoleLine}>{project.role}</p>
+
+        <div className={styles.dossierTabs} role="tablist" aria-label={`${project.title} preview tabs`}>
+          {(
+            [
+              {key: "overview", label: "Overview"},
+              {key: "workflow", label: "Workflow"},
+              {key: "highlights", label: "Highlights"}
+            ] as const
+          ).map(({key, label}) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              className={tab === key ? styles.dossierTabActive : styles.dossierTab}
+              onClick={() => setTab(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.dossierPanel} role="tabpanel">
+          {tab === "overview" && (
+            <p className={styles.sectionLead}>{project.summary}</p>
+          )}
+          {tab === "workflow" && (
+            <ol className={styles.interactiveStepList}>
+              {project.flowSteps.slice(0, 6).map((step, stepIdx) => (
+                <li key={step}>
+                  <button
+                    type="button"
+                    className={
+                      stepIdx === activeStep
+                        ? styles.stepChipActive
+                        : styles.stepChip
+                    }
+                    onMouseEnter={() => setActiveStep(stepIdx)}
+                    onFocus={() => setActiveStep(stepIdx)}
+                    onClick={() => setActiveStep(stepIdx)}
+                  >
+                    <span>{stepIdx + 1}.</span> {step}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {tab === "highlights" && (
+            <ul className={styles.highlightList}>
+              {project.highlights.slice(0, 3).map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <p className={styles.projectActionRow}>
+          <Link
+            href={`/projects/${project.slug}`}
+            className={styles.projectLink}
+            aria-label={`View full case study: ${project.title}`}
+          >
+            Read full case study →
+          </Link>
+        </p>
+      </div>
+    </article>
+  );
+}
+
+export default function WorkDossier({projects}: {projects: WorkDossierItem[]}) {
+  return (
+    <div className={styles.projectGrid}>
+      {projects.map((project, index) => (
+        <DossierCard key={project.slug} project={project} index={index} />
+      ))}
+    </div>
+  );
+}

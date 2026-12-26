@@ -2,10 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import {getAllPhotos, getAllVideos} from "../lib/content/media";
+import {getAllProjects} from "../lib/content/projects";
 import {getAllWritingPosts} from "../lib/content/writing";
 import {createMetadata} from "../lib/metadata";
 import {siteMeta} from "../lib/site";
 import {createItemListJsonLd} from "../lib/structured-data";
+import {formatDate} from "../lib/utils";
+import HomeHeroInteractive from "./HomeHeroInteractive";
+import HomeStudioStage, {type StudioItem} from "./HomeStudioStage";
 import styles from "./home-editorial.module.scss";
 
 const intro =
@@ -34,8 +38,9 @@ export const metadata = createMetadata({
 });
 
 export default async function HomePage() {
-  const [posts, photos, videos] = await Promise.all([
+  const [posts, projects, photos, videos] = await Promise.all([
     getAllWritingPosts(),
+    getAllProjects(),
     getAllPhotos(),
     getAllVideos()
   ]);
@@ -44,6 +49,52 @@ export default async function HomePage() {
   const featuredPosts = [leadEssaySlug, companionSlug].flatMap(slug =>
     posts.filter(post => post.slug === slug)
   );
+
+  const studioItems: StudioItem[] = [
+    ...featuredPosts.map(post => ({
+      id: `writing-${post.slug}`,
+      category: "writing" as const,
+      categoryLabel: "Essay",
+      meta: formatDate(post.date),
+      title: `《${post.title}》`,
+      lang: post.language,
+      summary: post.summary,
+      href: `/writing/${post.slug}`,
+      cta: "Read essay",
+      image: post.cover,
+      imageMode: "cover" as const
+    })),
+    ...projects.map(project => ({
+      id: `work-${project.slug}`,
+      category: "work" as const,
+      categoryLabel: "Case study",
+      meta: project.timeline,
+      title: project.title,
+      summary: project.summary,
+      href: `/projects/${project.slug}`,
+      cta: "Explore case study",
+      image: project.assets.cover,
+      imageMode: project.assets.cover?.startsWith("/")
+        ? ("contain" as const)
+        : ("cover" as const),
+      workflowSteps: !project.assets.cover
+        ? project.flowGroups[0]?.steps.slice(0, 6)
+        : undefined
+    })),
+    ...videos.map(video => ({
+      id: `media-${video.id}`,
+      category: "media" as const,
+      categoryLabel: "Film & video",
+      meta: formatDate(video.date),
+      title: video.title,
+      summary: video.description || "Documentary and visual storytelling work.",
+      href: video.embedUrl || "/multimedia/videos",
+      cta: "Watch video",
+      image: video.thumbnail,
+      imageMode: "cover" as const,
+      external: Boolean(video.embedUrl)
+    }))
+  ];
 
   return (
     <main className={styles.home}>
@@ -89,45 +140,17 @@ export default async function HomePage() {
         }}
       />
 
-      <section className={styles.masthead} aria-labelledby="home-title">
-        <div className={styles.hero}>
-          <div className={styles.identity}>
-            <h1 id="home-title">Echo Chen</h1>
-            <p className={styles.intro}>{intro}</p>
-            <Link className={styles.action} href={leadEssay ? "/writing/" + leadEssay.slug : "/writing"}>
-              {leadEssay ? "Read my latest essay" : "Explore writing"} <span aria-hidden="true">→</span>
-              {leadEssay && <span className={styles.visuallyHidden}>: 《{leadEssay.title}》</span>}
-            </Link>
-            <p className={styles.location}>Hong Kong</p>
-          </div>
-          <figure className={styles.portrait}>
-            <Image src={portraitPath} width={451} height={657}
-              alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
-              fetchPriority="high" loading="eager" unoptimized />
-            <figcaption>Technology /<br />Learning /<br />Literature /<br />Visual storytelling</figcaption>
-          </figure>
-        </div>
-      </section>
+      <HomeHeroInteractive
+        intro={intro}
+        leadEssayHref={leadEssay ? "/writing/" + leadEssay.slug : "/writing"}
+        leadEssayLabel={leadEssay ? "Read my latest essay" : "Explore writing"}
+        leadEssayTitle={leadEssay?.title}
+        portraitPath={portraitPath}
+      />
 
-      <section className={styles.writing} aria-labelledby="writing-title">
-        <div className={styles.band}>
-          <header><h2 id="writing-title">Featured writing</h2><Link href="/writing">All writing →</Link></header>
-          {featuredPosts.map(post => (
-            <article className={styles.essay} key={post.slug}>
-              {post.slug === leadEssaySlug && <Image src="/content/writing/flowers-beyond-the-glass/cover.webp"
-                width={1922} height={818} alt="" unoptimized />}
-              <div>
-                <p className={styles.eyebrow}>Essay</p>
-                <h3 lang="zh-Hans">《{post.slug === companionSlug ? "莫失莫忘" : post.title}》</h3>
-                {post.slug === companionSlug && <p className={styles.excerpt} lang="zh-Hans">{post.summary}</p>}
-                <Link href={"/writing/" + post.slug}>Read essay <span aria-hidden="true">→</span><span className={styles.visuallyHidden}>: {post.title}</span></Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <HomeStudioStage items={studioItems} />
 
-      <section className={styles.work} aria-labelledby="work-title">
+      <section className={styles.work} aria-labelledby="work-title" data-reveal="section">
         <div className={styles.band}>
           <header><h2 id="work-title">Where these interests meet</h2></header>
           <div>
@@ -146,7 +169,7 @@ export default async function HomePage() {
       </section>
 
       {featuredVideo && (
-        <section className={styles.screening} aria-labelledby="film-title">
+        <section className={styles.screening} aria-labelledby="film-title" data-reveal="section">
           <div className={styles.band}>
             <header><h2 id="film-title">Selected multimedia</h2><Link href="/multimedia">Multimedia archive →</Link></header>
             <h3>{featuredVideo.title}</h3>
@@ -164,9 +187,9 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className={styles.recognition} aria-labelledby="recognition-title">
+      <section className={styles.recognition} aria-labelledby="recognition-title" data-reveal="section">
         <div className={styles.band}>
-          <header><h2 id="recognition-title">Selected milestones</h2><Link href="/projects">Work &amp; recognition →</Link></header>
+          <header><h2 id="recognition-title">Selected milestones</h2><Link href="/projects#recognition">Work &amp; recognition →</Link></header>
           <ul>
             {milestones.map(({year, title, note, href}) => (
               <li key={year}><time dateTime={year}>{year}</time><div><a href={href}>{title}</a><p>{note}</p></div></li>
@@ -175,7 +198,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.archive} aria-labelledby="photos-title">
+      <section className={styles.archive} aria-labelledby="photos-title" data-reveal="section">
         <div className={styles.band}>
           <header><h2 id="photos-title">Photos</h2><Link href="/multimedia/photos">Photo archive →</Link></header>
           {photos.length > 0 && <div className={styles.frames}>

@@ -6,13 +6,12 @@ import {usePathname} from "next/navigation";
 import styles from "./editorial-chrome.module.scss";
 
 const primary = [
+  {href: "/", label: "Home"},
   {href: "/writing", label: "Writing"},
-  {href: "/multimedia/photos", label: "Photos"},
 ] as const;
 
 const more = [
   {href: "/multimedia", label: "Multimedia"},
-  {href: "/multimedia/videos", label: "Films & videos"},
   {href: "/projects", label: "Work"},
   {href: "/about", label: "About"},
   {href: "/contact", label: "Contact"},
@@ -24,15 +23,23 @@ export default function SiteHeader() {
   useEffect(() => {
     mobileMenu.current?.removeAttribute("open");
   }, [pathname]);
-  const active = (href: string) =>
-    pathname === href ||
-    (href === "/multimedia/photos" && pathname === "/photos") ||
-    (href === "/multimedia/videos" && pathname === "/videos");
+  const active = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/multimedia") {
+      return (
+        pathname === "/multimedia" ||
+        pathname.startsWith("/multimedia/") ||
+        pathname === "/photos" ||
+        pathname === "/videos"
+      );
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header className={styles.masthead}>
       <div className={styles.frame}>
-        <Link href="/" className={styles.wordmark} aria-current={pathname === "/" ? "page" : undefined}>
+        <Link href="/" className={styles.wordmark}>
           Echo Chen
         </Link>
         <nav className={styles.navigation} aria-label="Primary">
@@ -42,7 +49,7 @@ export default function SiteHeader() {
             </Link>
           ))}
           <div className={styles.wideLinks}>
-            {more.filter(({href}) => href !== "/multimedia/videos").map(({href, label}) => (
+            {more.map(({href, label}) => (
               <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>{label}</Link>
             ))}
           </div>

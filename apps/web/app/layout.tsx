@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
 import {SpeedInsights} from "@vercel/speed-insights/next";
+import MotionReveal from "../components/MotionReveal";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import {createMetadata} from "../lib/metadata";
@@ -15,6 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <MotionReveal />
         <SiteHeader />
         {children}
         <SiteFooter />

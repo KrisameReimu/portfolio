@@ -17,9 +17,9 @@ export default async function MultimediaPhotosPage() {
 
   return (
     <main className={styles.gallery} id="photo-archive">
-      <header className={styles.heading}>
-        <Link className={styles.quietLink} href="/">
-          Home
+      <header className={styles.heading} data-reveal="hero">
+        <Link className={styles.quietLink} href="/multimedia">
+          ← Multimedia
         </Link>
         <h1>Photography</h1>
         {photos.length ? (

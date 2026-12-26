@@ -24,6 +24,8 @@ export type ProjectDossier = {
   links: Array<{label: string; href: string}>;
   assets: {
     cover?: string;
+    coverAlt?: string;
+    coverCaption?: string;
   };
 };
 
@@ -121,6 +123,34 @@ const normalizeProject = (project: RawProject): ProjectDossier => {
       : [])
   ].filter(link => link.href);
 
+  const imageCharts = Array.isArray(project.imageCharts)
+    ? (project.imageCharts as Array<{
+        src?: string;
+        alt?: {zh?: string; en?: string};
+        title?: {zh?: string; en?: string};
+      }>)
+    : [];
+
+  let cover: string | undefined = imageCharts[0]?.src;
+  let coverAlt: string | undefined = imageCharts[0]?.alt
+    ? pickText(imageCharts[0].alt)
+    : undefined;
+  let coverCaption: string | undefined = imageCharts[0]?.title
+    ? pickText(imageCharts[0].title)
+    : undefined;
+
+  if (!cover && Array.isArray(project.embedVideos)) {
+    const firstVideo = (
+      project.embedVideos as Array<{href?: string; title?: {zh?: string; en?: string}}>
+    )[0];
+    const match = firstVideo?.href?.match(/embed\/([A-Za-z0-9_-]+)/);
+    if (match?.[1]) {
+      cover = `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`;
+      coverAlt = `${title} video preview still`;
+      coverCaption = "Showcase video still";
+    }
+  }
+
   return {
     slug,
     title,
@@ -138,7 +168,9 @@ const normalizeProject = (project: RawProject): ProjectDossier => {
     flowGroups,
     links,
     assets: {
-      cover: undefined
+      cover,
+      coverAlt,
+      coverCaption
     }
   };
 };
