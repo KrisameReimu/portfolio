@@ -3,10 +3,9 @@ import styles from "./editorial-chrome.module.scss";
 import {siteMeta} from "../lib/site";
 
 const internalLinks = [
+  {href: "/", label: "Home"},
   {href: "/writing", label: "Writing"},
   {href: "/multimedia", label: "Multimedia"},
-  {href: "/multimedia/photos", label: "Photos"},
-  {href: "/multimedia/videos", label: "Films & videos"},
   {href: "/projects", label: "Work"},
   {href: "/about", label: "About"},
   {href: "/contact", label: "Contact"}
