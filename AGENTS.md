@@ -19,7 +19,7 @@ Agents must preserve that differentiation while keeping the codebase maintainabl
 
 ## Related media and publishing workflow
 
-The existing private [AI-Multimedia](https://github.com/KrisameReimu/AI-Multimedia) repository is the editorial and media **production/orchestration** layer, and this repository owns the **public Next.js website and final publication schema**. For writing, Google Drive Master Docs are the sole editable originals; site Markdown/JSON represents approved static release snapshots, not independently editable copies. Read [our Writing content workflow](docs/product/WRITING_CONTENT_WORKFLOW.md) alongside the [media production integration plan](https://github.com/KrisameReimu/AI-Multimedia/blob/main/docs/portfolio-integration-plan.md) before implementing publishing changes. Preserve already-public slugs, avoid runtime private Drive access, and require an explicit website PR review before deploying content. Cross-repo changes require separate PRs; do not share private tokens or assume one repository's CI verifies the other. Do not treat an approved media workflow as permission to publish without author approval.
+The existing private [Echo AI Workbench](https://github.com/KrisameReimu/Echo-AI-Workbench) repository is the editorial and media **production/orchestration** layer, and this repository owns the **public Next.js website and final publication schema**. For writing, Google Drive Master Docs are the sole editable originals; site Markdown/JSON represents approved static release snapshots, not independently editable copies. Read [our Writing content workflow](docs/product/WRITING_CONTENT_WORKFLOW.md) alongside the [media production integration plan](https://github.com/KrisameReimu/Echo-AI-Workbench/blob/main/docs/portfolio-integration-plan.md) before implementing publishing changes. Preserve already-public slugs, avoid runtime private Drive access, and require an explicit website PR review before deploying content. Cross-repo changes require separate PRs; do not share private tokens or assume one repository's CI verifies the other. Do not treat an approved media workflow as permission to publish without author approval.
 
 ## Priority Order
 
@@ -87,7 +87,7 @@ Raw vendor/reference `DESIGN.md` files may be stored under `docs/design/raw-refe
 
 Only inspect `docs/design/raw-references/` when the task explicitly requires design research or reference comparison.
 
-Preserve the current warm illustrated personal identity unless the task explicitly asks for a redesign.
+Preserve the authored personal identity and use the current design constitution for site-specific visual and interaction direction. Reuse Workbench's portable design and creative-coding methods when relevant rather than re-researching tools or copying its rules into this file.
 
 ## Product / Information Architecture Workflow
 
