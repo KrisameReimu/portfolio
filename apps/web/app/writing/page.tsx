@@ -51,7 +51,7 @@ export default async function WritingIndexPage() {
               <a href="/feed.xml">RSS</a>
             </p>
           </div>
-          <figure className={styles.colophonPlate} data-reveal="hero-art">
+          <figure className={styles.colophonPlate} data-reveal="hero-art" data-hero-motion="writing">
             <MediaView src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg" label="Illustrated desk artwork for the Writing section">
               <img
                 src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"

@@ -43,11 +43,14 @@
   );
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 440px);
-  gap: clamp(1.5rem, 4vw, 3.25rem);
+  grid-template-columns: minmax(0, 1fr) var(--section-header-art-width);
+  grid-template-areas: "intro art" "details art";
+  column-gap: clamp(1.5rem, 4vw, 3.25rem);
+  row-gap: 0.75rem;
   align-items: center;
 }
 .studioCollageHero {
+  grid-area: art;
   margin: 0;
   img {
     width: 100%;
@@ -100,6 +103,8 @@
   align-items: center;
 }
 .authorOpeningCopy {
+  grid-area: intro;
+  align-self: end;
   display: grid;
   gap: 0.75rem;
   h1 {
@@ -450,5 +455,19 @@
 @media (max-width: 760px) {
   .contactGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.authorOpeningDetails {
+  grid-area: details;
+  align-self: start;
+  .deck {
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .authorStudioGrid {
+    grid-template-areas: "intro" "art" "details";
+    row-gap: 1rem;
   }
 }

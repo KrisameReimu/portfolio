@@ -34,7 +34,7 @@ export default async function MultimediaPage() {
               Documentary films and short stories from my service-learning work.
             </p>
           </div>
-          <figure className={styles.compactPlate} data-reveal="hero-art">
+          <figure className={styles.compactPlate} data-reveal="hero-art" data-hero-motion="media">
             <MediaView src="/content/visuals/multimedia/multimedia-hero.webp" label="Illustrated multimedia archive overview">
               <img
                 src="/content/visuals/multimedia/multimedia-hero.webp"

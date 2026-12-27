@@ -50,7 +50,7 @@ export default async function ProjectsIndexPage() {
               <a href="#recognition">Recognition &amp; awards ↓</a>
             </nav>
           </div>
-          <figure className={styles.blueprintPlate} data-reveal="hero-art">
+          <figure className={styles.blueprintPlate} data-reveal="hero-art" data-hero-motion="work">
             <MediaView src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg" label="Illustrated systems overview for the Work section">
               <img
                 src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg"

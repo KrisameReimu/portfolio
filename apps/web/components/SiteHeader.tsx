@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {useEffect, useRef} from "react";
+import {useEffect, useRef, useState} from "react";
 import {usePathname} from "next/navigation";
 import styles from "./editorial-chrome.module.scss";
 
@@ -19,6 +19,19 @@ const more = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const mobileMenu = useRef<HTMLDetailsElement>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
+  useEffect(() => {
+    let paused = false;
+    try { paused = sessionStorage.getItem("echo-hero-motion") === "paused"; } catch {}
+    setMotionPaused(paused);
+    document.documentElement.dataset.heroPaused = String(paused);
+  }, []);
+  const toggleMotion = () => {
+    const paused = !motionPaused;
+    document.documentElement.dataset.heroPaused = String(paused);
+    setMotionPaused(paused);
+    try { sessionStorage.setItem("echo-hero-motion", paused ? "paused" : "playing"); } catch {}
+  };
   useEffect(() => {
     mobileMenu.current?.removeAttribute("open");
   }, [pathname]);
@@ -90,6 +103,14 @@ export default function SiteHeader() {
               ))}
             </div>
           </details>
+          <button type="button" className={styles.motionControl}
+            aria-label={motionPaused ? "Resume hero motion" : "Pause hero motion"}
+            title={motionPaused ? "Resume hero motion" : "Pause hero motion"}
+            onClick={toggleMotion}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+              {motionPaused ? <path d="M8 5v14l11-7z" /> : <><rect x="7" y="5" width="3" height="14" rx="1" /><rect x="14" y="5" width="3" height="14" rx="1" /></>}
+            </svg>
+          </button>
         </nav>
       </div>
     </header>

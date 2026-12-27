@@ -32,8 +32,8 @@
   --page-gutter: clamp(18px, 4.5vw, 62px);
   --section-header-pad-block: clamp(2rem, 4.5vw, 3.25rem);
   --section-header-gap: clamp(1.25rem, 3.5vw, 3rem);
-  --section-header-art-width: min(38%, 440px);
-  --section-header-art-mobile-max: 22rem;
+  --section-header-art-width: min(56%, 640px);
+  --section-header-art-mobile-max: 100%;
 
   /* Purposeful editorial motion tokens */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -108,14 +108,6 @@ textarea {
     animation: editorialEnter 320ms var(--ease-editorial) both;
   }
 
-  [data-reveal="hero-art"] {
-    animation: editorialEnter 380ms var(--ease-editorial) 70ms both;
-  }
-
-  header [data-reveal="hero-art"] {
-    animation: openPlate 480ms var(--ease-editorial);
-  }
-
   [data-reveal="section"][data-reveal-state="visible"] > :first-child {
     animation: settleSection 360ms var(--ease-editorial);
   }
@@ -176,4 +168,94 @@ main header figcaption {
   to {
     translate: 0 0;
   }
+}
+
+/* Full-bleed artwork within its own plate; no cropped labels or moving copy. */
+figure[data-hero-motion] {
+  --hero-cycle: 9s;
+  --hero-lift: -5px;
+  --hero-light-rgb: 255, 244, 222;
+  --hero-sweep: 115deg;
+  min-width: 0;
+}
+figure[data-hero-motion="writing"] {
+  --hero-cycle: 10s;
+  --hero-light-rgb: 255, 240, 204;
+  --hero-sweep: 105deg;
+}
+figure[data-hero-motion="media"] {
+  --hero-cycle: 7s;
+  --hero-lift: -6px;
+  --hero-light-rgb: 161, 204, 255;
+  --hero-sweep: 128deg;
+}
+figure[data-hero-motion="work"] {
+  --hero-cycle: 8s;
+  --hero-light-rgb: 184, 221, 255;
+  --hero-sweep: 90deg;
+}
+figure[data-hero-motion="about"] {
+  --hero-cycle: 11s;
+  --hero-light-rgb: 255, 219, 164;
+  --hero-sweep: 120deg;
+}
+figure[data-hero-motion="photos"] {
+  --hero-cycle: 12s;
+  --hero-light-rgb: 255, 246, 223;
+  --hero-sweep: 135deg;
+}
+figure[data-hero-motion] > :is(a, div):first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+figure[data-hero-motion] > :is(a, div):first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--hero-sweep),
+    transparent 23%,
+    rgba(var(--hero-light-rgb), 0.26) 49%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+}
+figure[data-hero-motion] > a:first-child::after {
+  z-index: 2;
+}
+@keyframes heroPlateDrift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 var(--hero-lift);
+  }
+}
+@keyframes heroLightSweep {
+  0% {
+    transform: translateX(-125%);
+  }
+  100% {
+    transform: translateX(125%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  figure[data-hero-motion] > :is(a, div):first-child {
+    animation: heroPlateDrift var(--hero-cycle) ease-in-out infinite;
+  }
+  figure[data-hero-motion] > :is(a, div):first-child::before {
+    animation: heroLightSweep var(--hero-cycle) ease-in-out infinite alternate;
+  }
+}
+html[data-hero-paused="true"]
+  figure[data-hero-motion]
+  > :is(a, div):first-child,
+html[data-hero-paused="true"]
+  figure[data-hero-motion]
+  > :is(a, div):first-child::before {
+  animation: none;
 }

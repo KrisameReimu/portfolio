@@ -24,7 +24,7 @@ export default async function MultimediaVideosPage() {
             <h1>Videos</h1>
             <p className={styles.mastDeck}>Documentary, showcase and visual storytelling work.</p>
           </div>
-          <figure className={styles.heroArt} data-reveal="hero-art">
+          <figure className={styles.heroArt} data-reveal="hero-art" data-hero-motion="media">
             <MediaView src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg" label="Illustrated filmmaking and editing desk artwork for the Videos section">
               <img
                 src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"

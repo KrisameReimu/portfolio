@@ -42,7 +42,7 @@
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.13fr 1fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(14px, 4vw, 54px);
   min-height: 440px;
@@ -122,7 +122,7 @@
 .home .portrait {
   align-self: end;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(150px, 0.85fr);
+  grid-template-columns: minmax(0, 1.72fr) minmax(140px, 0.72fr);
   align-items: start;
   gap: clamp(10px, 1.8vw, 22px);
   margin-top: 18px;
@@ -140,7 +140,7 @@
 .portraitTilt img {
   width: 100%;
   height: auto;
-  max-height: 410px;
+  max-height: 520px;
   object-fit: contain;
   object-position: bottom center;
   display: block;
@@ -669,7 +669,7 @@
     margin: 8px auto 0;
   }
   .portraitTilt img {
-    max-height: 312px;
+    max-height: 380px;
   }
   .band,
   .writing .band,
@@ -708,4 +708,9 @@
     border-top: 1px solid var(--line);
     padding: 10px 0;
   }
+}
+
+html[data-hero-paused="true"] .portraitTilt {
+  transform: none;
+  transition: none;
 }

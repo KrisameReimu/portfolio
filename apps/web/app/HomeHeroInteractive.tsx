@@ -105,7 +105,7 @@ export default function HomeHeroInteractive({
           <p className={styles.location}><Link href="/about">About Echo →</Link></p>
         </div>
 
-        <figure className={styles.portrait} data-reveal="hero-art">
+        <figure className={styles.portrait} data-reveal="hero-art" data-hero-motion="portrait">
           <div
             ref={frameRef}
             className={styles.portraitTilt}

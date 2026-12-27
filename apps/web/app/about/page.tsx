@@ -51,15 +51,9 @@ export default async function AboutPage() {
           <div className={styles.authorOpeningCopy} data-reveal="hero">
             <p className={styles.kicker}>About · Echo Chen ({siteMeta.ownerNameZh}) · Hong Kong</p>
             <h1>Technology, writing, and visual stories.</h1>
-            <p className={styles.deck}>{aboutCopy.summary}</p>
-            <div className={styles.quickLinks}>
-              <a href="#practice" className={styles.button}>Practice ↓</a>
-              <a href="#now" className={styles.button}>Current focus ↓</a>
-              <a href="#recognition" className={styles.button}>Recognition ↓</a>
-              <a href="#contact" className={styles.button}>Contact ↓</a>
-            </div>
+
           </div>
-          <figure className={styles.studioCollageHero} data-reveal="hero-art">
+          <figure className={styles.studioCollageHero} data-reveal="hero-art" data-hero-motion="about">
             <MediaView src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg" label="Illustrated studio collage showing engineering, photography, and storytelling">
               <img
                 src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
@@ -71,6 +65,15 @@ export default async function AboutPage() {
             </MediaView>
             <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
           </figure>
+          <div className={styles.authorOpeningDetails}>
+            <p className={styles.deck}>{aboutCopy.summary}</p>
+            <div className={styles.quickLinks}>
+              <a href="#practice" className={styles.button}>Practice ↓</a>
+              <a href="#now" className={styles.button}>Current focus ↓</a>
+              <a href="#recognition" className={styles.button}>Recognition ↓</a>
+              <a href="#contact" className={styles.button}>Contact ↓</a>
+            </div>
+          </div>
         </div>
       </header>
 
