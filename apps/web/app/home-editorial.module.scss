@@ -76,7 +76,7 @@
   gap: 10px 18px;
   margin-top: 1.15rem;
 }
-.actionPrimary {
+.home .actionPrimary {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -88,8 +88,12 @@
   font: 600 0.96rem/1 var(--font-body), sans-serif;
   text-decoration: none;
 }
-.actionPrimary:hover {
+.home .actionPrimary:focus-visible {
+  outline-color: var(--blue);
+}
+.home .actionPrimary:hover {
   background: var(--blue);
+  color: var(--white);
   text-decoration: none;
 }
 .actionSecondary {
@@ -253,13 +257,17 @@
 .ledgerRow,
 .ledgerRowActive {
   border-bottom: 1px solid var(--line);
+  border-inline-start: 3px solid transparent;
+}
+.ledgerRowActive {
+  border-inline-start-color: var(--blue);
 }
 .ledgerTrigger {
   width: 100%;
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 13px 10px;
+  padding: 13px 12px;
   min-height: 54px;
   display: grid;
   grid-template-columns: 2.1rem minmax(0, 1fr) auto;
@@ -307,23 +315,20 @@
   background: var(--paper);
   border: 1px solid var(--line);
   overflow: hidden;
-  animation: previewSwap 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-@keyframes previewSwap {
-  from {
-    opacity: 0.4;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.previewMedia {
+.previewMedia,
+.previewMediaContain {
   aspect-ratio: 16 / 9;
-  background: var(--white);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
+}
+.previewMedia {
+  background: var(--white);
+}
+.previewMediaContain {
+  background: #eceae4;
+  display: grid;
+  place-items: center;
 }
 .previewCover,
 .previewContain {
@@ -336,7 +341,6 @@
 }
 .previewContain {
   object-fit: contain;
-  background: var(--white);
 }
 .previewWorkflow {
   height: 100%;

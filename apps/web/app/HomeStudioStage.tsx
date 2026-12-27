@@ -50,7 +50,9 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
       <div className={styles.studioStageInner}>
         <header className={styles.studioStageHeader}>
           <div>
-            <p className={styles.eyebrow}>Studio Index</p>
+            <p className={styles.eyebrow}>
+              Studio Index · {visible.length} {visible.length === 1 ? "item" : "items"}
+            </p>
             <h2 id="studio-index-title">Explore selected work, essays &amp; media</h2>
           </div>
           <div className={styles.stageFilters} role="tablist" aria-label="Filter studio index">
@@ -119,12 +121,20 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
           </ul>
 
           <article className={styles.previewStage} aria-live="polite">
-            <div key={active.id} className={styles.previewCard}>
-              <div className={styles.previewMedia}>
+            <div className={styles.previewCard}>
+              <div
+                className={
+                  active.imageMode === "contain"
+                    ? styles.previewMediaContain
+                    : styles.previewMedia
+                }
+              >
                 {active.image ? (
                   <img
                     src={active.image}
                     alt={active.title}
+                    loading="eager"
+                    decoding="sync"
                     className={
                       active.imageMode === "contain"
                         ? styles.previewContain

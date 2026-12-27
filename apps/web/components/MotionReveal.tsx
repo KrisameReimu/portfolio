@@ -19,8 +19,13 @@ export default function MotionReveal() {
       return;
     }
 
-    const fold = window.innerHeight * 0.94;
-    const pending: HTMLElement[] = [];
+    const fold = window.innerHeight * 0.98;
+    const pending = new Set<HTMLElement>();
+
+    const reveal = (el: HTMLElement) => {
+      el.setAttribute("data-reveal-state", "visible");
+      pending.delete(el);
+    };
 
     for (const el of nodes) {
       const kind = el.getAttribute("data-reveal");
@@ -28,31 +33,49 @@ export default function MotionReveal() {
       const rect = el.getBoundingClientRect();
       if (rect.top > fold) {
         el.setAttribute("data-reveal-state", "pending");
-        pending.push(el);
+        pending.add(el);
       } else {
         el.setAttribute("data-reveal-state", "visible");
       }
     }
 
-    if (!pending.length) return;
+    if (!pending.size) return;
 
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.setAttribute("data-reveal-state", "visible");
+            reveal(entry.target as HTMLElement);
             observer.unobserve(entry.target);
           }
         }
       },
-      {rootMargin: "0px 0px -6% 0px", threshold: 0.05}
+      {rootMargin: "40px 0px 40px 0px", threshold: 0}
     );
 
     for (const el of pending) {
       observer.observe(el);
     }
 
-    return () => observer.disconnect();
+    const checkVisible = () => {
+      const limit = window.innerHeight + 40;
+      for (const el of Array.from(pending)) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= limit && rect.bottom >= -40) {
+          reveal(el);
+          observer.unobserve(el);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", checkVisible, {passive: true});
+    window.addEventListener("resize", checkVisible, {passive: true});
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkVisible);
+      window.removeEventListener("resize", checkVisible);
+    };
   }, [pathname]);
 
   return null;

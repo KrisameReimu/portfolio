@@ -129,7 +129,46 @@
 }
 .dossierPanel {
   padding-top: 0.35rem;
-  min-height: 4.2rem;
+  min-height: 4.5rem;
+}
+.overviewStack {
+  display: grid;
+  gap: 0.7rem;
+}
+.evidenceList {
+  margin: 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--edition-rule);
+  display: grid;
+  gap: 0.45rem;
+}
+.evidenceRow {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  dt {
+    font: 600 0.76rem/1.4 var(--font-mono), monospace;
+    text-transform: uppercase;
+    color: var(--edition-accent);
+  }
+  dd {
+    margin: 0;
+    color: var(--edition-muted);
+  }
+}
+.workflowPanel {
+  display: grid;
+  gap: 0.65rem;
+}
+.workflowActiveReadout {
+  margin: 0;
+  font: 500 0.86rem/1.4 var(--font-body), sans-serif;
+  color: var(--edition-muted);
+  strong {
+    color: var(--edition-ink);
+  }
 }
 .interactiveStepList {
   list-style: none;
@@ -473,20 +512,36 @@
   margin-top: 0.4rem;
 }
 @media (max-width: 760px) {
-  .mastheadGrid,
+  .ledgerMast {
+    padding-block: 1.35rem 1.25rem;
+  }
   .ledgerMastInner {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 140px);
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .blueprintPlate figcaption {
+    display: none;
+  }
+  .mastheadGrid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .heroArt,
-  .blueprintPlate {
+  .heroArt {
     max-width: var(--section-header-art-mobile-max, 22rem);
   }
 }
 @media (max-width: 680px) {
   .projectCard,
   .detailGrid,
-  .recognitionRow {
+  .recognitionRow,
+  .evidenceRow {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .projectMediaCol {
+    order: 2;
+  }
+  .projectBody {
+    order: 1;
   }
   .asidePanel {
     border-left: 0;

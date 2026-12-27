@@ -45,19 +45,9 @@ export default async function AboutPage() {
   return (
     <main className={styles.author}>
       <header className={styles.authorOpening}>
-        <div className={styles.authorOpeningGrid}>
-          <figure className={styles.portraitFrame} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/home-echo-chen-portrait.webp"
-              alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
-              width={451}
-              height={657}
-              decoding="async"
-            />
-            <figcaption>Echo Chen ({siteMeta.ownerNameZh}) · Hong Kong</figcaption>
-          </figure>
+        <div className={styles.authorStudioGrid}>
           <div className={styles.authorOpeningCopy} data-reveal="hero">
-            <p className={styles.kicker}>About · Hong Kong</p>
+            <p className={styles.kicker}>About · Echo Chen ({siteMeta.ownerNameZh}) · Hong Kong</p>
             <h1>Technology, writing, and visual stories.</h1>
             <p className={styles.deck}>{aboutCopy.summary}</p>
             <div className={styles.quickLinks}>
@@ -66,6 +56,16 @@ export default async function AboutPage() {
               <Link href="/contact" className={styles.button}>Contact →</Link>
             </div>
           </div>
+          <figure className={styles.studioCollageHero} data-reveal="hero-art">
+            <img
+              src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
+              alt="Illustrated studio collage showing engineering, photography, and storytelling"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
+          </figure>
         </div>
       </header>
 
@@ -89,20 +89,6 @@ export default async function AboutPage() {
         />
 
         <AboutPractice pillars={pillars} tools={aboutCopy.tools} />
-
-        <section className={styles.collageSection} data-reveal="section" aria-label="Studio collage">
-          <figure className={styles.collagePlate}>
-            <img
-              src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
-              alt="Illustrated profile collage showing coding, photography, and storytelling"
-              width={1672}
-              height={941}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
-          </figure>
-        </section>
 
         <section className={styles.section} id="now" data-reveal="section">
           <div className={styles.sectionHeader}>

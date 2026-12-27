@@ -62,7 +62,7 @@ export default async function HomePage() {
       href: `/writing/${post.slug}`,
       cta: "Read essay",
       image: post.cover,
-      imageMode: "cover" as const
+      imageMode: "contain" as const
     })),
     ...projects.map(project => ({
       id: `work-${project.slug}`,
@@ -198,17 +198,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.archive} aria-labelledby="photos-title" data-reveal="section">
+      <section className={styles.archive} aria-labelledby="studio-paths-title" data-reveal="section">
         <div className={styles.band}>
-          <header><h2 id="photos-title">Photos</h2><Link href="/multimedia/photos">Photo archive →</Link></header>
-          {photos.length > 0 && <div className={styles.frames}>
-            {photos.filter(photo => photo.cover && photo.title).slice(0, 3).map(photo =>
-              <Link key={photo.id} href={"/multimedia/photos#photo-" + encodeURIComponent(photo.id)}>
-                <Image width={480} height={320} src={photo.cover} alt={photo.title} unoptimized />
-              </Link>
-            )}
-          </div>}
-          <nav aria-label="More about Echo"><Link href="/about">About Echo →</Link><Link href="/contact">Contact →</Link></nav>
+          <header>
+            <h2 id="studio-paths-title">Continue exploring</h2>
+            <p className={styles.excerpt}>
+              {photos.length > 0
+                ? `${photos.length} published photographs and the full archive.`
+                : "Essays, engineering dossiers, and films from Hong Kong."}
+            </p>
+          </header>
+          <nav aria-label="More about Echo">
+            <Link href="/writing">All {posts.length} essays →</Link>
+            <Link href="/multimedia">Multimedia →</Link>
+            <Link href="/multimedia/photos">Photo archive →</Link>
+            <Link href="/about">About Echo →</Link>
+            <Link href="/contact">Contact →</Link>
+          </nav>
         </div>
       </section>
     </main>

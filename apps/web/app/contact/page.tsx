@@ -13,13 +13,27 @@ export const metadata = createMetadata({
 export default function ContactPage() {
   return (
     <main className={styles.letter}>
-      <header className={styles.letterMast} data-reveal="hero">
-        <p className={styles.kicker}>Correspondence</p>
-        <h1>{contactCopy.title}</h1>
-        <p className={styles.deck}>{contactCopy.summary}</p>
+      <header className={styles.letterMast}>
+        <div className={styles.letterMastGrid}>
+          <div>
+            <p className={styles.kicker}>Correspondence</p>
+            <h1>{contactCopy.title}</h1>
+            <p className={styles.deck}>{contactCopy.summary}</p>
+          </div>
+          <figure className={styles.postcardCompact}>
+            <img
+              src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
+              alt="Illustrated greeting artwork for the Contact page"
+              width={1672}
+              height={941}
+              decoding="async"
+            />
+            <figcaption>Illustrated greeting postcard</figcaption>
+          </figure>
+        </div>
       </header>
       <div className={styles.paper}>
-        <section className={styles.contactGrid} data-reveal="section">
+        <section className={styles.contactGrid}>
           <article className={styles.contactCard}>
             <h2 className={styles.contactCardTitle}>Primary contact</h2>
             <p className={styles.contactLead}>
@@ -51,18 +65,6 @@ export default function ContactPage() {
             <p className={styles.contactLead}>{contactCopy.note}</p>
           </article>
         </section>
-
-        <figure className={styles.postcard} data-reveal="section">
-          <img
-            src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
-            alt="Illustrated greeting artwork for the Contact page"
-            width={1672}
-            height={941}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Illustrated greeting postcard</figcaption>
-        </figure>
       </div>
     </main>
   );

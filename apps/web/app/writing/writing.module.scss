@@ -170,12 +170,12 @@
 .archiveColumn {
   min-width: 0;
 }
-.entryRow,
-.entryActive {
-  padding-inline: 10px;
-  border-inline-start: 2px solid transparent;
+.entries .entryRow,
+.entries .entryActive {
+  padding: 0.95rem 1rem;
+  border-inline-start: 3px solid transparent;
 }
-.entryActive {
+.entries .entryActive {
   border-inline-start-color: var(--accent-local);
   background: var(--surface-card);
 }
@@ -433,14 +433,25 @@
   }
 }
 @media (max-width: 760px) {
-  .literaryMastInner,
+  .literaryMast {
+    padding-block: 1.35rem 1.25rem;
+  }
+  .literaryMastInner {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 140px);
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .colophonPlate figcaption {
+    display: none;
+  }
   .selectedGrid,
   .lead,
   .entries li {
     grid-template-columns: 1fr;
   }
-  .colophonPlate {
-    max-width: 18rem;
+  .lead {
+    padding: 1.5rem 0 2rem;
+    gap: 1rem;
   }
   .lead .cover {
     max-width: 28rem;

@@ -115,28 +115,46 @@ function DossierCard({
 
         <div className={styles.dossierPanel} role="tabpanel">
           {tab === "overview" && (
-            <p className={styles.sectionLead}>{project.summary}</p>
+            <div className={styles.overviewStack}>
+              <p className={styles.sectionLead}>{project.summary}</p>
+              {project.overview.length > 0 && (
+                <dl className={styles.evidenceList}>
+                  {project.overview.slice(0, 2).map(entry => (
+                    <div key={entry.label} className={styles.evidenceRow}>
+                      <dt>{entry.label}</dt>
+                      <dd>{entry.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
           )}
           {tab === "workflow" && (
-            <ol className={styles.interactiveStepList}>
-              {project.flowSteps.slice(0, 6).map((step, stepIdx) => (
-                <li key={step}>
-                  <button
-                    type="button"
-                    className={
-                      stepIdx === activeStep
-                        ? styles.stepChipActive
-                        : styles.stepChip
-                    }
-                    onMouseEnter={() => setActiveStep(stepIdx)}
-                    onFocus={() => setActiveStep(stepIdx)}
-                    onClick={() => setActiveStep(stepIdx)}
-                  >
-                    <span>{stepIdx + 1}.</span> {step}
-                  </button>
-                </li>
-              ))}
-            </ol>
+            <div className={styles.workflowPanel}>
+              <p className={styles.workflowActiveReadout} aria-live="polite">
+                Step {activeStep + 1} of {Math.min(project.flowSteps.length, 6)}:{" "}
+                <strong>{project.flowSteps[activeStep] || ""}</strong>
+              </p>
+              <ol className={styles.interactiveStepList}>
+                {project.flowSteps.slice(0, 6).map((step, stepIdx) => (
+                  <li key={step}>
+                    <button
+                      type="button"
+                      className={
+                        stepIdx === activeStep
+                          ? styles.stepChipActive
+                          : styles.stepChip
+                      }
+                      onMouseEnter={() => setActiveStep(stepIdx)}
+                      onFocus={() => setActiveStep(stepIdx)}
+                      onClick={() => setActiveStep(stepIdx)}
+                    >
+                      <span>{stepIdx + 1}.</span> {step}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
           )}
           {tab === "highlights" && (
             <ul className={styles.highlightList}>

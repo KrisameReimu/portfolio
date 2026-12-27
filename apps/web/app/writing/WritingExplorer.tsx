@@ -41,7 +41,11 @@ export default function WritingExplorer({
     <section className={styles.archiveSection} data-reveal="section" aria-labelledby="archive-heading">
       <div className={styles.archiveTopBar}>
         <div>
-          <p className={styles.kicker}>Archive / {posts.length} essays</p>
+          <p className={styles.kicker}>
+            {selectedYear === "all"
+              ? `Archive · All ${posts.length} essays`
+              : `Showing ${filtered.length} of ${posts.length} essays · ${selectedYear}`}
+          </p>
           <h2 id="archive-heading">By year</h2>
         </div>
         <div className={styles.archiveControls}>
@@ -53,7 +57,10 @@ export default function WritingExplorer({
               className={
                 selectedYear === "all" ? styles.yearPillActive : styles.yearPill
               }
-              onClick={() => setSelectedYear("all")}
+              onClick={() => {
+                setSelectedYear("all");
+                if (posts[0]) setActiveSlug(posts[0].slug);
+              }}
             >
               All ({posts.length})
             </button>
