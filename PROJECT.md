@@ -14,14 +14,13 @@ It is not only a resume site. It should work as:
 - a lightweight publishing system
 - a foundation for future interactive experiments and community features
 
-The long-term goal is durability: the site should stay understandable as more writing, photos, videos, experiments, and page-specific experiences are added.
+The long-term goal is durability: an authored digital creative studio where readers can read, watch, explore and understand real work. A meaningful interactive experience is a work in its own right, not merely page decoration; use original models, animation and playful exploration where they help tell a story. Direct navigation and quiet reading remain first-class. See the [design constitution](docs/design/DESIGN.md) for visual/interaction direction.
 
 ## Publication and media-production boundary
 
 - **Public destination:** this existing [portfolio](https://github.com/KrisameReimu/portfolio) Next.js website owns `/writing`, `/multimedia`, stable public slugs, and curated static publication snapshots.
 - **Creative Master:** Google Drive Echo Writing Archive holds the sole editable article Master and private original media. Website Markdown is not a second Master.
-- **Production partner:** private [AI-Multimedia](https://github.com/KrisameReimu/AI-Multimedia) manages on-demand content handoff, Make → WeChat drafts and multimedia production, then adapts approved outputs to this website's schema through reviewed portfolio PRs.
-- **Integration plan:** [Cross-repository publication plan](https://github.com/KrisameReimu/AI-Multimedia/blob/main/docs/portfolio-integration-plan.md). No automatic Drive-to-site publish integration is implemented yet. Do not create a second publication frontend/CMS.
+- **Production partner:** [Echo AI Workbench](https://github.com/KrisameReimu/Echo-AI-Workbench) manages on-demand content handoff, media production, reusable design methods and creative-coding experiments; Portfolio owns approved public experiences and optimized presentation assets. No automatic Drive-to-site publishing or second frontend/CMS.
 
 ## Product Principles
 
@@ -33,13 +32,12 @@ The site should feel authored. Avoid generic SaaS, startup, or default portfolio
 
 Pages should share infrastructure, but not collapse into one visual pattern.
 
-- `Home`: signature entry and positioning
-- `Writing`: editorial, thoughtful, archive-aware
-- `Photos`: visual, immersive, category-led
-- `Videos`: cinematic, story and awards aware
-- `Projects` / `Game Dev`: process, iteration, experimentation
-- `About`: interpretation layer, not just biography
-- `Now` / `Roadmap` / `Lab`: living system, current direction, unfinished thinking
+- `Home`: memorable signature entry, then a clear studio index
+- `Writing`: editorial, chronological by year, focused on long-form reading
+- `Multimedia`: photography, film, original visual and interactive works; Photos/Videos are sections
+- `Work` (`/projects`): attributable contributions, case studies and recognition
+- `About`: personal narrative and contact; legacy routes stay compatible
+- `Now` / `Roadmap` / `Lab`: experiments and evolving interests when useful, not mandatory navigation
 
 ### 3. Shared systems should enable uniqueness
 
