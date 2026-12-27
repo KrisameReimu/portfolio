@@ -20,7 +20,7 @@ export default function ContactPage() {
             <h1>{contactCopy.title}</h1>
             <p className={styles.deck}>{contactCopy.summary}</p>
           </div>
-          <figure className={styles.postcardCompact}>
+          <figure className={styles.postcardCompact} data-reveal="hero-art">
             <img
               src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
               alt="Illustrated greeting artwork for the Contact page"

@@ -30,7 +30,7 @@
 }
 .letterMast {
   width: min(
-    900px,
+    var(--page-max),
     calc(100% - 2 * var(--page-gutter, clamp(18px, 4.5vw, 62px)))
   );
   margin-inline: auto;
@@ -43,7 +43,7 @@
 }
 .letterMastGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(180px, 240px);
+  grid-template-columns: minmax(0, 1fr) var(--section-header-art-width);
   gap: clamp(1rem, 3vw, 2.25rem);
   align-items: center;
 }
@@ -100,7 +100,7 @@
 .masthead,
 .paper {
   width: min(
-    900px,
+    var(--page-max),
     calc(100% - 2 * var(--page-gutter, clamp(18px, 4.5vw, 62px)))
   );
   margin-inline: auto;
@@ -206,9 +206,12 @@
 }
 @media (max-width: 760px) {
   .letterMastGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(105px, 130px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     align-items: start;
+  }
+  .postcardCompact {
+    width: min(100%, 22rem);
   }
   .postcardCompact figcaption {
     display: none;

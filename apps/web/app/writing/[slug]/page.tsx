@@ -93,14 +93,31 @@ export default async function WritingDetailPage({
 
       <article className={styles.article}>
         <header className={styles.articleHeader}>
-          <Link className={styles.read} href="/writing">← Back to Writing</Link>
+          <div className={styles.readerBar}>
+            <Link className={styles.read} href="/writing">← Back to Writing</Link>
+            <details lang="zh-Hans">
+              <summary>Aa · 阅读设置</summary>
+              <fieldset>
+                <legend>字号</legend>
+                <label><input type="radio" name="size" value="normal" defaultChecked /> 标准</label>
+                <label><input type="radio" name="size" value="large" /> 大字</label>
+              </fieldset>
+              <fieldset>
+                <legend>行距</legend>
+                <label><input type="radio" name="spacing" value="normal" defaultChecked /> 标准</label>
+                <label><input type="radio" name="spacing" value="loose" /> 宽松</label>
+              </fieldset>
+            </details>
+          </div>
           <h1 lang={post.language}>{post.title}</h1>
           <div className={styles.byline}>
             <span>{siteMeta.ownerName}</span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.readingTime ? <span>{post.readingTime} min read</span> : null}
           </div>
-          {post.summary ? <p className={styles.dek} lang={post.language}>{post.summary}</p> : null}
+          {post.summary && !html.includes(post.summary) ? (
+            <p className={styles.dek} lang={post.language}>{post.summary}</p>
+          ) : null}
           {post.tags.length ? <p className={styles.tags} lang={post.language}>{post.tags.slice(0, 2).join(" · ")}</p> : null}
         </header>
         <div className={styles.prose} lang={post.language} dangerouslySetInnerHTML={{__html: html}} />

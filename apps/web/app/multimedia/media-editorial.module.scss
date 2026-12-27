@@ -22,7 +22,7 @@
   );
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(200px, 270px);
+  grid-template-columns: minmax(0, 1fr) var(--section-header-art-width);
   gap: clamp(1rem, 3.5vw, 2.75rem);
   align-items: center;
 
@@ -496,11 +496,14 @@
 
 @media (max-width: 720px) {
   .mediaCompactGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(110px, 140px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     align-items: start;
   }
 
+  .compactPlate {
+    width: min(100%, 22rem);
+  }
   .compactPlate figcaption {
     display: none;
   }

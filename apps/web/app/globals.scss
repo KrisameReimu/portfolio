@@ -32,7 +32,7 @@
   --page-gutter: clamp(18px, 4.5vw, 62px);
   --section-header-pad-block: clamp(2rem, 4.5vw, 3.25rem);
   --section-header-gap: clamp(1.25rem, 3.5vw, 3rem);
-  --section-header-art-width: 360px;
+  --section-header-art-width: min(38%, 440px);
   --section-header-art-mobile-max: 22rem;
 
   /* Purposeful editorial motion tokens */
@@ -77,6 +77,17 @@ textarea {
   outline-offset: 4px;
 }
 
+@keyframes openPlate {
+  from {
+    clip-path: inset(0 10% 0 0);
+    transform: translateX(8px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
 @keyframes editorialEnter {
   from {
     opacity: 0;
@@ -95,6 +106,10 @@ textarea {
 
   [data-reveal="hero-art"] {
     animation: editorialEnter 380ms var(--ease-editorial) 70ms both;
+  }
+
+  header [data-reveal="hero-art"] {
+    animation: openPlate 480ms var(--ease-editorial);
   }
 
   [data-reveal-state="pending"] {

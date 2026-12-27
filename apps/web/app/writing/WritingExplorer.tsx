@@ -14,6 +14,7 @@ export type WritingListItem = {
   language: string;
   readingTime?: number;
   tags: string[];
+  featured?: boolean;
   cover?: string;
 };
 
@@ -24,70 +25,52 @@ export default function WritingExplorer({
   posts: WritingListItem[];
   years: string[];
 }) {
-  const [selectedYear, setSelectedYear] = useState<string>("all");
-  const filtered =
-    selectedYear === "all"
-      ? posts
-      : posts.filter(post => post.year === selectedYear);
-  const [activeSlug, setActiveSlug] = useState<string>(posts[0]?.slug ?? "");
-
-  const activePost =
-    filtered.find(post => post.slug === activeSlug) ?? filtered[0] ?? posts[0];
-
-  const groupedYears =
-    selectedYear === "all" ? years : years.filter(y => y === selectedYear);
+  const [filter, setFilter] = useState("all");
+  const [activeSlug, setActiveSlug] = useState(posts[0]?.slug);
+  const collections = [
+    {id: "all", label: "All essays", items: posts},
+    {id: "featured", label: "Selected", items: posts.filter(post => post.featured)},
+    ...["记忆", "媒体", "AI", "信仰"].map(tag => ({
+      id: tag, label: tag, items: posts.filter(post => post.tags.includes(tag))
+    }))
+  ].filter(group => group.items.length);
+  const byYear = years.map(year => ({
+    id: year, label: year, items: posts.filter(post => post.year === year)
+  }));
+  const current = [...collections, ...byYear].find(group => group.id === filter);
+  const filtered = current?.items ?? posts;
+  const activePost = filtered.find(post => post.slug === activeSlug) ?? filtered[0];
+  const groupedYears = years.filter(year => filtered.some(post => post.year === year));
 
   return (
-    <section className={styles.archiveSection} data-reveal="section" aria-labelledby="archive-heading">
+    <section id="archive" className={styles.archiveSection} aria-labelledby="archive-heading">
       <div className={styles.archiveTopBar}>
-        <div>
-          <p className={styles.kicker}>
-            {selectedYear === "all"
-              ? `Archive · All ${posts.length} essays`
-              : `Showing ${filtered.length} of ${posts.length} essays · ${selectedYear}`}
-          </p>
-          <h2 id="archive-heading">By year</h2>
-        </div>
-        <div className={styles.archiveControls}>
-          <div className={styles.yearFilters} role="tablist" aria-label="Filter essays by year">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedYear === "all"}
-              className={
-                selectedYear === "all" ? styles.yearPillActive : styles.yearPill
-              }
-              onClick={() => {
-                setSelectedYear("all");
-                if (posts[0]) setActiveSlug(posts[0].slug);
-              }}
-            >
-              All ({posts.length})
-            </button>
-            {years.map(year => (
+        <h2 id="archive-heading">Collected essays</h2>
+        <p className={styles.kicker} role="status">
+          {filtered.length} of {posts.length} essays
+        </p>
+      </div>
+      {[collections, byYear].map((groups, index) => {
+        const label = index === 0 ? "Collection" : "Year";
+        return (
+          <div className={styles.yearFilters} role="group" aria-label={label} key={label}>
+            <span>{label}</span>
+            {groups.map(group => (
               <button
-                key={year}
+                key={group.id}
                 type="button"
-                role="tab"
-                aria-selected={selectedYear === year}
-                className={
-                  selectedYear === year ? styles.yearPillActive : styles.yearPill
-                }
+                aria-pressed={filter === group.id}
                 onClick={() => {
-                  setSelectedYear(year);
-                  const first = posts.find(p => p.year === year);
-                  if (first) setActiveSlug(first.slug);
+                  setFilter(group.id);
+                  setActiveSlug(group.items[0]?.slug);
                 }}
               >
-                {year}
+                {group.label}
               </button>
             ))}
           </div>
-          <a className={styles.read} href="/feed.xml">
-            RSS feed
-          </a>
-        </div>
-      </div>
+        );
+      })}
 
       <div className={styles.archiveSplit}>
         <div className={styles.archiveColumn}>
@@ -118,6 +101,7 @@ export default function WritingExplorer({
                           >
                             {post.title}
                           </Link>
+                          {post.readingTime && <span className={styles.minutes}>{post.readingTime} min</span>}
                           <p className={styles.mobileExcerpt} lang={post.language}>
                             {post.summary}
                           </p>
@@ -133,7 +117,7 @@ export default function WritingExplorer({
         {activePost ? (
           <aside className={styles.readingRail} aria-label="Essay preview" aria-live="polite">
             <div key={activePost.slug} className={styles.readingNote}>
-              <p className={styles.kicker}>Reading note · {activePost.formattedDate}</p>
+              <p className={styles.kicker}>Preview · {activePost.formattedDate}</p>
               {activePost.cover ? (
                 <img
                   src={activePost.cover}
