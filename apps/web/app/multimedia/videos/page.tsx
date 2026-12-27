@@ -1,3 +1,4 @@
+import MediaView from "../../../components/MediaView";
 import Link from "next/link";
 import {getAllVideos} from "../../../lib/content/media";
 import {createMetadata} from "../../../lib/metadata";
@@ -23,14 +24,16 @@ export default async function MultimediaVideosPage() {
             <h1>Videos</h1>
             <p className={styles.mastDeck}>Documentary, showcase and visual storytelling work.</p>
           </div>
-          <figure className={styles.heroArt} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"
-              alt="Illustrated filmmaking and editing desk artwork for the Videos section"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+          <figure className={styles.heroArt} data-reveal="hero-art" data-hero-motion="media">
+            <MediaView src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg" label="Illustrated filmmaking and editing desk artwork for the Videos section">
+              <img
+                src="/content/visuals/assets/page-heroes/videos-filmmaking-editing-visual-stories.jpg"
+                alt="Illustrated filmmaking and editing desk artwork for the Videos section"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Illustrated section artwork</figcaption>
           </figure>
         </div>

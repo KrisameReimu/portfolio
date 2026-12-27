@@ -23,15 +23,16 @@ The site should keep a warm editorial identity while supporting clean software-s
 
 ## Palette Direction
 
-- background: warm ivory / paper white
-- surface: soft paper white
-- raised surface: slightly brighter paper card
-- primary text: deep charcoal
-- secondary text: warm gray
-- faint text: low-contrast gray brown
-- border: warm gray line
-- accent: muted brown or ink blue
-- technical accent: subdued violet or slate blue
+The Dec 27 cross-reviewed C2.7 **candidate** uses these shared anchor roles (not a claim that CSS is already updated):
+
+- `--bg`: warm paper `#F7F6F1`
+- `--bg-soft`: secondary sand `#EFECE4`
+- surface / raised surface: paper or white where content warrants it
+- `--text`: charcoal-slate `#202832`; also the deliberate dark hero surface with appropriate contrasting text
+- `--accent`: muted slate blue `#365269`
+- secondary text and borders: restrained warm/slate neutrals with sufficient rendered contrast
+
+Select final secondary roles with the actual design, not automatic color mixing. Share content gutters and baseline type/spacing through tokens; vary page compositions (image scale, column rhythm, density). Validate text/CTA contrast in actual rendered backgrounds, especially dark hero transitions.
 
 ## Typography Roles
 

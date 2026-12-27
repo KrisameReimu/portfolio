@@ -4,15 +4,15 @@ import {useState} from "react";
 import styles from "./editorial.module.scss";
 
 export default function CopyEmailButton({email}: {email: string}) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("Copy email");
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setStatus("Copied email ✓");
+      window.setTimeout(() => setStatus("Copy email"), 2000);
     } catch {
-      setCopied(false);
+      setStatus("Select the address above to copy it");
     }
   };
 
@@ -23,7 +23,7 @@ export default function CopyEmailButton({email}: {email: string}) {
       onClick={handleCopy}
       aria-live="polite"
     >
-      {copied ? "Copied email ✓" : "Copy email"}
+      {status}
     </button>
   );
 }

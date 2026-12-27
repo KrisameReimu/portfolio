@@ -12,8 +12,7 @@ export const siteMeta = {
     {href: "/writing", label: "Writing"},
     {href: "/multimedia", label: "Multimedia"},
     {href: "/projects", label: "Projects"},
-    {href: "/about", label: "About"},
-    {href: "/contact", label: "Contact"}
+    {href: "/about", label: "About"}
   ],
   externalLinks: {
     github: "https://github.com/KrisameReimu",
@@ -84,11 +83,11 @@ export const contactCopy = {
   summary:
     "Reach out for projects, research support, multimedia collaboration, or anything that starts with real work and a clear reason to talk.",
   wechatTitle: "WeChat Official Account",
-  wechatSummary: "Scan for article and project updates.",
-  note: "This page stays low-friction on purpose. Email is the primary contact path."
+  wechatSummary: "Scan for article and project updates."
 };
 
 export type RecognitionMilestone = {
+  id?: string;
   year: string;
   title: string;
   detail: string;
@@ -113,6 +112,7 @@ export const recognitionMilestones: readonly RecognitionMilestone[] = [
   },
   {
     year: "2024",
+    id: "sasagawa-cup-2024",
     title: "Sasagawa Cup Japan Writing Contest",
     detail: "Second Prize for original essay writing.",
     attribution: "Individual",
@@ -136,5 +136,6 @@ export const routeCompatibility = {
   photos: "/multimedia/photos",
   videos: "/multimedia/videos",
   awards: "/projects#recognition",
-  now: "/about#now"
+  now: "/about#now",
+  contact: "/about#contact"
 } as const;

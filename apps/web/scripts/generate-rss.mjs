@@ -10,7 +10,7 @@ const articles = JSON.parse(
 );
 
 const sorted = [...articles]
-  .filter(article => article?.id && article?.publishedDate)
+  .filter(article => article?.id && article?.publishedDate && article.category !== "achievement")
   .sort(
     (left, right) =>
       new Date(right.publishedDate).getTime() -

@@ -12,6 +12,8 @@ Do not use AI artwork as a substitute for layout, typography, and information ar
 
 Do not let raw Refero references override the local design system.
 
+Do not leave blank viewport space below the shared footer on short pages or pin it over long-page content. Check the bottom edge at a tall desktop viewport as well as mobile overflow.
+
 ## Home
 
 Do not repeat the same decorative density as the hero in every lower section.

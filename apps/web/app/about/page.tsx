@@ -1,15 +1,17 @@
+import MediaView from "../../components/MediaView";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import AboutPractice from "./AboutPractice";
+import CopyEmailButton from "./CopyEmailButton";
 import styles from "./editorial.module.scss";
 import {getNowState} from "../../lib/content/site";
 import {createMetadata} from "../../lib/metadata";
-import {aboutCopy, siteMeta} from "../../lib/site";
+import {aboutCopy, contactCopy, siteMeta} from "../../lib/site";
 
 export const metadata = createMetadata({
   title: "About",
   description:
-    "About Echo Chen: AI systems, multimedia storytelling, writing, and current focus in Hong Kong.",
+    "About Echo Chen: AI systems, multimedia storytelling, writing, current focus, and contact details in Hong Kong.",
   path: "/about"
 });
 
@@ -45,25 +47,31 @@ export default async function AboutPage() {
   return (
     <main className={styles.author}>
       <header className={styles.authorOpening}>
-        <div className={styles.authorOpeningGrid}>
-          <figure className={styles.portraitFrame} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/home-echo-chen-portrait.webp"
-              alt="Illustrated portrait of Echo Chen wearing black-rimmed glasses"
-              width={451}
-              height={657}
-              decoding="async"
-            />
-            <figcaption>Echo Chen ({siteMeta.ownerNameZh}) · Hong Kong</figcaption>
-          </figure>
+        <div className={styles.authorStudioGrid}>
           <div className={styles.authorOpeningCopy} data-reveal="hero">
-            <p className={styles.kicker}>About · Hong Kong</p>
+            <p className={styles.kicker}>About · Echo Chen ({siteMeta.ownerNameZh}) · Hong Kong</p>
             <h1>Technology, writing, and visual stories.</h1>
+
+          </div>
+          <figure className={styles.studioCollageHero} data-reveal="hero-art" data-hero-motion="about">
+            <MediaView src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg" label="Illustrated studio collage showing engineering, photography, and storytelling">
+              <img
+                src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
+                alt="Illustrated studio collage showing engineering, photography, and storytelling"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
+            <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
+          </figure>
+          <div className={styles.authorOpeningDetails}>
             <p className={styles.deck}>{aboutCopy.summary}</p>
             <div className={styles.quickLinks}>
-              <Link href="/projects#recognition" className={styles.button}>Work &amp; Recognition →</Link>
-              <Link href="/writing" className={styles.button}>Writing archive →</Link>
-              <Link href="/contact" className={styles.button}>Contact →</Link>
+              <a href="#practice" className={styles.button}>Practice ↓</a>
+              <a href="#now" className={styles.button}>Current focus ↓</a>
+              <a href="#recognition" className={styles.button}>Recognition ↓</a>
+              <a href="#contact" className={styles.button}>Contact ↓</a>
             </div>
           </div>
         </div>
@@ -89,20 +97,6 @@ export default async function AboutPage() {
         />
 
         <AboutPractice pillars={pillars} tools={aboutCopy.tools} />
-
-        <section className={styles.collageSection} data-reveal="section" aria-label="Studio collage">
-          <figure className={styles.collagePlate}>
-            <img
-              src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
-              alt="Illustrated profile collage showing coding, photography, and storytelling"
-              width={1672}
-              height={941}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
-          </figure>
-        </section>
 
         <section className={styles.section} id="now" data-reveal="section">
           <div className={styles.sectionHeader}>
@@ -149,33 +143,37 @@ export default async function AboutPage() {
           </Link>
         </section>
 
-        <section className={styles.section} data-reveal="section">
+        <section id="contact" className={styles.section} data-reveal="section">
           <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Author links</h2>
-              <p className={styles.sectionLead}>
-                Find my work and writing elsewhere.
-              </p>
-            </div>
+            <h2 className={styles.sectionTitle}>Get in touch</h2>
+            <p className={styles.sectionLead}>{contactCopy.summary}</p>
           </div>
-          <div className={styles.authorLinks}>
-            <a href={siteMeta.externalLinks.github} className={styles.button}>
-              GitHub
-            </a>
-            <a href={siteMeta.externalLinks.linkedin} className={styles.button}>
-              LinkedIn
-            </a>
-            <a href={siteMeta.externalLinks.youtube} className={styles.button}>
-              YouTube
-            </a>
-            <a href={siteMeta.externalLinks.instagram} className={styles.button}>Instagram</a>
-            <a href={siteMeta.externalLinks.threads} className={styles.button}>Threads</a>
-            <a
-              href={`mailto:${siteMeta.externalLinks.email}`}
-              className={`${styles.button} ${styles.buttonPrimary}`}
-            >
-              Email
-            </a>
+          <div className={styles.contactGrid}>
+            <article className={styles.contactCard}>
+              <h3 className={styles.aboutCardTitle}>Email</h3>
+              <div className={styles.contactActions}>
+                <a href={"mailto:" + siteMeta.externalLinks.email} className={styles.contactEmail}>
+                  {siteMeta.externalLinks.email}
+                </a>
+                <CopyEmailButton email={siteMeta.externalLinks.email} />
+              </div>
+              <div id="elsewhere" className={styles.authorLinks}>
+                <a href={siteMeta.externalLinks.github} className={styles.button}>GitHub</a>
+                <a href={siteMeta.externalLinks.linkedin} className={styles.button}>LinkedIn</a>
+                <a href={siteMeta.externalLinks.youtube} className={styles.button}>YouTube</a>
+                <a href={siteMeta.externalLinks.instagram} className={styles.button}>Instagram</a>
+                <a href={siteMeta.externalLinks.threads} className={styles.button}>Threads</a>
+              </div>
+            </article>
+            <article className={styles.contactCard}>
+              <h3 className={styles.aboutCardTitle}>{contactCopy.wechatTitle}</h3>
+              <p className={styles.aboutLead}>{contactCopy.wechatSummary}</p>
+              <div className={styles.contactQr}>
+                <MediaView src="/wechat_qrcode_echo.jpg" label="WeChat Official Account QR code">
+                  <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
+                </MediaView>
+              </div>
+            </article>
           </div>
         </section>
       </div>

@@ -18,7 +18,7 @@ export default function RootLayout({
       <body>
         <MotionReveal />
         <SiteHeader />
-        {children}
+        <div id="content" tabIndex={-1}>{children}</div>
         <SiteFooter />
         <SpeedInsights />
       </body>

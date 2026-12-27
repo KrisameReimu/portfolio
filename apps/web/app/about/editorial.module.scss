@@ -36,9 +36,61 @@
   );
   margin-inline: auto;
 }
+.authorStudioGrid {
+  width: min(
+    var(--page-max, 1160px),
+    calc(100% - 2 * var(--page-gutter, clamp(18px, 4.5vw, 62px)))
+  );
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "art intro" "art details";
+  column-gap: clamp(1.5rem, 4vw, 3.25rem);
+  row-gap: 0.75rem;
+  align-items: center;
+}
+.studioCollageHero {
+  grid-area: art;
+  margin: 0;
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: 1px solid var(--edition-rule);
+    background: var(--edition-surface);
+  }
+  figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--edition-muted);
+    letter-spacing: 0.03em;
+  }
+}
+.practiceBlock {
+  display: grid;
+  gap: 1rem;
+}
+.practiceStackBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--edition-surface);
+  border: 1px solid var(--edition-rule);
+}
+.practiceStackLabel {
+  font: 600 0.78rem/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--edition-accent);
+}
 .authorOpening {
+  background: var(--bg-soft);
   border-bottom: 1px solid var(--edition-rule);
-  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
 }
 .authorOpeningGrid {
   width: min(
@@ -52,6 +104,8 @@
   align-items: center;
 }
 .authorOpeningCopy {
+  grid-area: intro;
+  align-self: end;
   display: grid;
   gap: 0.75rem;
   h1 {
@@ -309,6 +363,7 @@
 @media (max-width: 760px) {
   .mastheadGrid,
   .authorOpeningGrid,
+  .authorStudioGrid,
   .portraitBand {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -317,5 +372,105 @@
   }
   .portraitFrame {
     max-width: 15rem;
+  }
+}
+
+.practiceChoice {
+  min-height: 44px;
+  text-align: left;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  &[aria-pressed="true"] {
+    color: var(--edition-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+.pillarCard,
+.pillarCardActive {
+  position: relative;
+}
+.practiceChoice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pillarLink {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+.contactGrid {
+  border-top: 1px solid var(--edition-rule);
+  padding-top: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.contactCard {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--edition-rule);
+  background: var(--edition-surface);
+}
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+.contactEmail {
+  font: 600 clamp(1rem, 2.2vw, 1.4rem) / 1.4 var(--edition-serif);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.copyButton {
+  appearance: none;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--edition-rule);
+  background: var(--edition-paper);
+  color: var(--edition-ink);
+  font: 600 0.86rem/1 var(--font-body), sans-serif;
+  cursor: pointer;
+}
+.copyButton:hover {
+  border-color: var(--edition-accent);
+  color: var(--edition-accent);
+}
+.contactQr {
+  width: min(100%, 11rem);
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--edition-rule);
+  }
+}
+@media (max-width: 760px) {
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.authorOpeningDetails {
+  grid-area: details;
+  align-self: start;
+  .deck {
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .authorStudioGrid {
+    grid-template-areas: "intro" "art" "details";
+    row-gap: 1rem;
   }
 }

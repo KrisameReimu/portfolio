@@ -50,26 +50,37 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
       <div className={styles.studioStageInner}>
         <header className={styles.studioStageHeader}>
           <div>
-            <p className={styles.eyebrow}>Studio Index</p>
-            <h2 id="studio-index-title">Explore selected work, essays &amp; media</h2>
+            <p className={styles.eyebrow}>
+              Selected works · {visible.length}{" "}
+              {visible.length === 1 ? "item" : "items"}
+            </p>
+            <h2 id="studio-index-title">Studio index</h2>
           </div>
-          <div className={styles.stageFilters} role="tablist" aria-label="Filter studio index">
+          <div
+            className={styles.stageFilters}
+            role="group"
+            aria-label="Filter studio index"
+          >
             {filters.map(({key, label}) => {
               const isSelected = filter === key;
               return (
                 <button
                   key={key}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={isSelected ? styles.filterPillActive : styles.filterPill}
+                  aria-pressed={isSelected}
+                  className={
+                    isSelected ? styles.filterPillActive : styles.filterPill
+                  }
                   onClick={() => {
                     setFilter(key);
                     const nextList =
                       key === "all"
                         ? items
                         : items.filter(item => item.category === key);
-                    if (nextList[0] && !nextList.some(i => i.id === selectedId)) {
+                    if (
+                      nextList[0] &&
+                      !nextList.some(i => i.id === selectedId)
+                    ) {
                       setSelectedId(nextList[0].id);
                     }
                   }}
@@ -82,49 +93,21 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
         </header>
 
         <div className={styles.studioWorkbench}>
-          <ul className={styles.studioLedger} aria-label="Selectable studio works">
-            {visible.map((item, idx) => {
-              const isSelected = item.id === active.id;
-              return (
-                <li
-                  key={item.id}
-                  className={isSelected ? styles.ledgerRowActive : styles.ledgerRow}
-                  onMouseEnter={() => setSelectedId(item.id)}
-                >
-                  <button
-                    type="button"
-                    className={styles.ledgerTrigger}
-                    aria-pressed={isSelected}
-                    onFocus={() => setSelectedId(item.id)}
-                    onClick={() => setSelectedId(item.id)}
-                  >
-                    <span className={styles.ledgerNum}>
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className={styles.ledgerText}>
-                      <span className={styles.ledgerTitle} lang={item.lang}>
-                        {item.title}
-                      </span>
-                      <span className={styles.ledgerMeta}>
-                        {item.categoryLabel} · {item.meta}
-                      </span>
-                    </span>
-                    <span className={styles.ledgerArrow} aria-hidden="true">
-                      →
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
           <article className={styles.previewStage} aria-live="polite">
-            <div key={active.id} className={styles.previewCard}>
-              <div className={styles.previewMedia}>
+            <div key={active.id} data-switch className={styles.previewCard}>
+              <div
+                className={
+                  active.imageMode === "contain"
+                    ? styles.previewMediaContain
+                    : styles.previewMedia
+                }
+              >
                 {active.image ? (
                   <img
                     src={active.image}
                     alt={active.title}
+                    loading="eager"
+                    decoding="sync"
                     className={
                       active.imageMode === "contain"
                         ? styles.previewContain
@@ -170,6 +153,64 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
               </div>
             </div>
           </article>
+
+          <ul
+            className={styles.studioLedger}
+            aria-label="Selectable studio works"
+          >
+            {visible.map((item, idx) => {
+              const isSelected = item.id === active.id;
+              return (
+                <li
+                  key={item.id}
+                  className={
+                    isSelected ? styles.ledgerRowActive : styles.ledgerRow
+                  }
+                  onMouseEnter={() => setSelectedId(item.id)}
+                >
+                  <button
+                    type="button"
+                    className={styles.ledgerTrigger}
+                    aria-pressed={isSelected}
+                    onFocus={() => setSelectedId(item.id)}
+                    onClick={() => setSelectedId(item.id)}
+                  >
+                    <span className={styles.ledgerNum}>
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.ledgerText}>
+                      <span className={styles.ledgerTitle} lang={item.lang}>
+                        {item.title}
+                      </span>
+                      <span className={styles.ledgerMeta}>
+                        {item.categoryLabel} · {item.meta}
+                      </span>
+                    </span>
+                    <span className={styles.ledgerArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                  {item.external ? (
+                    <a
+                      className={styles.ledgerDirect}
+                      href={item.href}
+                      aria-label={item.cta + ": " + item.title}
+                    >
+                      Open ↗
+                    </a>
+                  ) : (
+                    <Link
+                      className={styles.ledgerDirect}
+                      href={item.href}
+                      aria-label={item.cta + ": " + item.title}
+                    >
+                      Open →
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

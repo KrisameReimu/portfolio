@@ -7,8 +7,7 @@ const internalLinks = [
   {href: "/writing", label: "Writing"},
   {href: "/multimedia", label: "Multimedia"},
   {href: "/projects", label: "Work"},
-  {href: "/about", label: "About"},
-  {href: "/contact", label: "Contact"}
+  {href: "/about", label: "About"}
 ] as const;
 
 export default function SiteFooter() {

@@ -8,9 +8,9 @@ The canonical app is now `apps/web`, a static-first Next.js site. The old CRA su
 
 ## Connected media-production repository
 
-The existing **[AI-Multimedia](https://github.com/KrisameReimu/AI-Multimedia)** repository (private) owns editorial production, media editing, and the Google Drive → Make → WeChat-draft workflow. **This portfolio repository is the public publishing and multimedia display layer**, not the Google Docs authoring Master. Google Drive's Echo Writing Archive is the sole editable source of literary originals; website Markdown/JSON is a **reviewed, public build snapshot**. Do not automatically synchronize private Drive content or push unreviewed drafts to Vercel.
+The existing **[Echo AI Workbench](https://github.com/KrisameReimu/Echo-AI-Workbench)** repository (private) owns editorial production, media editing, and the Google Drive → Make → WeChat-draft workflow. **This portfolio repository is the public publishing and multimedia display layer**, not the Google Docs authoring Master. Google Drive's Echo Writing Archive is the sole editable source of literary originals; website Markdown/JSON is a **reviewed, public build snapshot**. Do not automatically synchronize private Drive content or push unreviewed drafts to Vercel.
 
-See [Writing publishing contract](docs/product/WRITING_CONTENT_WORKFLOW.md) and the companion [cross-repository plan](https://github.com/KrisameReimu/AI-Multimedia/blob/main/docs/portfolio-integration-plan.md). The plan is proposed; a fully automated Drive→portfolio handoff does **not yet** exist.
+See [Writing publishing contract](docs/product/WRITING_CONTENT_WORKFLOW.md) and the companion [cross-repository plan](https://github.com/KrisameReimu/Echo-AI-Workbench/blob/main/docs/portfolio-integration-plan.md). The plan is proposed; a fully automated Drive→portfolio handoff does **not yet** exist.
 
 ## Start Here
 
@@ -63,7 +63,7 @@ apps/web/out
 
 ### Content
 
-- **Reviewed article release handoff:** [Guide](docs/product/WRITING_RELEASE_HANDOFF.md) — `node scripts/import-writing-handoff.js --input /private/portfolio-handoff.json` previews an author-approved AI-Multimedia release; append `--apply` only for explicit local changes followed by a reviewed content PR. No automatic publishing or Drive runtime integration.
+- **Reviewed article release handoff:** [Guide](docs/product/WRITING_RELEASE_HANDOFF.md) — `node scripts/import-writing-handoff.js --input /private/portfolio-handoff.json` previews an author-approved Workbench release; append `--apply` only for explicit local changes followed by a reviewed content PR. No automatic publishing or Drive runtime integration.
 
 - Article index: `apps/web/public/content/index.json`
 - Article body: `apps/web/public/content/articles/<id>.zh.md`

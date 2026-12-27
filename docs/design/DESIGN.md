@@ -35,21 +35,13 @@ The site should not feel like:
 
 ## Current Visual Baseline
 
-The current site already uses a warm illustrated scrapbook identity with wide page hero artwork, paper-like backgrounds, serif-led headings, and small technical metadata.
+The warm illustrated editorial identity remains, but the next design direction is a contemporary authored studio, not a repeated scrapbook or generic résumé. The Dec 27 review of the local C2.6 candidate (`a2158a7`, not the production release) found visually disconnected sections despite passing mechanical viewport checks. [Issue #12](https://github.com/KrisameReimu/portfolio/issues/12) tracks the proposed C2.7 visual iteration and acceptance; generated UI boards are concept references, not implemented output or factual content.
 
-Future changes should refine and mature this identity rather than replace it.
-
-The main implementation goal is not to redesign the whole site, but to:
-
-- clarify information architecture
-- reduce visual noise below hero sections
-- make gallery pages quieter
-- make Projects more case-study oriented
-- make Writing more publication-like
+Use one responsive layout rhythm (header, hero copy, studio index, section entrances and footer share intentional gutters/alignment), a [shared semantic palette](TOKENS.md), consistent type hierarchy and readable image crops. Full-bleed art may break the grid deliberately; the content must reconnect to it. Maintain a page-specific composition rather than imposing identical mastheads, cards, images or animations.
 
 ## Hero and Body Balance
 
-Illustrated page heroes are the primary expressive layer.
+Hero art, authored motion and interactive works are expressive layers. Preserve important subjects and text in responsive crops; the user should see meaningful content promptly, not only a large decorative cover.
 
 Below the hero:
 
@@ -65,7 +57,7 @@ Hero sections may be visually rich. Body sections should be calmer.
 
 Primary visual direction:
 
-- warm editorial scrapbook
+- modern editorial studio with a warm paper-like identity
 - paper-like background
 - illustrated personal identity
 - serif-led headings
@@ -112,7 +104,7 @@ Use warm ivory / paper-white backgrounds for the main editorial site.
 
 Use stricter white or near-white canvases for gallery pages where images should dominate.
 
-Use dark console aesthetics only for isolated Lab or experimental tool pages.
+Use charcoal/slate for deliberate cinematic openings or isolated interactive works; transition coherently to paper. Avoid making the whole reading and browsing experience a dark console.
 
 ### Typography
 
@@ -145,21 +137,19 @@ Cards should feel like paper objects or clean software panels:
 
 ### Motion
 
-Use subtle motion only:
+Use purposeful motion, not a collection of generic fade-in effects. Give Home a distinctive staged entrance (the local opposing-panel reveal is a useful starting point), allow subtle pausable ambient movement or user-controlled pointer previews where they improve discovery. Page identity may differ: film, photo, work and reading should not all animate identically. Keep ordinary UI feedback brief and accessible; never force visitors to play, scroll-hijack, wait for a spectacle or depend on hover alone. Preserve keyboard/touch navigation, reduced-motion alternatives and direct reading. Avoid unbounded animation and excessive gradients.
 
-- hover lift
-- opacity transition
-- slight image zoom
-- no heavy parallax
-- no excessive animated gradients
+### Interactive storytelling and 3D
+
+Treat original 3D objects, interactive illustrations, creative code and short films as authored works, not uniform site chrome. [Bruno Simon](https://bruno-simon.com/) inspires playful exploration and a strong sense of place; borrow that principle, not his driving-world navigation or assets. [Bartosz Ciechanowski](https://ciechanow.ski/mechanical-watch/) demonstrates interaction that explains; [Nicky Case](https://ncase.me/) keeps play/read/watch distinct; [Stripe Press](https://stripe.press/) links formats through editorial identity. An appropriate pilot is a window/inside–outside perspective inspired by *Flowers Beyond the Glass* (concept, not published interactive work), with a direct article link and accessible static interpretation. Later works may have their own mechanics and original models. Do not make every essay a 3D card.
+
+Use the smallest implementation appropriate to each story. Ordinary pages stay fast and semantic; optional 3D loads in its own component when requested, with a poster/accessible equivalent and reduced motion when appropriate. Workbench owns experiments and source asset production; Portfolio owns the responsive presentation and reviewed public snapshot. Tools and upstream selection live in Workbench; do not duplicate a tool catalog here.
 
 ## Page Direction
 
 ### Home
 
-Keep the illustrated hero as the main brand anchor.
-
-Lower sections should become quieter and more structured.
+Keep a memorable illustrated or authored hero as the brand anchor. Retain the compelling split opening as a design candidate; align the copy with the navigation and lower studio index instead of switching abruptly to a narrow centered page. Lower sections may use an editorial transition, previews and real works, with a coherent scale and clear next action.
 
 Home should communicate:
 
@@ -178,7 +168,7 @@ Prioritize:
 
 - readability
 - chronology
-- category / mood
+- year-only archive organization; no speculative collection taxonomy
 - clean article metadata
 - strong Chinese long-form reading experience
 
@@ -192,10 +182,10 @@ It should connect:
 
 - Photos
 - Videos
-- AI Visuals
+- AI Visuals and original interactive/3D works
 - Process / behind-the-scenes
 
-Use a quieter gallery-first structure.
+Use a gallery or exhibition-led structure with real work and meaningful optional interaction, not decorative generated substitutes for missing photographs or videos.
 
 The page should explain the archive logic first, then route users into each medium.
 
@@ -243,9 +233,9 @@ Each project should show:
 
 Projects should prove technical credibility, not just look decorative.
 
-### Awards
+### Awards / Recognition
 
-Use credential archive style.
+Present recognition within Work, with factual individual/team attribution. Use a concise credential archive style.
 
 Show:
 
@@ -259,7 +249,7 @@ Show:
 
 Connect the human identity and technical identity.
 
-Keep it concise, specific, and authored.
+Keep it concise, specific, and authored; integrate the contact section and preserve the legacy URL.
 
 ### Lab
 

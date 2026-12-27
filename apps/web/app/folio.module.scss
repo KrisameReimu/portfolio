@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(
       240px,
-      var(--section-header-art-width, 360px)
+      max(360px, var(--section-header-art-width))
     );
   gap: var(--section-header-gap, clamp(16px, 4vw, 36px));
   align-items: center;

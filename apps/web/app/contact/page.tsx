@@ -1,69 +1,23 @@
-import CopyEmailButton from "./CopyEmailButton";
-import styles from "./editorial.module.scss";
-import {createMetadata} from "../../lib/metadata";
-import {contactCopy, siteMeta} from "../../lib/site";
+import type {Metadata} from "next";
+import Link from "next/link";
+import styles from "../folio.module.scss";
+import {routeCompatibility, siteMeta} from "../../lib/site";
 
-export const metadata = createMetadata({
-  title: "Contact",
-  description:
-    "Contact Echo Chen for project collaboration, research support, and media work.",
-  path: "/contact"
-});
+const destination = routeCompatibility.contact;
 
-export default function ContactPage() {
+export const metadata: Metadata = {
+  title: "Contact - About Echo Chen",
+  alternates: {canonical: new URL("/about", siteMeta.siteUrl)},
+  robots: {index: false, follow: true}
+};
+
+// Retain the former public URL for bookmarks and external links.
+export default function ContactPermalink() {
   return (
-    <main className={styles.letter}>
-      <header className={styles.letterMast} data-reveal="hero">
-        <p className={styles.kicker}>Correspondence</p>
-        <h1>{contactCopy.title}</h1>
-        <p className={styles.deck}>{contactCopy.summary}</p>
-      </header>
-      <div className={styles.paper}>
-        <section className={styles.contactGrid} data-reveal="section">
-          <article className={styles.contactCard}>
-            <h2 className={styles.contactCardTitle}>Primary contact</h2>
-            <p className={styles.contactLead}>
-              Email is the best path for clear, durable communication.
-            </p>
-            <div className={styles.contactActions}>
-              <a
-                href={`mailto:${siteMeta.externalLinks.email}`}
-                className={styles.email}
-              >
-                {siteMeta.externalLinks.email}
-              </a>
-              <CopyEmailButton email={siteMeta.externalLinks.email} />
-              <a href={siteMeta.externalLinks.linkedin} className={styles.button}>
-                LinkedIn
-              </a>
-              <a href={siteMeta.externalLinks.github} className={styles.button}>
-                GitHub
-              </a>
-            </div>
-          </article>
-
-          <article className={styles.contactCard}>
-            <h2 className={styles.contactCardTitle}>{contactCopy.wechatTitle}</h2>
-            <p className={styles.contactLead}>{contactCopy.wechatSummary}</p>
-            <div className={styles.recognitionThumb}>
-              <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
-            </div>
-            <p className={styles.contactLead}>{contactCopy.note}</p>
-          </article>
-        </section>
-
-        <figure className={styles.postcard} data-reveal="section">
-          <img
-            src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
-            alt="Illustrated greeting artwork for the Contact page"
-            width={1672}
-            height={941}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Illustrated greeting postcard</figcaption>
-        </figure>
-      </div>
+    <main className={styles.folio}>
+      <meta httpEquiv="refresh" content={"0;url=" + destination} />
+      <h1>Contact</h1>
+      <Link href={destination}>Find contact details on About</Link>
     </main>
   );
 }

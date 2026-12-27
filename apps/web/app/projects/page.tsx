@@ -1,3 +1,4 @@
+import MediaView from "../../components/MediaView";
 import JsonLd from "../../components/JsonLd";
 import styles from "./editorial.module.scss";
 import WorkDossier, {type WorkDossierItem} from "./WorkDossier";
@@ -42,17 +43,23 @@ export default async function ProjectsIndexPage() {
             </p>
             <h1>Selected work</h1>
             <p className={styles.deck}>
-              Projects in educational technology and multimedia — inspect each dossier in place or open the full case study.
+              Learning systems and multimedia projects, from the initial problem to the work I contributed.
             </p>
+            <nav aria-label="Work sections" className={styles.sectionLinks}>
+              <a href="#cases">Case studies ↓</a>
+              <a href="#recognition">Recognition &amp; awards ↓</a>
+            </nav>
           </div>
-          <figure className={styles.blueprintPlate} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg"
-              alt="Illustrated systems overview for the Work section"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+          <figure className={styles.blueprintPlate} data-reveal="hero-art" data-hero-motion="work">
+            <MediaView src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg" label="Illustrated systems overview for the Work section">
+              <img
+                src="/content/visuals/assets/page-heroes/projects-system-overview-dossier.jpg"
+                alt="Illustrated systems overview for the Work section"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Systems overview · Illustrated plate</figcaption>
           </figure>
         </div>
@@ -80,7 +87,7 @@ export default async function ProjectsIndexPage() {
           }}
         />
 
-        <section className={styles.section} data-reveal="section" aria-label="Selected projects">
+        <section id="cases" className={styles.section} data-reveal="section" aria-label="Selected projects">
           <WorkDossier projects={dossierItems} />
         </section>
 
@@ -104,7 +111,7 @@ export default async function ProjectsIndexPage() {
 
           <ul className={styles.recognitionList}>
             {recognitionMilestones.map(item => (
-              <li key={`${item.year}-${item.title}`} className={styles.recognitionRow}>
+              <li id={item.id} key={`${item.year}-${item.title}`} className={styles.recognitionRow}>
                 <time className={styles.recognitionYear}>{item.year}</time>
                 <div className={styles.recognitionMain}>
                   <div className={styles.recognitionTitleRow}>

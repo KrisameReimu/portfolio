@@ -8,32 +8,32 @@
   --font-mono: "IBM Plex Mono", "SFMono-Regular", "SF Mono", Menlo, Monaco,
     Consolas, monospace;
 
-  /* C2.4 / C2.5 shared sitewide palette */
-  --bg: #faf9f6;
-  --bg-soft: #faf9f6;
+  /* C2.7 shared editorial palette */
+  --bg: #f7f6f1;
+  --bg-soft: #efece4;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-work: #f0f2f4;
-  --surface-film: #20242a;
-  --text: #20252c;
-  --text-muted: #4b5259;
-  --text-faint: #5f666e;
-  --text-on-dark: #faf9f6;
-  --text-muted-on-dark: #cbd0d3;
-  --border: #cbd0d3;
-  --border-strong: #b4bec6;
-  --accent: #395f7c;
-  --accent-soft: #e2e8ec;
-  --accent-ink: #395f7c;
-  --accent-on-dark: #9ac7e8;
+  --surface-work: #e9eceb;
+  --surface-film: #202832;
+  --text: #202832;
+  --text-muted: #505653;
+  --text-faint: #636761;
+  --text-on-dark: #f7f6f1;
+  --text-muted-on-dark: #d1d7d7;
+  --border: #d4cec4;
+  --border-strong: #bcb7ae;
+  --accent: #365269;
+  --accent-soft: #e2e9eb;
+  --accent-ink: #365269;
+  --accent-on-dark: #c5dce6;
 
   /* Shared layout rhythm */
-  --page-max: 1160px;
-  --page-gutter: clamp(18px, 4.5vw, 62px);
+  --page-max: 1280px;
+  --page-gutter: clamp(18px, 4.4vw, 64px);
   --section-header-pad-block: clamp(2rem, 4.5vw, 3.25rem);
   --section-header-gap: clamp(1.25rem, 3.5vw, 3rem);
-  --section-header-art-width: 360px;
-  --section-header-art-mobile-max: 22rem;
+  --section-header-art-width: min(46%, 540px);
+  --section-header-art-mobile-max: 100%;
 
   /* Purposeful editorial motion tokens */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -51,6 +51,10 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body), sans-serif;
@@ -77,6 +81,17 @@ textarea {
   outline-offset: 4px;
 }
 
+@keyframes openPlate {
+  from {
+    clip-path: inset(0 10% 0 0);
+    transform: translateX(8px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
 @keyframes editorialEnter {
   from {
     opacity: 0;
@@ -93,20 +108,17 @@ textarea {
     animation: editorialEnter 320ms var(--ease-editorial) both;
   }
 
-  [data-reveal="hero-art"] {
-    animation: editorialEnter 380ms var(--ease-editorial) 70ms both;
+  [data-reveal="section"][data-reveal-state="visible"] > :first-child {
+    animation: settleSection 360ms var(--ease-editorial);
   }
+}
 
-  [data-reveal-state="pending"] {
-    opacity: 0.01;
-    transform: translateY(12px);
+@keyframes settleSection {
+  from {
+    translate: 0 7px;
   }
-
-  [data-reveal-state="visible"] {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity var(--dur-reveal) var(--ease-editorial),
-      transform var(--dur-reveal) var(--ease-editorial);
+  to {
+    translate: 0 0;
   }
 }
 
@@ -122,4 +134,128 @@ textarea {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#content {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+#content:focus {
+  outline: none;
+}
+#content,
+main :where(section, article, h2)[id] {
+  scroll-margin-top: 5rem;
+}
+main header h1 {
+  text-wrap: balance;
+}
+main header figcaption {
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-switch] {
+    animation: switchContent 250ms var(--ease-editorial);
+  }
+}
+@keyframes switchContent {
+  from {
+    translate: 7px 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Full-bleed artwork within its own plate; no cropped labels or moving copy. */
+figure[data-hero-motion] {
+  --hero-cycle: 9s;
+  --hero-lift: -5px;
+  --hero-light-rgb: 255, 244, 222;
+  --hero-sweep: 115deg;
+  min-width: 0;
+}
+figure[data-hero-motion="writing"] {
+  --hero-cycle: 10s;
+  --hero-light-rgb: 255, 240, 204;
+  --hero-sweep: 105deg;
+}
+figure[data-hero-motion="media"] {
+  --hero-cycle: 7s;
+  --hero-lift: -6px;
+  --hero-light-rgb: 161, 204, 255;
+  --hero-sweep: 128deg;
+}
+figure[data-hero-motion="work"] {
+  --hero-cycle: 8s;
+  --hero-light-rgb: 184, 221, 255;
+  --hero-sweep: 90deg;
+}
+figure[data-hero-motion="about"] {
+  --hero-cycle: 11s;
+  --hero-light-rgb: 255, 219, 164;
+  --hero-sweep: 120deg;
+}
+figure[data-hero-motion="photos"] {
+  --hero-cycle: 12s;
+  --hero-light-rgb: 255, 246, 223;
+  --hero-sweep: 135deg;
+}
+figure[data-hero-motion] > :is(a, div):first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+figure[data-hero-motion] > :is(a, div):first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--hero-sweep),
+    transparent 23%,
+    rgba(var(--hero-light-rgb), 0.26) 49%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+}
+figure[data-hero-motion] > a:first-child::after {
+  z-index: 2;
+}
+@keyframes heroPlateDrift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 var(--hero-lift);
+  }
+}
+@keyframes heroLightSweep {
+  0% {
+    transform: translateX(-125%);
+  }
+  100% {
+    transform: translateX(125%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  figure[data-hero-motion] > :is(a, div):first-child {
+    animation: heroPlateDrift var(--hero-cycle) ease-in-out infinite;
+  }
+  figure[data-hero-motion] > :is(a, div):first-child::before {
+    animation: heroLightSweep var(--hero-cycle) ease-in-out infinite alternate;
+  }
+}
+html[data-hero-paused="true"]
+  figure[data-hero-motion]
+  > :is(a, div):first-child,
+html[data-hero-paused="true"]
+  figure[data-hero-motion]
+  > :is(a, div):first-child::before {
+  animation: none;
 }

@@ -23,41 +23,46 @@ export default function AboutPractice({
   const active = pillars[activeIdx] ?? pillars[0];
 
   return (
-    <>
-      <section className={styles.section} data-reveal="section" aria-label="Three core areas">
-        <div className={styles.pillarGrid}>
-          {pillars.map((signal, index) => {
-            const isSelected = index === activeIdx;
-            return (
-              <article
-                key={signal.title}
-                className={isSelected ? styles.pillarCardActive : styles.pillarCard}
-                onMouseEnter={() => setActiveIdx(index)}
-                onClick={() => setActiveIdx(index)}
-              >
-                <p className={styles.pillarIndex}>0{index + 1}</p>
-                <h2 className={styles.aboutCardTitle}>{signal.title}</h2>
-                <p className={styles.aboutLead}>{signal.body}</p>
-                <Link
-                  href={signal.href}
-                  className={styles.pillarLink}
+    <section id="practice" className={styles.practiceBlock} data-reveal="section" aria-label="Core creative practice">
+      <div className={styles.pillarGrid}>
+        {pillars.map((signal, index) => {
+          const isSelected = index === activeIdx;
+          return (
+            <article
+              key={signal.title}
+              className={isSelected ? styles.pillarCardActive : styles.pillarCard}
+              onMouseEnter={() => setActiveIdx(index)}
+            >
+              <p className={styles.pillarIndex}>0{index + 1}</p>
+              <h2 className={styles.aboutCardTitle}>
+                <button
+                  className={styles.practiceChoice}
+                  aria-pressed={isSelected}
+                  aria-controls="practice-tools"
+                  type="button"
                   onFocus={() => setActiveIdx(index)}
+                  onClick={() => setActiveIdx(index)}
                 >
-                  {signal.cta}
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+                  {signal.title}
+                </button>
+              </h2>
+              <p className={styles.aboutLead}>{signal.body}</p>
+              <Link
+                href={signal.href}
+                className={styles.pillarLink}
+                onFocus={() => setActiveIdx(index)}
+              >
+                {signal.cta}
+              </Link>
+            </article>
+          );
+        })}
+      </div>
 
-      <section className={styles.section} data-reveal="section" aria-label="Tools and setup">
-        <div className={styles.sectionHeader}>
-          <div>
-            <p className={styles.kicker}>Tools · {active?.title}</p>
-            <h2 className={styles.sectionTitle}>Tools &amp; setup</h2>
-          </div>
-        </div>
+      <div id="practice-tools" className={styles.practiceStackBar} aria-live="polite">
+        <span key={activeIdx} data-switch className={styles.practiceStackLabel}>
+          Stack used in {active?.title}
+        </span>
         <div className={styles.archiveGrid}>
           {tools.map(tool => {
             const highlighted = active?.matchedTools.includes(tool);
@@ -73,7 +78,7 @@ export default function AboutPractice({
             );
           })}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

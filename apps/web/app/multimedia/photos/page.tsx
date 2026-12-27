@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MediaView from "../../../components/MediaView";
 import {getAllPhotos} from "../../../lib/content/media";
 import {createMetadata} from "../../../lib/metadata";
 import {formatDate} from "../../../lib/utils";
@@ -17,7 +18,9 @@ export default async function MultimediaPhotosPage() {
 
   return (
     <main className={styles.gallery} id="photo-archive">
-      <header className={styles.heading} data-reveal="hero">
+      <header className={styles.heading}>
+        <div className={styles.headingGrid}>
+          <div data-reveal="hero">
         <Link className={styles.quietLink} href="/multimedia">
           ← Multimedia
         </Link>
@@ -30,6 +33,15 @@ export default async function MultimediaPhotosPage() {
         ) : (
           <p>No photo collection has been published here yet.</p>
         )}
+          </div>
+          <figure className={styles.heroArt} data-reveal="hero-art" data-hero-motion="photos">
+            <MediaView src="/content/visuals/assets/page-heroes/photos-moments-places-stories-archive.jpg" label="Illustrated photography archive cover">
+              <img src="/content/visuals/assets/page-heroes/photos-moments-places-stories-archive.jpg"
+                alt="Illustrated photography archive cover" width={1672} height={941} decoding="async" />
+            </MediaView>
+            <figcaption>Illustrated archive cover</figcaption>
+          </figure>
+        </div>
       </header>
 
       {photos.length ? (
