@@ -90,7 +90,7 @@ export default function HomeHeroInteractive({
   return (
     <section className={styles.masthead} aria-labelledby="home-title">
       <div className={styles.hero}>
-        <div className={styles.identity} data-reveal="hero">
+        <div className={styles.identity}>
           <p className={styles.studioTag}>Writer &amp; Creative Technologist · Hong Kong</p>
           <h1 id="home-title">Echo Chen</h1>
           <p className={styles.intro}>{intro}</p>
@@ -124,7 +124,10 @@ export default function HomeHeroInteractive({
             <span className={styles.portraitSheen} aria-hidden="true" />
           </div>
 
-          <figcaption className={styles.disciplineRail}>
+          <figcaption className={styles.portraitCredit}>Illustrated portrait</figcaption>
+        </figure>
+      </div>
+      <div className={styles.disciplineRail}>
             <div className={styles.disciplineList} role="group" aria-label="Areas of practice">
               {disciplines.map(item => {
                 const isActive = item.id === active.id;
@@ -147,8 +150,6 @@ export default function HomeHeroInteractive({
               <p>{active.note}</p>
               <Link href={active.href}>{active.cta}</Link>
             </div>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

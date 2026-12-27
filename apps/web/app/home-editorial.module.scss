@@ -35,20 +35,53 @@
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.hero,
 .band {
   width: min(1160px, calc(100% - 2 * clamp(18px, 4.5vw, 62px)));
   margin-inline: auto;
 }
+/* An authored opening spread: the type panel and the portrait meet at one seam. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(14px, 4vw, 54px);
-  min-height: 440px;
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  align-items: stretch;
+  min-height: clamp(520px, calc(100svh - 65px), 1000px);
+  overflow: hidden;
+  background: var(--cinema);
 }
 .identity {
-  padding: clamp(20px, 3.5vw, 44px) 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 7rem) clamp(1.5rem, 5vw, 6rem);
+  color: var(--paper);
+  background: radial-gradient(ellipse at 100% 8%, #395f7c55, transparent 56%),
+    var(--cinema);
+}
+.identity::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: #b8d2e6;
+  margin-bottom: clamp(1.25rem, 4vw, 3.1rem);
+}
+.home .identity .studioTag {
+  color: #cbdce9;
+  margin-bottom: 0.75rem;
+}
+.home .identity .location,
+.home .identity .location a,
+.home .identity .actionSecondary {
+  color: #dbe9f3;
+}
+.home .identity .actionPrimary {
+  color: var(--cinema);
+  background: var(--paper);
+}
+.home .identity .actionPrimary:hover {
+  color: var(--cinema);
+  background: #cbdce9;
 }
 .studioTag {
   font: 600 0.76rem/1.4 var(--font-mono), monospace;
@@ -58,7 +91,7 @@
   margin-bottom: 12px;
 }
 .identity h1 {
-  font: 600 clamp(3.1rem, 7vw, 6rem) / 1.02 var(--font-display);
+  font: 600 clamp(3.5rem, 7.5vw, 7.6rem) / 0.98 var(--font-display);
   letter-spacing: -0.055em;
 }
 .home .intro {
@@ -120,30 +153,38 @@
   background: currentColor;
 }
 .home .portrait {
-  align-self: end;
-  display: grid;
-  grid-template-columns: minmax(0, 1.72fr) minmax(140px, 0.72fr);
-  align-items: start;
-  gap: clamp(10px, 1.8vw, 22px);
-  margin-top: 18px;
-  perspective: 900px;
-}
-.portraitTilt {
   position: relative;
+  align-self: stretch;
+  min-width: 0;
+  margin: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--white);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  will-change: transform;
+  background: #d3bea0;
+  --hero-lift: 0px;
+}
+.home .portrait .portraitTilt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1100px;
 }
 .portraitTilt img {
   width: 100%;
-  height: auto;
-  max-height: 520px;
-  object-fit: contain;
-  object-position: bottom center;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
   display: block;
+  transform: scale(1.025) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.portraitCredit {
+  position: absolute;
+  z-index: 2;
+  bottom: 1rem;
+  right: 1rem;
+  color: var(--paper);
+  background: #20242ae8;
+  padding: 0.45rem 0.7rem;
+  font: 500 0.75rem/1.25 var(--font-body);
+  letter-spacing: 0.03em;
 }
 .portraitSheen {
   position: absolute;
@@ -160,15 +201,19 @@
   opacity: 1;
 }
 .disciplineRail {
+  width: min(1160px, calc(100% - 2 * clamp(18px, 4.5vw, 62px)));
+  margin-inline: auto;
   display: grid;
-  gap: 14px;
-  padding-top: 0.4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.72fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: clamp(16px, 3vw, 28px);
 }
 .disciplineList {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
 }
 .disciplineBtn,
 .disciplineBtnActive {
@@ -630,12 +675,18 @@
       opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
       transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .portraitTilt {
+  .portraitTilt img {
     transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .identity {
+    animation: openingFromLeft 740ms var(--ease-editorial) both;
+  }
+  .home .portrait {
+    animation: openingFromRight 740ms var(--ease-editorial) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portraitTilt {
+  .portraitTilt img {
     transform: none !important;
   }
   .previewCard {
@@ -653,23 +704,28 @@
 }
 @media (max-width: 760px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
   .identity {
-    padding: 24px 0 4px;
+    padding: 1.6rem var(--page-gutter) 2rem;
+  }
+  .identity::before {
+    margin-bottom: 1rem;
   }
   .home .intro {
     max-width: 28ch;
   }
   .home .portrait {
-    grid-template-columns: minmax(0, 1fr);
-    width: min(420px, 100%);
-    margin: 8px auto 0;
+    width: 100%;
+    min-height: clamp(300px, 105vw, 510px);
   }
   .portraitTilt img {
-    max-height: 380px;
+    object-position: 50% 23%;
+  }
+  .disciplineRail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
   }
   .band,
   .writing .band,
@@ -710,7 +766,31 @@
   }
 }
 
-html[data-hero-paused="true"] .portraitTilt {
+@keyframes openingFromLeft {
+  from {
+    transform: translateX(-18%);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes openingFromRight {
+  from {
+    transform: translateX(18%);
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+}
+html[data-hero-paused="true"] .portraitTilt img {
   transform: none;
   transition: none;
+}
+html[data-hero-paused="true"] .identity,
+html[data-hero-paused="true"] .home .portrait {
+  animation: none;
 }
