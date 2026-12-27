@@ -13,8 +13,6 @@ export type WritingListItem = {
   summary: string;
   language: string;
   readingTime?: number;
-  tags: string[];
-  featured?: boolean;
   cover?: string;
 };
 
@@ -25,52 +23,36 @@ export default function WritingExplorer({
   posts: WritingListItem[];
   years: string[];
 }) {
-  const [filter, setFilter] = useState("all");
-  const [activeSlug, setActiveSlug] = useState(posts[0]?.slug);
-  const collections = [
-    {id: "all", label: "All essays", items: posts},
-    {id: "featured", label: "Selected", items: posts.filter(post => post.featured)},
-    ...["记忆", "媒体", "AI", "信仰"].map(tag => ({
-      id: tag, label: tag, items: posts.filter(post => post.tags.includes(tag))
-    }))
-  ].filter(group => group.items.length);
-  const byYear = years.map(year => ({
-    id: year, label: year, items: posts.filter(post => post.year === year)
-  }));
-  const current = [...collections, ...byYear].find(group => group.id === filter);
-  const filtered = current?.items ?? posts;
+  const [yearFilter, setYearFilter] = useState<string | null>(null);
+  const [activeSlug, setActiveSlug] = useState<string | undefined>(posts[0]?.slug);
+  const filtered = yearFilter ? posts.filter(post => post.year === yearFilter) : posts;
   const activePost = filtered.find(post => post.slug === activeSlug) ?? filtered[0];
-  const groupedYears = years.filter(year => filtered.some(post => post.year === year));
+  const groupedYears = yearFilter ? [yearFilter] : years;
 
   return (
     <section id="archive" className={styles.archiveSection} aria-labelledby="archive-heading">
       <div className={styles.archiveTopBar}>
-        <h2 id="archive-heading">Collected essays</h2>
+        <h2 id="archive-heading">By year</h2>
         <p className={styles.kicker} role="status">
-          {filtered.length} of {posts.length} essays
+          {yearFilter ? `${filtered.length} of ${posts.length} essays` : `${posts.length} essays`}
         </p>
       </div>
-      {[collections, byYear].map((groups, index) => {
-        const label = index === 0 ? "Collection" : "Year";
-        return (
-          <div className={styles.yearFilters} role="group" aria-label={label} key={label}>
-            <span>{label}</span>
-            {groups.map(group => (
-              <button
-                key={group.id}
-                type="button"
-                aria-pressed={filter === group.id}
-                onClick={() => {
-                  setFilter(group.id);
-                  setActiveSlug(group.items[0]?.slug);
-                }}
-              >
-                {group.label}
-              </button>
-            ))}
-          </div>
-        );
-      })}
+      <div className={styles.yearFilters} role="group" aria-labelledby="archive-heading">
+        {years.map(year => (
+          <button
+            key={year}
+            type="button"
+            aria-pressed={yearFilter === year}
+            onClick={() => {
+              const next = yearFilter === year ? null : year;
+              setYearFilter(next);
+              setActiveSlug(posts.find(post => !next || post.year === next)?.slug);
+            }}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
 
       <div className={styles.archiveSplit}>
         <div className={styles.archiveColumn}>
@@ -135,11 +117,6 @@ export default function WritingExplorer({
                 {activePost.readingTime ? (
                   <span>{activePost.readingTime} min read</span>
                 ) : null}
-                {activePost.tags.slice(0, 2).map(tag => (
-                  <span key={tag} lang={activePost.language}>
-                    {tag}
-                  </span>
-                ))}
               </div>
               <Link className={styles.read} href={`/writing/${activePost.slug}`}>
                 Read essay →

@@ -31,7 +31,7 @@ const disciplines: readonly Discipline[] = [
   {
     id: "literature",
     label: "Literature",
-    note: "16 long-form essays on books, memory, and everyday life.",
+    note: "Long-form essays on books, memory, and everyday life.",
     href: "/writing",
     cta: "Browse Writing →"
   },

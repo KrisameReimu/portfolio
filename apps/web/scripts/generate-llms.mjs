@@ -16,7 +16,7 @@ const buildWritingLines = async () => {
   const entries = await readJson(path.join(contentRoot, "index.json"));
 
   return entries
-    .slice()
+    .filter(entry => entry.category !== "achievement")
     .sort(
       (left, right) =>
         new Date(right.publishedDate).getTime() -
@@ -85,7 +85,7 @@ const buildLlmsFullTxt = async () => {
   const projectIndex = await readJson(path.join(contentRoot, "projects", "index.json"));
 
   const writingEntries = writingIndex
-    .slice()
+    .filter(entry => entry.category !== "achievement")
     .sort(
       (left, right) =>
         new Date(right.publishedDate).getTime() -

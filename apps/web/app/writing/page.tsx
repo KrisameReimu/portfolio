@@ -32,8 +32,6 @@ export default async function WritingIndexPage() {
     summary: post.summary,
     language: post.language,
     readingTime: post.readingTime,
-    tags: post.tags,
-    featured: post.featured,
     cover: post.cover
   }));
 

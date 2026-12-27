@@ -26,6 +26,7 @@ export type WritingPost = {
 };
 
 type WritingIndexItem = {
+  category?: string;
   id: string;
   slug?: string;
   publishedDate: string;
@@ -60,8 +61,7 @@ const toPost = (item: WritingIndexItem): WritingPost => {
     id: item.id,
     slug,
     title: pickText(item.title),
-    // The published Markdown snapshots of these two essays use traditional characters.
-    language: ["buddha", "sasagawa-cup-writing-contest-award"].includes(item.id)
+    language: item.id === "buddha"
       ? "zh-Hant"
       : "zh-Hans",
     date: item.publishedDate,
@@ -83,7 +83,8 @@ const toPost = (item: WritingIndexItem): WritingPost => {
 export const getAllWritingPosts = async () => {
   const raw = await fs.readFile(indexPath, "utf8");
   const items = JSON.parse(raw) as WritingIndexItem[];
-  return sortByDateDesc(items.map(toPost));
+  // Preserve historical award snapshots without listing them as essays.
+  return sortByDateDesc(items.filter(item => item.category !== "achievement").map(toPost));
 };
 
 export const getWritingPostBySlug = async (slug: string) => {

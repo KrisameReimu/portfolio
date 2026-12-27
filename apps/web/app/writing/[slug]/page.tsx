@@ -118,7 +118,6 @@ export default async function WritingDetailPage({
           {post.summary && !html.includes(post.summary) ? (
             <p className={styles.dek} lang={post.language}>{post.summary}</p>
           ) : null}
-          {post.tags.length ? <p className={styles.tags} lang={post.language}>{post.tags.slice(0, 2).join(" · ")}</p> : null}
         </header>
         <div className={styles.prose} lang={post.language} dangerouslySetInnerHTML={{__html: html}} />
         {post.distribution?.wechatUrl ? (
@@ -135,7 +134,7 @@ export default async function WritingDetailPage({
             </li>
           ) : null)}
         </ul>
-        <Link className={styles.read} href="/writing">← All essays</Link>
+        <Link className={styles.read} href="/writing">← Back to Writing</Link>
       </nav>
     </main>
   );

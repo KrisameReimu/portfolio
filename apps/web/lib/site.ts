@@ -89,6 +89,7 @@ export const contactCopy = {
 };
 
 export type RecognitionMilestone = {
+  id?: string;
   year: string;
   title: string;
   detail: string;
@@ -113,6 +114,7 @@ export const recognitionMilestones: readonly RecognitionMilestone[] = [
   },
   {
     year: "2024",
+    id: "sasagawa-cup-2024",
     title: "Sasagawa Cup Japan Writing Contest",
     detail: "Second Prize for original essay writing.",
     attribution: "Individual",

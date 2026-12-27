@@ -209,7 +209,7 @@ export default async function HomePage() {
             </p>
           </header>
           <nav aria-label="More about Echo">
-            <Link href="/writing">All {posts.length} essays →</Link>
+            <Link href="/writing">{posts.length} essays →</Link>
             <Link href="/multimedia">Multimedia →</Link>
             <Link href="/multimedia/photos">Photo archive →</Link>
             <Link href="/about">About Echo →</Link>

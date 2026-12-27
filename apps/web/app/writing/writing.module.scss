@@ -114,11 +114,6 @@
   flex-wrap: wrap;
   gap: 0 0.5rem;
   border-top: 1px solid var(--rule);
-  > span {
-    width: 6rem;
-    color: var(--mute);
-    font: 0.8rem var(--font-mono);
-  }
   button {
     cursor: pointer;
     color: var(--ink);
@@ -389,11 +384,6 @@
   font: 1.1rem/1.8 var(--serif);
   margin-bottom: 0.4em;
 }
-.tags {
-  color: var(--accent-local);
-  font-size: 0.82rem;
-  margin: 0.5em 0 0;
-}
 .prose {
   border-top: 1px solid var(--rule);
   font-family: Georgia, var(--serif);
@@ -494,10 +484,6 @@
   }
   .colophonPlate figcaption {
     display: none;
-  }
-  .yearFilters > span {
-    width: 100%;
-    padding-top: 0.55rem;
   }
   .lead,
   .entries li {

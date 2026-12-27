@@ -386,6 +386,7 @@
   border-top: 2px solid var(--edition-ink);
 }
 .recognitionRow {
+  scroll-margin-top: 6rem;
   display: grid;
   grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
   gap: 0.4rem 1.5rem;

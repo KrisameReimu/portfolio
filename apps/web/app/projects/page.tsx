@@ -104,7 +104,7 @@ export default async function ProjectsIndexPage() {
 
           <ul className={styles.recognitionList}>
             {recognitionMilestones.map(item => (
-              <li key={`${item.year}-${item.title}`} className={styles.recognitionRow}>
+              <li id={item.id} key={`${item.year}-${item.title}`} className={styles.recognitionRow}>
                 <time className={styles.recognitionYear}>{item.year}</time>
                 <div className={styles.recognitionMain}>
                   <div className={styles.recognitionTitleRow}>
