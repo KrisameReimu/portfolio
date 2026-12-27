@@ -1,8 +1,8 @@
-# Contact Page Rules
+# Contact Section Rules
 
 ## Direction
 
-Contact should be minimal, clear, and low-friction.
+Contact is part of About at /about#contact; keep the route /contact as an alias. The section should be minimal, clear, and low-friction.
 
 ## Priority
 

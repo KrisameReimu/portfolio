@@ -2,15 +2,16 @@ import MediaView from "../../components/MediaView";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import AboutPractice from "./AboutPractice";
+import CopyEmailButton from "./CopyEmailButton";
 import styles from "./editorial.module.scss";
 import {getNowState} from "../../lib/content/site";
 import {createMetadata} from "../../lib/metadata";
-import {aboutCopy, siteMeta} from "../../lib/site";
+import {aboutCopy, contactCopy, siteMeta} from "../../lib/site";
 
 export const metadata = createMetadata({
   title: "About",
   description:
-    "About Echo Chen: AI systems, multimedia storytelling, writing, and current focus in Hong Kong.",
+    "About Echo Chen: AI systems, multimedia storytelling, writing, current focus, and contact details in Hong Kong.",
   path: "/about"
 });
 
@@ -55,7 +56,7 @@ export default async function AboutPage() {
               <a href="#practice" className={styles.button}>Practice ↓</a>
               <a href="#now" className={styles.button}>Current focus ↓</a>
               <a href="#recognition" className={styles.button}>Recognition ↓</a>
-              <a href="#elsewhere" className={styles.button}>Author links ↓</a>
+              <a href="#contact" className={styles.button}>Contact ↓</a>
             </div>
           </div>
           <figure className={styles.studioCollageHero} data-reveal="hero-art">
@@ -139,33 +140,37 @@ export default async function AboutPage() {
           </Link>
         </section>
 
-        <section id="elsewhere" className={styles.section} data-reveal="section">
+        <section id="contact" className={styles.section} data-reveal="section">
           <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}>Author links</h2>
-              <p className={styles.sectionLead}>
-                Find my work and writing elsewhere.
-              </p>
-            </div>
+            <h2 className={styles.sectionTitle}>Get in touch</h2>
+            <p className={styles.sectionLead}>{contactCopy.summary}</p>
           </div>
-          <div className={styles.authorLinks}>
-            <a href={siteMeta.externalLinks.github} className={styles.button}>
-              GitHub
-            </a>
-            <a href={siteMeta.externalLinks.linkedin} className={styles.button}>
-              LinkedIn
-            </a>
-            <a href={siteMeta.externalLinks.youtube} className={styles.button}>
-              YouTube
-            </a>
-            <a href={siteMeta.externalLinks.instagram} className={styles.button}>Instagram</a>
-            <a href={siteMeta.externalLinks.threads} className={styles.button}>Threads</a>
-            <a
-              href={`mailto:${siteMeta.externalLinks.email}`}
-              className={`${styles.button} ${styles.buttonPrimary}`}
-            >
-              Email
-            </a>
+          <div className={styles.contactGrid}>
+            <article className={styles.contactCard}>
+              <h3 className={styles.aboutCardTitle}>Email</h3>
+              <div className={styles.contactActions}>
+                <a href={"mailto:" + siteMeta.externalLinks.email} className={styles.contactEmail}>
+                  {siteMeta.externalLinks.email}
+                </a>
+                <CopyEmailButton email={siteMeta.externalLinks.email} />
+              </div>
+              <div id="elsewhere" className={styles.authorLinks}>
+                <a href={siteMeta.externalLinks.github} className={styles.button}>GitHub</a>
+                <a href={siteMeta.externalLinks.linkedin} className={styles.button}>LinkedIn</a>
+                <a href={siteMeta.externalLinks.youtube} className={styles.button}>YouTube</a>
+                <a href={siteMeta.externalLinks.instagram} className={styles.button}>Instagram</a>
+                <a href={siteMeta.externalLinks.threads} className={styles.button}>Threads</a>
+              </div>
+            </article>
+            <article className={styles.contactCard}>
+              <h3 className={styles.aboutCardTitle}>{contactCopy.wechatTitle}</h3>
+              <p className={styles.aboutLead}>{contactCopy.wechatSummary}</p>
+              <div className={styles.contactQr}>
+                <MediaView src="/wechat_qrcode_echo.jpg" label="WeChat Official Account QR code">
+                  <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
+                </MediaView>
+              </div>
+            </article>
           </div>
         </section>
       </div>

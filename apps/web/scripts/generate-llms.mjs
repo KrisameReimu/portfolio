@@ -69,8 +69,7 @@ This website is static-first and intended to be the durable source of record for
 - [Writing](${siteUrl}/writing): Long-form essays and reflections on stable URLs.
 - [Projects](${siteUrl}/projects): Engineering dossiers organized around problem, scope, implementation, and outcome.
 - [Multimedia](${siteUrl}/multimedia): Entry point for photos, videos, and future visual archive surfaces.
-- [About](${siteUrl}/about): Author entity page with role, recognition, tools, and current focus.
-- [Contact](${siteUrl}/contact): Low-friction contact page.
+- [About](${siteUrl}/about): Author profile, current focus, and [contact details](${siteUrl}/about#contact).
 
 ## Writing
 ${writingLines.join("\n")}

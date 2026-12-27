@@ -213,7 +213,7 @@ export default async function HomePage() {
             <Link href="/multimedia">Multimedia →</Link>
             <Link href="/multimedia/photos">Photo archive →</Link>
             <Link href="/about">About Echo →</Link>
-            <Link href="/contact">Contact →</Link>
+            <Link href="/about#contact">Contact →</Link>
           </nav>
         </div>
       </section>

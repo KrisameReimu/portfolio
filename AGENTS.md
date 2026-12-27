@@ -99,8 +99,7 @@ Expected long-term top-level navigation:
 - Writing
 - Multimedia
 - Projects
-- About
-- Contact
+- About (includes Contact; keep the legacy /contact URL)
 
 Writing owns long-form thinking. It should remain a single editorial archive entry point, while each article keeps a stable detail route such as `/writing/:slug`.
 
@@ -108,7 +107,7 @@ Multimedia owns visual output. It is the umbrella for Photos, Videos, AI Visuals
 
 Projects owns engineering proof. Prefer case-study structure over generic portfolio tiles.
 
-About owns identity, awards, tools, now/current status, and professional context.
+About owns identity, tools, now/current status, professional context, and contact details. Recognition is presented with Work; preserve existing recognition and contact links.
 
 ## Page Identity Rules
 

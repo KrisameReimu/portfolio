@@ -14,7 +14,6 @@ const more = [
   {href: "/multimedia", label: "Multimedia"},
   {href: "/projects", label: "Work"},
   {href: "/about", label: "About"},
-  {href: "/contact", label: "Contact"},
 ] as const;
 
 export default function SiteHeader() {

@@ -7,9 +7,8 @@ The site should use a compact top-level navigation:
 - Home
 - Writing
 - Multimedia
-- Projects
-- About
-- Contact
+- Work (Projects)
+- About (includes Contact)
 
 ## Core Site Axes
 
@@ -25,7 +24,7 @@ Each article should still have a stable detail route:
 
 - `/writing/:slug`
 
-Categories, moods, and topics should be handled through metadata and filters, not separate navigation pages.
+The public Writing archive is organized by year only; preserve original article routes.
 
 ### Multimedia
 
@@ -70,21 +69,21 @@ Each project should clearly show:
 
 ### About
 
-About owns identity, credentials, current status, awards, tools, and professional context.
+About owns identity, credentials, current status, tools, professional context and contact details. Work owns awards and recognition.
 
 Awards should not need to stay as a permanent top-level navigation item unless the site is being used for academic or job-application emphasis.
 
 Recommended About sub-areas:
 
 - Profile
-- Awards
 - Now
 - Tools / Setup
 - Current focus
+- Contact
 
 ### Contact
 
-Contact should stay minimal and low-friction.
+Contact is a compact section within About at /about#contact. The former /contact route remains a compatibility alias.
 
 ## Recommended Navigation Evolution
 
@@ -104,9 +103,8 @@ Target:
 - Home
 - Writing
 - Multimedia
-- Projects
-- About
-- Contact
+- Work (Projects)
+- About (includes Contact)
 
 ## Page Responsibility
 
@@ -116,8 +114,7 @@ Target:
 | Writing | Thought archive and long-form expression |
 | Multimedia | Visual work and AI visual experiments |
 | Projects | Technical credibility and case studies |
-| About | Profile, awards, tools, current status |
-| Contact | Contact and professional links |
+| About | Profile, tools, current status, contact and professional links |
 
 ## Route Policy
 
@@ -128,6 +125,7 @@ Do not delete:
 - `/photos`
 - `/videos`
 - `/awards`
+- `/contact`
 
 These routes can remain as direct entries or redirect later if needed.
 
