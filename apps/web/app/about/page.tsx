@@ -1,3 +1,4 @@
+import MediaView from "../../components/MediaView";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import AboutPractice from "./AboutPractice";
@@ -51,19 +52,22 @@ export default async function AboutPage() {
             <h1>Technology, writing, and visual stories.</h1>
             <p className={styles.deck}>{aboutCopy.summary}</p>
             <div className={styles.quickLinks}>
-              <Link href="/projects#recognition" className={styles.button}>Work &amp; Recognition →</Link>
-              <Link href="/writing" className={styles.button}>Writing archive →</Link>
-              <Link href="/contact" className={styles.button}>Contact →</Link>
+              <a href="#practice" className={styles.button}>Practice ↓</a>
+              <a href="#now" className={styles.button}>Current focus ↓</a>
+              <a href="#recognition" className={styles.button}>Recognition ↓</a>
+              <a href="#elsewhere" className={styles.button}>Author links ↓</a>
             </div>
           </div>
           <figure className={styles.studioCollageHero} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
-              alt="Illustrated studio collage showing engineering, photography, and storytelling"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+            <MediaView src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg" label="Illustrated studio collage showing engineering, photography, and storytelling">
+              <img
+                src="/content/visuals/assets/page-heroes/about-me-profile-dossier-board.jpg"
+                alt="Illustrated studio collage showing engineering, photography, and storytelling"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Illustrated studio collage · Engineering, photography, and storytelling</figcaption>
           </figure>
         </div>
@@ -135,7 +139,7 @@ export default async function AboutPage() {
           </Link>
         </section>
 
-        <section className={styles.section} data-reveal="section">
+        <section id="elsewhere" className={styles.section} data-reveal="section">
           <div className={styles.sectionHeader}>
             <div>
               <h2 className={styles.sectionTitle}>Author links</h2>

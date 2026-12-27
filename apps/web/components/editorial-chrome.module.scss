@@ -32,7 +32,7 @@
 
 .wordmark {
   display: inline-block;
-  font: 600 clamp(1.15rem, 2.1vw, 1.55rem) / 1.1 var(--font-body), sans-serif;
+  font: 600 clamp(1.28rem, 2.2vw, 1.75rem) / 1.1 var(--font-display);
   letter-spacing: -0.028em;
   white-space: nowrap;
 }
@@ -53,8 +53,6 @@
   white-space: nowrap;
 }
 
-.navigation [aria-current="page"],
-.navigation a:hover,
 .footerInternal a:hover {
   color: var(--gold);
   text-decoration: underline;
@@ -209,5 +207,69 @@
   .navigation a,
   .navigation summary {
     font-size: 0.84rem;
+  }
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  padding: 1rem;
+  background: var(--binding);
+  transform: translateY(-120%);
+  &:focus {
+    transform: none;
+    z-index: 1;
+  }
+}
+.masthead[data-reading="false"] {
+  position: sticky;
+  top: 0;
+}
+.navigation a {
+  position: relative;
+  font-weight: 550;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 5px;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  &:is([aria-current="page"], :hover, :focus-visible) {
+    color: var(--gold);
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+.more[open] summary::after {
+  transform: rotate(225deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navigation a::after,
+  .navigation summary::after {
+    transition: transform 240ms var(--ease-editorial);
+  }
+  .more[open] .menu {
+    animation: unfold 200ms var(--ease-editorial);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 370px) {
+  .navigation > a:first-child {
+    display: none;
+  }
+  .navigation summary {
+    max-width: 7rem;
   }
 }

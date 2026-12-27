@@ -49,13 +49,13 @@ export default function WritingExplorer({
               setActiveSlug(posts.find(post => !next || post.year === next)?.slug);
             }}
           >
-            {year}
+            {year} <span className={styles.yearCount}>{posts.filter(post => post.year === year).length}</span>
           </button>
         ))}
       </div>
 
       <div className={styles.archiveSplit}>
-        <div className={styles.archiveColumn}>
+        <div className={styles.archiveColumn} key={yearFilter ?? "timeline"} data-switch>
           {groupedYears.map(year => (
             <section
               key={year}

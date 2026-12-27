@@ -59,7 +59,7 @@ export default function HomeHeroInteractive({
   leadEssayTitle,
   portraitPath
 }: Props) {
-  const [activeId, setActiveId] = useState<string>(disciplines[0].id);
+  const [activeId, setActiveId] = useState<string>("literature");
   const frameRef = useRef<HTMLDivElement>(null);
   const active = disciplines.find(d => d.id === activeId) ?? disciplines[0];
 
@@ -91,21 +91,18 @@ export default function HomeHeroInteractive({
     <section className={styles.masthead} aria-labelledby="home-title">
       <div className={styles.hero}>
         <div className={styles.identity} data-reveal="hero">
-          <p className={styles.studioTag}>Creative Technologist &amp; Writer · Hong Kong</p>
+          <p className={styles.studioTag}>Writer &amp; Creative Technologist · Hong Kong</p>
           <h1 id="home-title">Echo Chen</h1>
           <p className={styles.intro}>{intro}</p>
           <div className={styles.heroActions}>
             <Link className={styles.actionPrimary} href={leadEssayHref}>
-              {leadEssayLabel} <span aria-hidden="true">→</span>
-              {leadEssayTitle && (
-                <span className={styles.visuallyHidden}>: 《{leadEssayTitle}》</span>
-              )}
+              {leadEssayLabel} {leadEssayTitle && <span lang="zh-Hans">《{leadEssayTitle}》</span>} <span aria-hidden="true">→</span>
             </Link>
             <Link className={styles.actionSecondary} href="#studio-index">
               Explore studio index ↓
             </Link>
           </div>
-          <p className={styles.location}>Hong Kong</p>
+          <p className={styles.location}><Link href="/about">About Echo →</Link></p>
         </div>
 
         <figure className={styles.portrait} data-reveal="hero-art">
@@ -128,15 +125,14 @@ export default function HomeHeroInteractive({
           </div>
 
           <figcaption className={styles.disciplineRail}>
-            <div className={styles.disciplineList} role="tablist" aria-label="Areas of practice">
+            <div className={styles.disciplineList} role="group" aria-label="Areas of practice">
               {disciplines.map(item => {
                 const isActive = item.id === active.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     className={isActive ? styles.disciplineBtnActive : styles.disciplineBtn}
                     onMouseEnter={() => setActiveId(item.id)}
                     onFocus={() => setActiveId(item.id)}
@@ -147,7 +143,7 @@ export default function HomeHeroInteractive({
                 );
               })}
             </div>
-            <div className={styles.disciplineNote} role="tabpanel" aria-live="polite">
+            <div key={active.id} data-switch className={styles.disciplineNote} aria-live="polite">
               <p>{active.note}</p>
               <Link href={active.href}>{active.cta}</Link>
             </div>

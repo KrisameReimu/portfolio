@@ -58,8 +58,8 @@
   margin-bottom: 12px;
 }
 .identity h1 {
-  font: 680 clamp(2.6rem, 6vw, 5.5rem) / 0.97 var(--font-body), sans-serif;
-  letter-spacing: -0.075em;
+  font: 600 clamp(3.1rem, 7vw, 6rem) / 1.02 var(--font-display);
+  letter-spacing: -0.055em;
 }
 .home .intro {
   margin-top: clamp(14px, 2vw, 24px);
@@ -104,6 +104,7 @@
   color: var(--blue);
 }
 .home .location {
+  font-size: 1rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -175,7 +176,7 @@
   border: 0;
   background: transparent;
   padding: 6px 0;
-  min-height: 36px;
+  min-height: 44px;
   text-align: left;
   cursor: pointer;
   font: italic 1rem/1.3 var(--font-display), Georgia, serif;
@@ -614,16 +615,6 @@
   aspect-ratio: 3/2;
   height: auto;
   object-fit: cover;
-}
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
   .home a,

@@ -13,7 +13,7 @@ import HomeStudioStage, {type StudioItem} from "./HomeStudioStage";
 import styles from "./home-editorial.module.scss";
 
 const intro =
-  "I build tools for learning, and use writing and visual stories to make sense of the world.";
+  "I write essays, make films, and build tools for learning.";
 const leadEssaySlug = "flowers-beyond-the-glass";
 const companionSlug = "never-let-me-go-in-a-copyable-future";
 
@@ -143,7 +143,7 @@ export default async function HomePage() {
       <HomeHeroInteractive
         intro={intro}
         leadEssayHref={leadEssay ? "/writing/" + leadEssay.slug : "/writing"}
-        leadEssayLabel={leadEssay ? "Read my latest essay" : "Explore writing"}
+        leadEssayLabel={leadEssay ? "Read" : "Explore writing"}
         leadEssayTitle={leadEssay?.title}
         portraitPath={portraitPath}
       />

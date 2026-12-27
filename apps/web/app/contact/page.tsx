@@ -1,3 +1,4 @@
+import MediaView from "../../components/MediaView";
 import CopyEmailButton from "./CopyEmailButton";
 import styles from "./editorial.module.scss";
 import {createMetadata} from "../../lib/metadata";
@@ -15,19 +16,21 @@ export default function ContactPage() {
     <main className={styles.letter}>
       <header className={styles.letterMast}>
         <div className={styles.letterMastGrid}>
-          <div>
+          <div data-reveal="hero">
             <p className={styles.kicker}>Correspondence</p>
             <h1>{contactCopy.title}</h1>
             <p className={styles.deck}>{contactCopy.summary}</p>
           </div>
           <figure className={styles.postcardCompact} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
-              alt="Illustrated greeting artwork for the Contact page"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+            <MediaView src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg" label="Illustrated greeting artwork for the Contact page">
+              <img
+                src="/content/visuals/assets/page-heroes/contact-say-hello-collaborate-connect.jpg"
+                alt="Illustrated greeting artwork for the Contact page"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Illustrated greeting postcard</figcaption>
           </figure>
         </div>
@@ -60,7 +63,9 @@ export default function ContactPage() {
             <h2 className={styles.contactCardTitle}>{contactCopy.wechatTitle}</h2>
             <p className={styles.contactLead}>{contactCopy.wechatSummary}</p>
             <div className={styles.recognitionThumb}>
-              <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
+              <MediaView src="/wechat_qrcode_echo.jpg" label="WeChat Official Account QR code">
+                <img src="/wechat_qrcode_echo.jpg" alt="WeChat Official Account QR code" width="192" height="192" />
+              </MediaView>
             </div>
             <p className={styles.contactLead}>{contactCopy.note}</p>
           </article>

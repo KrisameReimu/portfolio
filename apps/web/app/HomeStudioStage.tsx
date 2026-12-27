@@ -53,17 +53,16 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
             <p className={styles.eyebrow}>
               Studio Index · {visible.length} {visible.length === 1 ? "item" : "items"}
             </p>
-            <h2 id="studio-index-title">Explore selected work, essays &amp; media</h2>
+            <h2 id="studio-index-title">Essays, projects &amp; films</h2>
           </div>
-          <div className={styles.stageFilters} role="tablist" aria-label="Filter studio index">
+          <div className={styles.stageFilters} role="group" aria-label="Filter studio index">
             {filters.map(({key, label}) => {
               const isSelected = filter === key;
               return (
                 <button
                   key={key}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   className={isSelected ? styles.filterPillActive : styles.filterPill}
                   onClick={() => {
                     setFilter(key);
@@ -121,7 +120,7 @@ export default function HomeStudioStage({items}: {items: StudioItem[]}) {
           </ul>
 
           <article className={styles.previewStage} aria-live="polite">
-            <div className={styles.previewCard}>
+            <div key={active.id} data-switch className={styles.previewCard}>
               <div
                 className={
                   active.imageMode === "contain"

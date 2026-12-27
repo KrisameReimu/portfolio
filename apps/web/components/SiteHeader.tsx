@@ -23,6 +23,21 @@ export default function SiteHeader() {
   useEffect(() => {
     mobileMenu.current?.removeAttribute("open");
   }, [pathname]);
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      const menu = mobileMenu.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+
   const active = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href === "/multimedia") {
@@ -37,7 +52,8 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className={styles.masthead}>
+    <header className={styles.masthead} data-reading={pathname.startsWith("/writing/")}>
+      <a className={styles.skip} href="#content">Skip to content</a>
       <div className={styles.frame}>
         <Link href="/" className={styles.wordmark}>
           Echo Chen
@@ -60,7 +76,7 @@ export default function SiteHeader() {
                 event.currentTarget.querySelector("summary")?.focus();
               }
             }}>
-            <summary>More</summary>
+            <summary>{more.find(item => active(item.href))?.label ?? "More"}</summary>
             <div className={styles.menu}>
               {more.map(({href, label}) => (
                 <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}

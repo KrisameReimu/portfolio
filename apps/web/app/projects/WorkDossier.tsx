@@ -92,7 +92,7 @@ function DossierCard({
         </h2>
         <p className={styles.projectRoleLine}>{project.role}</p>
 
-        <div className={styles.dossierTabs} role="tablist" aria-label={`${project.title} preview tabs`}>
+        <div className={styles.dossierTabs} role="group" aria-label={`${project.title} preview tabs`}>
           {(
             [
               {key: "overview", label: "Overview"},
@@ -103,8 +103,7 @@ function DossierCard({
             <button
               key={key}
               type="button"
-              role="tab"
-              aria-selected={tab === key}
+              aria-pressed={tab === key}
               className={tab === key ? styles.dossierTabActive : styles.dossierTab}
               onClick={() => setTab(key)}
             >
@@ -113,7 +112,7 @@ function DossierCard({
           ))}
         </div>
 
-        <div className={styles.dossierPanel} role="tabpanel">
+        <div key={tab} data-switch className={styles.dossierPanel} aria-live="polite">
           {tab === "overview" && (
             <div className={styles.overviewStack}>
               <p className={styles.sectionLead}>{project.summary}</p>
@@ -145,6 +144,7 @@ function DossierCard({
                           ? styles.stepChipActive
                           : styles.stepChip
                       }
+                      aria-pressed={stepIdx === activeStep}
                       onMouseEnter={() => setActiveStep(stepIdx)}
                       onFocus={() => setActiveStep(stepIdx)}
                       onClick={() => setActiveStep(stepIdx)}

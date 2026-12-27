@@ -368,3 +368,32 @@
     max-width: 15rem;
   }
 }
+
+.practiceChoice {
+  min-height: 44px;
+  text-align: left;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  &[aria-pressed="true"] {
+    color: var(--edition-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+.pillarCard,
+.pillarCardActive {
+  position: relative;
+}
+.practiceChoice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pillarLink {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}

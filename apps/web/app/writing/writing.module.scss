@@ -501,3 +501,20 @@
     max-width: 32rem;
   }
 }
+
+.yearCount {
+  margin-inline-start: 0.2rem;
+  font: 0.78rem var(--font-mono);
+  color: var(--mute);
+  vertical-align: super;
+}
+@media (max-width: 480px) {
+  .yearFilters {
+    gap: 0;
+    justify-content: space-between;
+    button {
+      padding-inline: 0.2rem;
+      font-size: 0.9rem;
+    }
+  }
+}

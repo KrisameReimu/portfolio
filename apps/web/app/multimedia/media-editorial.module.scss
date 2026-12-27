@@ -515,3 +515,31 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.cinema {
+  background: var(--surface-film);
+  color: var(--text-on-dark);
+  --media-accent: var(--accent-on-dark);
+  --media-muted: var(--text-muted-on-dark);
+  .filmStripCard {
+    border: 0;
+    background: transparent;
+  }
+  .filmStripBody {
+    padding: 1rem 0 0;
+  }
+  .filmFrameLink {
+    border-color: #55616e;
+  }
+  .filmFrameLink:is(:hover, :focus-visible) .playBadge {
+    color: var(--surface-film);
+    background: var(--accent-on-dark);
+  }
+  a:focus-visible {
+    outline: 3px solid var(--accent-on-dark);
+    outline-offset: -3px;
+  }
+  .backLink {
+    color: var(--accent-on-dark);
+  }
+}

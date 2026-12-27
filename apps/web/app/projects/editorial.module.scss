@@ -113,7 +113,7 @@
 .dossierTab,
 .dossierTabActive {
   appearance: none;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--edition-rule);
@@ -269,7 +269,7 @@
   border-bottom: 1px solid var(--edition-rule);
   padding: clamp(1.25rem, 2.8vw, 2rem);
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 35%) minmax(0, 1fr);
   gap: 1rem clamp(1.25rem, 3.5vw, 2.25rem);
   align-items: start;
 }
@@ -558,4 +558,24 @@
 }
 .sectionHeader {
   margin-bottom: 0.6rem;
+}
+
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+.projectCard:focus-within {
+  border-color: var(--edition-accent);
+}
+@media (min-width: 960px) {
+  .projectMediaCol {
+    position: sticky;
+    top: 5.5rem;
+  }
 }

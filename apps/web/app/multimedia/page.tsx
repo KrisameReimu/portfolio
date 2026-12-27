@@ -1,3 +1,4 @@
+import MediaView from "../../components/MediaView";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import {createMetadata} from "../../lib/metadata";
@@ -30,28 +31,31 @@ export default async function MultimediaPage() {
             <p className={styles.kicker}>The visual archive</p>
             <h1>Multimedia</h1>
             <p className={styles.mastDeck}>
-              Published films and visual storytelling first, with photography and moving-image archives organized separately.
+              Documentary films and short stories from my service-learning work.
             </p>
           </div>
           <figure className={styles.compactPlate} data-reveal="hero-art">
-            <img
-              src="/content/visuals/multimedia/multimedia-hero.webp"
-              alt="Illustrated multimedia archive overview"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+            <MediaView src="/content/visuals/multimedia/multimedia-hero.webp" label="Illustrated multimedia archive overview">
+              <img
+                src="/content/visuals/multimedia/multimedia-hero.webp"
+                alt="Illustrated multimedia archive overview"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Illustrated archive emblem</figcaption>
           </figure>
         </div>
       </header>
 
       {videos.length > 0 && (
+        <div className={styles.cinema}>
         <section className={styles.featuredFilms} data-reveal="section" aria-labelledby="featured-films-heading">
           <div className={styles.sectionBar}>
             <div>
-              <p className={styles.kicker}>Published films &amp; videos</p>
-              <h2 id="featured-films-heading">Watch selected cuts</h2>
+              <p className={styles.kicker}>Screening room</p>
+              <h2 id="featured-films-heading">Films in focus</h2>
             </div>
             <Link href="/multimedia/videos" className={styles.backLink}>
               All videos ({videos.length}) →
@@ -61,10 +65,11 @@ export default async function MultimediaPage() {
             {videos.map(video => (
               <article key={video.id} className={styles.filmStripCard}>
                 {video.embedUrl ? (
-                  <a
-                    href={video.embedUrl}
+                  <MediaView
+                    film
+                    src={video.embedUrl}
                     className={styles.filmFrameLink}
-                    aria-label={`Play ${video.title}`}
+                    label={video.title}
                   >
                     <img
                       src={video.thumbnail}
@@ -77,7 +82,7 @@ export default async function MultimediaPage() {
                         <path d="M8 5.14v13.72L19 12 8 5.14Z" />
                       </svg>
                     </span>
-                  </a>
+                  </MediaView>
                 ) : null}
                 <div className={styles.filmStripBody}>
                   <p className={styles.filmMeta}>
@@ -90,13 +95,14 @@ export default async function MultimediaPage() {
             ))}
           </div>
         </section>
+        </div>
       )}
 
       <section className={styles.sectionsBlock} data-reveal="section" aria-labelledby="media-sections-heading">
         <div className={styles.sectionBar}>
           <div>
             <p className={styles.kicker}>Browse by medium</p>
-            <h2 id="media-sections-heading">Archive rooms</h2>
+            <h2 id="media-sections-heading">Photos &amp; videos</h2>
           </div>
         </div>
         <div className={styles.spreadCompact}>

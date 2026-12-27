@@ -112,16 +112,17 @@ textarea {
     animation: openPlate 480ms var(--ease-editorial);
   }
 
-  [data-reveal-state="pending"] {
-    opacity: 0.18;
-    transform: translateY(10px);
+  [data-reveal="section"][data-reveal-state="visible"] > :first-child {
+    animation: settleSection 360ms var(--ease-editorial);
   }
+}
 
-  [data-reveal-state="visible"] {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity var(--dur-reveal) var(--ease-editorial),
-      transform var(--dur-reveal) var(--ease-editorial);
+@keyframes settleSection {
+  from {
+    translate: 0 7px;
+  }
+  to {
+    translate: 0 0;
   }
 }
 
@@ -136,5 +137,35 @@ textarea {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#content:focus {
+  outline: none;
+}
+#content,
+main :where(section, article, h2)[id] {
+  scroll-margin-top: 5rem;
+}
+main header h1 {
+  text-wrap: balance;
+}
+main header figcaption {
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-switch] {
+    animation: switchContent 250ms var(--ease-editorial);
+  }
+}
+@keyframes switchContent {
+  from {
+    translate: 7px 0;
+  }
+  to {
+    translate: 0 0;
   }
 }

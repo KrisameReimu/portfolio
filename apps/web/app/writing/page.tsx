@@ -1,3 +1,4 @@
+import MediaView from "../../components/MediaView";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import styles from "./writing.module.scss";
@@ -51,13 +52,15 @@ export default async function WritingIndexPage() {
             </p>
           </div>
           <figure className={styles.colophonPlate} data-reveal="hero-art">
-            <img
-              src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
-              alt="Illustrated desk artwork for the Writing section"
-              width={1672}
-              height={941}
-              decoding="async"
-            />
+            <MediaView src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg" label="Illustrated desk artwork for the Writing section">
+              <img
+                src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
+                alt="Illustrated desk artwork for the Writing section"
+                width={1672}
+                height={941}
+                decoding="async"
+              />
+            </MediaView>
             <figcaption>Desk plate · Illustrated section artwork</figcaption>
           </figure>
         </div>
