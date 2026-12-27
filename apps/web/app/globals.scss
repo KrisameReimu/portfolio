@@ -8,31 +8,31 @@
   --font-mono: "IBM Plex Mono", "SFMono-Regular", "SF Mono", Menlo, Monaco,
     Consolas, monospace;
 
-  /* C2.4 / C2.5 shared sitewide palette */
-  --bg: #faf9f6;
-  --bg-soft: #faf9f6;
+  /* C2.7 shared editorial palette */
+  --bg: #f7f6f1;
+  --bg-soft: #efece4;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-work: #f0f2f4;
-  --surface-film: #20242a;
-  --text: #20252c;
-  --text-muted: #4b5259;
-  --text-faint: #5f666e;
-  --text-on-dark: #faf9f6;
-  --text-muted-on-dark: #cbd0d3;
-  --border: #cbd0d3;
-  --border-strong: #b4bec6;
-  --accent: #395f7c;
-  --accent-soft: #e2e8ec;
-  --accent-ink: #395f7c;
-  --accent-on-dark: #9ac7e8;
+  --surface-work: #e9eceb;
+  --surface-film: #202832;
+  --text: #202832;
+  --text-muted: #505653;
+  --text-faint: #636761;
+  --text-on-dark: #f7f6f1;
+  --text-muted-on-dark: #d1d7d7;
+  --border: #d4cec4;
+  --border-strong: #bcb7ae;
+  --accent: #365269;
+  --accent-soft: #e2e9eb;
+  --accent-ink: #365269;
+  --accent-on-dark: #c5dce6;
 
   /* Shared layout rhythm */
-  --page-max: 1160px;
-  --page-gutter: clamp(18px, 4.5vw, 62px);
+  --page-max: 1280px;
+  --page-gutter: clamp(18px, 4.4vw, 64px);
   --section-header-pad-block: clamp(2rem, 4.5vw, 3.25rem);
   --section-header-gap: clamp(1.25rem, 3.5vw, 3rem);
-  --section-header-art-width: min(56%, 640px);
+  --section-header-art-width: min(46%, 540px);
   --section-header-art-mobile-max: 100%;
 
   /* Purposeful editorial motion tokens */

@@ -8,6 +8,9 @@
 }
 
 .masthead {
+  --binding: var(--surface-film);
+  --paper: var(--text-on-dark);
+  --gold: var(--accent-on-dark);
   position: relative;
   z-index: 20;
   border-bottom: 1px solid var(--border, #cbd0d3);
@@ -198,7 +201,7 @@
     display: block;
   }
   .frame {
-    width: calc(100% - 30px);
+    width: calc(100% - 2 * var(--page-gutter));
     min-height: 54px;
     gap: 10px;
   }
@@ -289,7 +292,7 @@
   cursor: pointer;
 }
 .motionControl:hover {
-  background: var(--accent-soft);
+  background: #ffffff14;
 }
 body:not(:has(figure[data-hero-motion])) .motionControl {
   display: none;

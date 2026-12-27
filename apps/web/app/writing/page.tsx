@@ -32,8 +32,7 @@ export default async function WritingIndexPage() {
     year: post.date.slice(0, 4),
     summary: post.summary,
     language: post.language,
-    readingTime: post.readingTime,
-    cover: post.cover
+    readingTime: post.readingTime
   }));
 
   return (
@@ -47,12 +46,19 @@ export default async function WritingIndexPage() {
               Books, city life, and the ways we see the world.
             </p>
             <p className={styles.colophonStats}>
-              <a href="#archive">{posts.length} essays ↓</a> · {years[years.length - 1]}–{years[0]} ·{" "}
-              <a href="/feed.xml">RSS</a>
+              <a href="#archive">{posts.length} essays ↓</a> ·{" "}
+              {years[years.length - 1]}–{years[0]} · <a href="/feed.xml">RSS</a>
             </p>
           </div>
-          <figure className={styles.colophonPlate} data-reveal="hero-art" data-hero-motion="writing">
-            <MediaView src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg" label="Illustrated desk artwork for the Writing section">
+          <figure
+            className={styles.colophonPlate}
+            data-reveal="hero-art"
+            data-hero-motion="writing"
+          >
+            <MediaView
+              src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
+              label="Illustrated desk artwork for the Writing section"
+            >
               <img
                 src="/content/visuals/assets/page-heroes/writing-essays-reflections-stories-notes.jpg"
                 alt="Illustrated desk artwork for the Writing section"
@@ -66,47 +72,61 @@ export default async function WritingIndexPage() {
         </div>
       </header>
       <div className={styles.volume}>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "CollectionPage",
-              name: "Writing",
-              description: "Writing archive from Echo Chen",
-              url: "https://www.chenchen-echo.com/writing"
-            },
-            createItemListJsonLd(
-              "Writing archive",
-              posts.map(post => ({
-                name: post.title,
-                path: `/writing/${post.slug}`,
-                description: post.summary
-              }))
-            )
-          ]
-        }}
-      />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                name: "Writing",
+                description: "Writing archive from Echo Chen",
+                url: "https://www.chenchen-echo.com/writing"
+              },
+              createItemListJsonLd(
+                "Writing archive",
+                posts.map(post => ({
+                  name: post.title,
+                  path: `/writing/${post.slug}`,
+                  description: post.summary
+                }))
+              )
+            ]
+          }}
+        />
 
-      {lead ? (
-        <section className={styles.lead} aria-labelledby="opening-title">
-          <div className={styles.openingTitle}>
-            <p className={styles.kicker}>Opening essay · <time dateTime={lead.date}>{formatDate(lead.date)}</time></p>
-            <h2 id="opening-title"><Link href={`/writing/${lead.slug}`} lang={lead.language}>{lead.title}</Link></h2>
-          </div>
-          {lead.cover ? (
-            <Link className={styles.cover} href={`/writing/${lead.slug}`} aria-label={lead.title} lang={lead.language}>
-              <img src={lead.cover} alt="" />
-            </Link>
-          ) : null}
-          <div className={styles.openingText}>
-            <blockquote lang={lead.language}>{opening}</blockquote>
-            <Link className={styles.read} href={`/writing/${lead.slug}`}>Read the essay →</Link>
-          </div>
-        </section>
-      ) : null}
+        {lead ? (
+          <section className={styles.lead} aria-labelledby="opening-title">
+            <div className={styles.openingTitle}>
+              <p className={styles.kicker}>
+                Opening essay ·{" "}
+                <time dateTime={lead.date}>{formatDate(lead.date)}</time>
+              </p>
+              <h2 id="opening-title">
+                <Link href={`/writing/${lead.slug}`} lang={lead.language}>
+                  {lead.title}
+                </Link>
+              </h2>
+            </div>
+            {lead.cover ? (
+              <Link
+                className={styles.cover}
+                href={`/writing/${lead.slug}`}
+                aria-label={lead.title}
+                lang={lead.language}
+              >
+                <img src={lead.cover} alt="" />
+              </Link>
+            ) : null}
+            <div className={styles.openingText}>
+              <blockquote lang={lead.language}>{opening}</blockquote>
+              <Link className={styles.read} href={`/writing/${lead.slug}`}>
+                Read the essay →
+              </Link>
+            </div>
+          </section>
+        ) : null}
 
-      <WritingExplorer posts={explorerPosts} years={years} />
+        <WritingExplorer posts={explorerPosts} years={years} />
       </div>
     </main>
   );

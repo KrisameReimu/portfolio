@@ -91,21 +91,36 @@ export default function HomeHeroInteractive({
     <section className={styles.masthead} aria-labelledby="home-title">
       <div className={styles.hero}>
         <div className={styles.identity}>
-          <p className={styles.studioTag}>Writer &amp; Creative Technologist · Hong Kong</p>
-          <h1 id="home-title">Echo Chen</h1>
+          <p className={styles.studioTag}>Echo Chen · Hong Kong</p>
+          <h1 id="home-title">Writer &amp; Creative Technologist</h1>
           <p className={styles.intro}>{intro}</p>
           <div className={styles.heroActions}>
-            <Link className={styles.actionPrimary} href={leadEssayHref}>
-              {leadEssayLabel} {leadEssayTitle && <span lang="zh-Hans">《{leadEssayTitle}》</span>} <span aria-hidden="true">→</span>
-            </Link>
+            <div className={styles.leadFeature}>
+              {leadEssayTitle && (
+                <span className={styles.featureLabel}>Featured essay</span>
+              )}
+              <Link className={styles.actionPrimary} href={leadEssayHref}>
+                {leadEssayLabel}{" "}
+                {leadEssayTitle && (
+                  <span lang="zh-Hans">《{leadEssayTitle}》</span>
+                )}{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
             <Link className={styles.actionSecondary} href="#studio-index">
               Explore studio index ↓
             </Link>
           </div>
-          <p className={styles.location}><Link href="/about">About Echo →</Link></p>
+          <p className={styles.location}>
+            <Link href="/about">About Echo →</Link>
+          </p>
         </div>
 
-        <figure className={styles.portrait} data-reveal="hero-art" data-hero-motion="portrait">
+        <figure
+          className={styles.portrait}
+          data-reveal="hero-art"
+          data-hero-motion="portrait"
+        >
           <div
             ref={frameRef}
             className={styles.portraitTilt}
@@ -124,32 +139,45 @@ export default function HomeHeroInteractive({
             <span className={styles.portraitSheen} aria-hidden="true" />
           </div>
 
-          <figcaption className={styles.portraitCredit}>Illustrated portrait</figcaption>
+          <figcaption className={styles.portraitCredit}>
+            Illustrated portrait
+          </figcaption>
         </figure>
       </div>
       <div className={styles.disciplineRail}>
-            <div className={styles.disciplineList} role="group" aria-label="Areas of practice">
-              {disciplines.map(item => {
-                const isActive = item.id === active.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    className={isActive ? styles.disciplineBtnActive : styles.disciplineBtn}
-                    onMouseEnter={() => setActiveId(item.id)}
-                    onFocus={() => setActiveId(item.id)}
-                    onClick={() => setActiveId(item.id)}
-                  >
-                    {item.label} <span aria-hidden="true">/</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div key={active.id} data-switch className={styles.disciplineNote} aria-live="polite">
-              <p>{active.note}</p>
-              <Link href={active.href}>{active.cta}</Link>
-            </div>
+        <div
+          className={styles.disciplineList}
+          role="group"
+          aria-label="Areas of practice"
+        >
+          {disciplines.map(item => {
+            const isActive = item.id === active.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={isActive}
+                className={
+                  isActive ? styles.disciplineBtnActive : styles.disciplineBtn
+                }
+                onMouseEnter={() => setActiveId(item.id)}
+                onFocus={() => setActiveId(item.id)}
+                onClick={() => setActiveId(item.id)}
+              >
+                {item.label} <span aria-hidden="true">/</span>
+              </button>
+            );
+          })}
+        </div>
+        <div
+          key={active.id}
+          data-switch
+          className={styles.disciplineNote}
+          aria-live="polite"
+        >
+          <p>{active.note}</p>
+          <Link href={active.href}>{active.cta}</Link>
+        </div>
       </div>
     </section>
   );

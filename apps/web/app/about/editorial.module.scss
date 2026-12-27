@@ -43,8 +43,8 @@
   );
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--section-header-art-width);
-  grid-template-areas: "intro art" "details art";
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "art intro" "art details";
   column-gap: clamp(1.5rem, 4vw, 3.25rem);
   row-gap: 0.75rem;
   align-items: center;
@@ -88,8 +88,9 @@
   color: var(--edition-accent);
 }
 .authorOpening {
+  background: var(--bg-soft);
   border-bottom: 1px solid var(--edition-rule);
-  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
 }
 .authorOpeningGrid {
   width: min(
@@ -404,6 +405,8 @@
 }
 
 .contactGrid {
+  border-top: 1px solid var(--edition-rule);
+  padding-top: 1.25rem;
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 2rem);
